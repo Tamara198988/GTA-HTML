@@ -44,6 +44,9 @@
             if (idx < 0) idx = 0;
             openBriefing(idx, false);
           });
+          bindClick('btn-memory-open', () => { AudioEngine.click(); MemoryGame.start(); });
+          bindClick('btn-memory-restart', () => { AudioEngine.click(); MemoryGame.start(); });
+          bindClick('btn-memory-home', () => { AudioEngine.click(); showView('menu'); });
           bindClick('btn-mode-bugs', () => { AudioEngine.click(); startBugs(); });
           bindClick('btn-mode-chase', () => { AudioEngine.click(); startChase(); });
 

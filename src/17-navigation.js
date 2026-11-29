@@ -4,12 +4,13 @@
         document.body.classList.toggle('city-active', name === 'city');
         document.body.classList.toggle('graffiti-active', name === 'graffiti');
         document.body.classList.toggle('bank-active', name === 'bank');
+        if (name !== 'memory') MemoryGame.leave();
         if (name !== 'chase') stopChaseTimer();
         if (name !== 'city') OpenCityGame.pause();
         if (name !== 'graffiti') GraffitiWall.stopDrawing();
         closeBanner();
 
-        ['menu', 'city', 'briefing', 'missions', 'bugs', 'chase', 'garage', 'graffiti', 'bank'].forEach(v => {
+        ['menu', 'city', 'briefing', 'missions', 'bugs', 'chase', 'garage', 'graffiti', 'bank', 'memory'].forEach(v => {
           const el = document.getElementById('view-' + v);
           if (el) el.classList.toggle('hidden', v !== name);
         });
@@ -137,6 +138,7 @@
       }
 
       function updateAllUI() {
+        MemoryGame.render();
         const isEn = State.lang === 'en';
         document.documentElement.lang = State.lang;
         document.getElementById('btn-hud-home').classList.toggle('hidden', State.view === 'menu');

@@ -169,6 +169,12 @@
             <button type="button" class="arc-btn btn-pink" id="btn-bank-open">▶ Visit Shadow City</button>
           </div>
         </article>
+        <article class="mode-card">
+          <div class="mode-head mh-2"><span class="arc-pill" id="memory-card-badge" style="background:var(--ink);color:var(--cyan);">4 PAIRS • HTML</span><span aria-hidden="true">🃏</span></div>
+          <div class="mode-body"><div><h3 id="memory-card-title">🃏 Tag Match</h3><p id="memory-card-desc">Find matching tags and meanings to earn $100.</p></div>
+          <button type="button" class="arc-btn btn-cyan" id="btn-memory-open">▶ Play</button></div>
+        </article>
+
       </section>
 
       <section class="arc-panel">
@@ -204,6 +210,16 @@
       </div>
     </main>
 
+
+    <section id="view-memory" class="hidden">
+      <div class="arc-panel memory-panel">
+        <div class="memory-header"><h1 id="memory-title">🃏 Tag Match</h1><button type="button" class="arc-btn btn-sm btn-dark" id="btn-memory-home">🏠 Home</button></div>
+        <p id="memory-instructions"></p><p id="memory-progress" role="status" aria-live="polite"></p>
+        <div id="memory-grid" class="memory-grid"></div>
+        <p id="memory-feedback" class="memory-feedback" role="status" aria-live="polite"></p>
+        <button type="button" class="arc-btn btn-green" id="btn-memory-restart">↻ New game</button>
+      </div>
+    </section>
 
     <section id="view-bank" class="hidden">
       <div class="bank-header">

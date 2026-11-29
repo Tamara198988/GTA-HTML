@@ -2789,6 +2789,73 @@
         });
       }
 
+
+      /* Tag Match: a short, replayable memory game. */
+      const MemoryGame = (() => {
+        const pairs = [
+          { tag:'<h1>', ru:'Заголовок', en:'Heading' },
+          { tag:'<p>', ru:'Абзац', en:'Paragraph' },
+          { tag:'<img>', ru:'Картинка', en:'Image' },
+          { tag:'<a>', ru:'Ссылка', en:'Link' },
+          { tag:'<ul>', ru:'Список', en:'List' },
+          { tag:'<button>', ru:'Кнопка', en:'Button' }
+        ];
+        let cards = [], selected = [], matched = 0, moves = 0, timer = null, complete = false;
+        function text(ru, en) { return State.lang === 'en' ? en : ru; }
+        function render() {
+          const grid = document.getElementById('memory-grid');
+          if (!grid) return;
+          document.getElementById('memory-card-badge').textContent = text('4 ПАРЫ • HTML', '4 PAIRS • HTML');
+          document.getElementById('memory-card-title').textContent = text('🃏 Найди пару', '🃏 Tag Match');
+          document.getElementById('memory-card-desc').textContent = text('Соедини теги с их значением и получи $100.', 'Match tags with their meanings and earn $100.');
+          document.getElementById('btn-memory-open').textContent = text('▶ Играть', '▶ Play');
+          document.getElementById('memory-title').textContent = text('🃏 Найди пару', '🃏 Tag Match');
+          document.getElementById('memory-instructions').textContent = text('Открывай по две карточки и найди тег и его значение.', 'Turn over two cards and match each tag to its meaning.');
+          document.getElementById('memory-progress').textContent = text('Пары: ', 'Pairs: ') + matched + '/4 · ' + text('Ходы: ', 'Moves: ') + moves;
+          document.getElementById('memory-feedback').textContent = complete ? text('🎉 Все пары найдены! +$100', '🎉 All pairs found! +$100') : '';
+          document.getElementById('btn-memory-home').textContent = text('🏠 Главная', '🏠 Home');
+          document.getElementById('btn-memory-restart').textContent = text('↻ Новая игра', '↻ New game');
+          grid.innerHTML = '';
+          cards.forEach((card, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            const open = card.matched || selected.includes(i);
+            b.className = 'memory-card' + (open ? ' is-open' : '') + (card.matched ? ' is-matched' : '');
+            b.textContent = open ? (card.kind === 'tag' ? card.pair.tag : card.pair[State.lang === 'en' ? 'en' : 'ru']) : '?';
+            b.setAttribute('aria-label', open ? b.textContent : text('Закрытая карточка ', 'Hidden card ') + (i + 1));
+            b.disabled = card.matched;
+            b.addEventListener('click', () => choose(i));
+            grid.appendChild(b);
+          });
+        }
+        function choose(i) {
+          if (complete || timer || cards[i].matched || selected.includes(i)) return;
+          selected.push(i); AudioEngine.tile();
+          if (selected.length === 2) {
+            moves++;
+            const [a, b] = selected;
+            if (cards[a].pair === cards[b].pair) {
+              cards[a].matched = cards[b].matched = true; matched++; selected = []; AudioEngine.ok();
+              if (matched === 4) { complete = true; addCash(100, true); }
+            } else {
+              timer = setTimeout(() => { timer = null; selected = []; render(); }, 800);
+            }
+          }
+          render();
+        }
+        function start() {
+          if (timer) clearTimeout(timer);
+          timer = null; selected = []; matched = 0; moves = 0; complete = false;
+          cards = shuffle(shuffle(pairs).slice(0,4).flatMap(pair => [{pair,kind:'tag',matched:false},{pair,kind:'meaning',matched:false}]));
+          showView('memory'); render();
+        }
+        function leave() {
+          if (timer) clearTimeout(timer);
+          timer = null; selected = [];
+        }
+        return { start, render, leave };
+      })();
+
       /* ==================== 14. GARAGE «HTML CUSTOMS» ==================== */
       const GarageCustoms = (() => {
         const ITEMS = [
@@ -3583,12 +3650,13 @@
         document.body.classList.toggle('city-active', name === 'city');
         document.body.classList.toggle('graffiti-active', name === 'graffiti');
         document.body.classList.toggle('bank-active', name === 'bank');
+        if (name !== 'memory') MemoryGame.leave();
         if (name !== 'chase') stopChaseTimer();
         if (name !== 'city') OpenCityGame.pause();
         if (name !== 'graffiti') GraffitiWall.stopDrawing();
         closeBanner();
 
-        ['menu', 'city', 'briefing', 'missions', 'bugs', 'chase', 'garage', 'graffiti', 'bank'].forEach(v => {
+        ['menu', 'city', 'briefing', 'missions', 'bugs', 'chase', 'garage', 'graffiti', 'bank', 'memory'].forEach(v => {
           const el = document.getElementById('view-' + v);
           if (el) el.classList.toggle('hidden', v !== name);
         });
@@ -3716,6 +3784,7 @@
       }
 
       function updateAllUI() {
+        MemoryGame.render();
         const isEn = State.lang === 'en';
         document.documentElement.lang = State.lang;
         document.getElementById('btn-hud-home').classList.toggle('hidden', State.view === 'menu');
@@ -3986,6 +4055,9 @@
             if (idx < 0) idx = 0;
             openBriefing(idx, false);
           });
+          bindClick('btn-memory-open', () => { AudioEngine.click(); MemoryGame.start(); });
+          bindClick('btn-memory-restart', () => { AudioEngine.click(); MemoryGame.start(); });
+          bindClick('btn-memory-home', () => { AudioEngine.click(); showView('menu'); });
           bindClick('btn-mode-bugs', () => { AudioEngine.click(); startBugs(); });
           bindClick('btn-mode-chase', () => { AudioEngine.click(); startChase(); });
 
