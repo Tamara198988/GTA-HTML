@@ -1,5 +1,5 @@
-const CACHE_NAME = 'neon-code-city-v1';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
+const CACHE_NAME = 'neon-code-city-v2';
+const APP_SHELL = ['./', './index.html', './assets/styles.css', './assets/app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
@@ -16,16 +16,15 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
 
-  if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).then(response => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
-      }
-      return response;
-    }).catch(() => caches.match('./index.html')));
+  const freshAsset = request.mode === 'navigate' || /\/assets\/(app\.js|styles\.css)$/.test(url.pathname);
+  if (freshAsset) {
+    const cacheKey = request.mode === 'navigate' ? './index.html' : request;
+    const network = fetch(request);
+    event.waitUntil(network.then(response => {
+      if (response.ok) return caches.open(CACHE_NAME).then(cache => cache.put(cacheKey, response.clone()));
+    }).catch(() => {}));
+    event.respondWith(network.catch(() => caches.match(cacheKey)));
     return;
   }
-
   event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
 });

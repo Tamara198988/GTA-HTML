@@ -1,0 +1,587 @@
+      /* ==================== 4. 11 DISTRICTS DATA (33 MISSIONS) ==================== */
+      const DISTRICTS = [
+        {
+          id: 0, level: 1, chapter: 'html',
+          islandEn: 'HTML Island', islandRu: 'Остров HTML',
+          nameEn: 'Palm Beach', nameRu: 'Пальмовый Пляж',
+          topicEn: 'Basic text tags: headings, paragraphs, bold & italic',
+          topicRu: 'Базовые текстовые теги: заголовки, абзацы, жирный и курсив',
+          tags: '<h1>–<h3>, <p>, <b>, <i>',
+          loreEn: 'Welcome to NEON CODE CITY, future legend! Websites are built from English command words called tags. Look at the English word behind each tag to remember it effortlessly!',
+          loreRu: 'Добро пожаловать в NEON CODE CITY, будущая легенда! Весь интернет построен из английских слов-команд — тегов. Переведи первую букву тега с английского, и ты сразу поймёшь, что он делает!',
+          cards: [
+            { tag: '<h1>–<h3>', origEn: 'from Heading', origRu: 'Heading — заголовок', whyEn: '<strong>Heading</strong> sets a title. 1 is largest main heading, 3 is a smaller subheading.', whyRu: '<strong>Heading</strong> означает «шапка, заголовок». Цифра задаёт уровень: 1 — самый крупный, 3 — поменьше.', ex: '<h1>NEON CITY</h1>' },
+            { tag: '<p>', origEn: 'from Paragraph', origRu: 'Paragraph — абзац', whyEn: 'First letter of <strong>Paragraph</strong>. Adds automatic spacing above and below text.', whyRu: 'Первая буква слова <strong>Paragraph</strong> (абзац). Браузер сам добавляет аккуратные отступы вокруг абзаца.', ex: '<p>Welcome!</p>' },
+            { tag: '<b> & <i>', origEn: 'Bold & Italic', origRu: 'Bold (жирный) & Italic (курсив)', whyEn: '<strong>Bold</strong> makes text thick and strong; <strong>Italic</strong> slants letters.', whyRu: '<strong>Bold</strong> делает буквы толстыми и заметными, а <strong>Italic</strong> — наклонными.', ex: '<p><b>VIP</b> <i>drive</i></p>' }
+          ],
+          missions: [
+            {
+              id: '1.1', reward: 100,
+              titleEn: 'Mission 1.1: Main Beach Billboard', titleRu: 'Миссия 1.1: Главный билборд пляжа',
+              descEn: 'Build a main heading <h1>NEON CITY</h1> followed by paragraph <p>Welcome!</p>.',
+              descRu: 'Собери главный заголовок <h1>NEON CITY</h1> и абзац <p>Добро пожаловать!</p>.',
+              solEn: ['<h1>', 'NEON CITY', '</h1>', '<p>', 'Welcome!', '</p>'],
+              solRu: ['<h1>', 'NEON CITY', '</h1>', '<p>', 'Добро пожаловать!', '</p>'],
+              dist: ['<h3>', '</b>']
+            },
+            {
+              id: '1.2', reward: 110,
+              titleEn: 'Mission 1.2: H2 and H3 Headings', titleRu: 'Миссия 1.2: Заголовки H2 и H3',
+              descEn: 'Create heading <h2>Palm Beach</h2> and subheading <h3>Night Drive</h3>.',
+              descRu: 'Создай заголовок <h2>Пальмовый Пляж</h2> и подзаголовок <h3>Ночной заезд</h3>.',
+              solEn: ['<h2>', 'Palm Beach', '</h2>', '<h3>', 'Night Drive', '</h3>'],
+              solRu: ['<h2>', 'Пальмовый Пляж', '</h2>', '<h3>', 'Ночной заезд', '</h3>'],
+              dist: ['<h1>', '</p>']
+            },
+            {
+              id: '1.3', reward: 120,
+              titleEn: 'Mission 1.3: Bold & Italic Text', titleRu: 'Миссия 1.3: Жирный шрифт и курсив',
+              descEn: 'Inside <p>, highlight words: <p>Free <b>entry</b> and <i>fun</i></p>.',
+              descRu: 'Внутри абзаца <p> выдели слова: <p>Вход <b>свободный</b> и <i>весёлый</i></p>.',
+              solEn: ['<p>', 'Free ', '<b>', 'entry', '</b>', ' and ', '<i>', 'fun', '</i>', '</p>'],
+              solRu: ['<p>', 'Вход ', '<b>', 'свободный', '</b>', ' и ', '<i>', 'весёлый', '</i>', '</p>'],
+              dist: ['<h3>', '</b>']
+            }
+          ]
+        },
+        {
+          id: 1, level: 2, chapter: 'html',
+          islandEn: 'HTML Island', islandRu: 'Остров HTML',
+          nameEn: 'Neon Boulevard', nameRu: 'Неоновый Бульвар',
+          topicEn: 'Bulleted/numbered lists and clickable links',
+          topicRu: 'Маркированные и нумерованные списки и кликабельные ссылки',
+          tags: '<ul>, <ol>, <li>, <a href="#">',
+          loreEn: 'Cruising onto Neon Boulevard, partner! City menus, racer checklists, and garage links are built with lists and anchor tags.',
+          loreRu: 'Выходим на Неоновый Бульвар, напарник! Меню кафе, чек-листы гонщиков и ссылки в гараж строятся из списков и ссылок.',
+          cards: [
+            { tag: '<ul> & <ol>', origEn: 'Unordered List & Ordered List', origRu: 'Unordered (маркеры) & Ordered (цифры)', whyEn: '<strong>ul</strong> creates bullet points; <strong>ol</strong> creates numbered steps 1, 2, 3.', whyRu: '<strong>ul</strong> создаёт список с точками, а <strong>ol</strong> — нумерованный список по порядку.', ex: '<ul><li>Turbo</li><li>Neon</li></ul>' },
+            { tag: '<li>', origEn: 'from List Item', origRu: 'List Item — пункт списка', whyEn: 'Every item inside <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> is wrapped in <code>&lt;li&gt;</code>.', whyRu: 'Каждый отдельный пункт внутри списка заворачивается в тег <code>&lt;li&gt;</code>.', ex: '<li>Nitro Boost</li>' },
+            { tag: '<a href="#">', origEn: 'Anchor + Hypertext Reference', origRu: 'Anchor + Hypertext Reference', whyEn: '<strong>Anchor</strong> creates a link, and <strong>href</strong> sets the target address.', whyRu: '<strong>Anchor</strong> («якорь») создаёт ссылку, а <strong>href</strong> указывает адрес перехода.', ex: '<a href="#">Garage</a>' }
+          ],
+          missions: [
+            {
+              id: '2.1', reward: 120,
+              titleEn: 'Mission 2.1: Tuning Bullet List <ul>', titleRu: 'Миссия 2.1: Список тюнинга <ul>',
+              descEn: 'Build an unordered list <ul> with two items: <li>Neon</li> and <li>Turbo</li>.',
+              descRu: 'Собери маркированный список <ul> с двумя пунктами: <li>Неон</li> и <li>Турбо</li>.',
+              solEn: ['<ul>', '<li>', 'Neon', '</li>', '<li>', 'Turbo', '</li>', '</ul>'],
+              solRu: ['<ul>', '<li>', 'Неон', '</li>', '<li>', 'Турбо', '</li>', '</ul>'],
+              dist: ['<ol>', '<b>']
+            },
+            {
+              id: '2.2', reward: 130,
+              titleEn: 'Mission 2.2: Top-2 Racers <ol>', titleRu: 'Миссия 2.2: Топ-2 гонщиков <ol>',
+              descEn: 'Build a numbered list <ol> with <li>Alex</li> and <li>Mia</li>.',
+              descRu: 'Создай нумерованный список <ol> с пунктами <li>Алекс</li> и <li>Мия</li>.',
+              solEn: ['<ol>', '<li>', 'Alex', '</li>', '<li>', 'Mia', '</li>', '</ol>'],
+              solRu: ['<ol>', '<li>', 'Алекс', '</li>', '<li>', 'Мия', '</li>', '</ol>'],
+              dist: ['</ul>', '<p>']
+            },
+            {
+              id: '2.3', reward: 140,
+              titleEn: 'Mission 2.3: Garage Link', titleRu: 'Миссия 2.3: Ссылка в автосалон',
+              descEn: 'Build <p>Click link:</p> and <a href="#">Open Garage</a>.',
+              descRu: 'Собери абзац <p>Жми на ссылку:</p> и ссылку <a href="#">Открыть гараж</a>.',
+              solEn: ['<p>', 'Click link:', '</p>', '<a href="#">', 'Open Garage', '</a>'],
+              solRu: ['<p>', 'Жми на ссылку:', '</p>', '<a href="#">', 'Открыть гараж', '</a>'],
+              dist: ['<li>', '<b>']
+            }
+          ]
+        },
+        {
+          id: 2, level: 3, chapter: 'html',
+          islandEn: 'HTML Island', islandRu: 'Остров HTML',
+          nameEn: 'Bayside Port', nameRu: 'Порт Бэйсайд',
+          topicEn: 'Images with src/alt attributes & line breaks',
+          topicRu: 'Картинки с атрибутами src/alt и перенос строк',
+          tags: '<img src="..." alt="...">, <br>',
+          loreEn: 'At Bayside Port we load bright graphics onto city billboards! Always include src (image file) and alt (text description).',
+          loreRu: 'В Порту Бэйсайд мы загружаем яркую графику на билборды города! Всегда указывай src (файл картинки) и alt (описание).',
+          cards: [
+            { tag: '<img src="..." alt="...">', origEn: 'Image + Source + Alt', origRu: 'Image + Source + Alt', whyEn: '<strong>src</strong> sets the image file; <strong>alt</strong> provides accessible text description.', whyRu: '<strong>src</strong> (Source) задаёт файл картинки, а <strong>alt</strong> (Alternative) — её текстовое описание.', ex: '<img src="car.png" alt="Car">' },
+            { tag: '<br>', origEn: 'from line Break', origRu: 'line Break — разрыв строки', whyEn: 'Works like Enter to move text or an image onto a new line inside a paragraph.', whyRu: 'Работает как клавиша Enter — переносит текст или картинку на новую строчку.', ex: '<p>Summer<br><img src="palm.png" alt="Palm"></p>' }
+          ],
+          missions: [
+            {
+              id: '3.1', reward: 140,
+              titleEn: 'Mission 3.1: Heading, Text & Cyber Cat', titleRu: 'Миссия 3.1: Заголовок, текст и кибер-кот',
+              descEn: 'Assemble <h2>My Partner</h2>, <p>Cyber cat ready!</p>, and <img src="cat.png" alt="Cat"> below.',
+              descRu: 'Собери <h2>Мой напарник</h2>, <p>Кибер-кот готов!</p> и <img src="cat.png" alt="Кот"> после текста.',
+              solEn: ['<h2>', 'My Partner', '</h2>', '<p>', 'Cyber cat ready!', '</p>', '<img src="cat.png" alt="Cat">'],
+              solRu: ['<h2>', 'Мой напарник', '</h2>', '<p>', 'Кибер-кот готов!', '</p>', '<img src="cat.png" alt="Кот">'],
+              dist: ['</img>', '<br>']
+            },
+            {
+              id: '3.2', reward: 150,
+              titleEn: 'Mission 3.2: Text, Line Break & Palm', titleRu: 'Миссия 3.2: Текст, перенос и пальма',
+              descEn: 'Inside <p> write "Summer in town", add <br> and <img src="palm.png" alt="Palm">.',
+              descRu: 'Внутри <p> напиши «Лето в городе», добавь <br> и <img src="palm.png" alt="Пальма">.',
+              solEn: ['<p>', 'Summer in town', '<br>', '<img src="palm.png" alt="Palm">', '</p>'],
+              solRu: ['<p>', 'Лето в городе', '<br>', '<img src="palm.png" alt="Пальма">', '</p>'],
+              dist: ['</br>', '<h3>']
+            },
+            {
+              id: '3.3', reward: 160,
+              titleEn: 'Mission 3.3: Racer Card with Photo', titleRu: 'Миссия 3.3: Карточка болида с фото снизу',
+              descEn: 'Build <h3>New Racer</h3>, <p>Speed <b>300 km/h</b></p>, and <img src="car.png" alt="Car">.',
+              descRu: 'Собери <h3>Новый болид</h3>, <p>Скорость <b>300 км/ч</b></p> и <img src="car.png" alt="Авто">.',
+              solEn: ['<h3>', 'New Racer', '</h3>', '<p>', 'Speed ', '<b>', '300 km/h', '</b>', '</p>', '<img src="car.png" alt="Car">'],
+              solRu: ['<h3>', 'Новый болид', '</h3>', '<p>', 'Скорость ', '<b>', '300 км/ч', '</b>', '</p>', '<img src="car.png" alt="Авто">'],
+              dist: ['<i>']
+            }
+          ]
+        },
+        {
+          id: 3, level: 4, chapter: 'html',
+          islandEn: 'HTML Island', islandRu: 'Остров HTML',
+          nameEn: 'Downtown Neon', nameRu: 'Центр Неон-Сити',
+          topicEn: 'Tables: rows, header cells & data cells',
+          topicRu: 'Таблицы: строки, ячейки-заголовки и ячейки данных',
+          tags: '<table>, <tr>, <th>, <td>',
+          loreEn: 'Welcome to Downtown Neon, friends! Price lists and leaderboards use four core table tags.',
+          loreRu: 'Добро пожаловать в Центр Неон-Сити, друзья! Прайс-листы и таблицы рекордов строятся из четырёх главных тегов.',
+          cards: [
+            { tag: '<table> & <tr>', origEn: 'Table & Table Row', origRu: 'Table (таблица) & Table Row (строка)', whyEn: '<strong>table</strong> creates the outer grid; <strong>tr</strong> defines one horizontal row.', whyRu: '<strong>table</strong> создаёт внешнюю сетку, а <strong>tr</strong> (Table Row) — один горизонтальный ряд.', ex: '<table><tr>...</tr></table>' },
+            { tag: '<th>', origEn: 'from Table Header', origRu: 'Table Header — заголовок столбца', whyEn: 'Makes column titles bold and centered automatically.', whyRu: 'Делает заголовок столбца жирным и выравнивает по центру.', ex: '<tr><th>Part</th><th>Price</th></tr>' },
+            { tag: '<td>', origEn: 'from Table Data', origRu: 'Table Data — ячейка данных', whyEn: 'Initials of <strong>T</strong>able <strong>D</strong>ata — a standard cell inside a row.', whyRu: 'Первые буквы <strong>T</strong>able <strong>D</strong>ata — обычная ячейка с данными.', ex: '<td>500$</td>' }
+          ],
+          missions: [
+            {
+              id: '4.1', reward: 160,
+              titleEn: 'Mission 4.1: Table Header Row <th>', titleRu: 'Миссия 4.1: Шапка таблицы <th>',
+              descEn: 'Create <table> with row <tr> and header cells <th>Part</th> and <th>Price</th>.',
+              descRu: 'Создай <table> со строкой <tr> и заголовками <th>Деталь</th> и <th>Цена</th>.',
+              solEn: ['<table>', '<tr>', '<th>', 'Part', '</th>', '<th>', 'Price', '</th>', '</tr>', '</table>'],
+              solRu: ['<table>', '<tr>', '<th>', 'Деталь', '</th>', '<th>', 'Цена', '</th>', '</tr>', '</table>'],
+              dist: ['<p>']
+            },
+            {
+              id: '4.2', reward: 175,
+              titleEn: 'Mission 4.2: 2×2 Tuning Price List', titleRu: 'Миссия 4.2: Прайс-лист тюнинга 2×2',
+              descEn: 'Build a 2-row table: (Rims | 200$) and (Neon | 300$).',
+              descRu: 'Собери таблицу из 2 строк: (Диски | 200$) и (Неон | 300$).',
+              solEn: ['<table>', '<tr>', '<td>Rims</td>', '<td>200$</td>', '</tr>', '<tr>', '<td>Neon</td>', '<td>300$</td>', '</tr>', '</table>'],
+              solRu: ['<table>', '<tr>', '<td>Диски</td>', '<td>200$</td>', '</tr>', '<tr>', '<td>Неон</td>', '<td>300$</td>', '</tr>', '</table>'],
+              dist: ['<td>Empty</td>']
+            },
+            {
+              id: '4.3', reward: 190,
+              titleEn: 'Mission 4.3: Leaderboard with <th> & <td>', titleRu: 'Миссия 4.3: Таблица рекордов с <th> и <td>',
+              descEn: 'Build 3 rows: header (Player | Score), then (Alex | 900) and (Mia | 950).',
+              descRu: 'Собери 3 строки: шапка (Игрок | Очки), затем (Алекс | 900) и (Мия | 950).',
+              solEn: ['<table>', '<tr>', '<th>Player</th>', '<th>Score</th>', '</tr>', '<tr>', '<td>Alex</td>', '<td>900</td>', '</tr>', '<tr>', '<td>Mia</td>', '<td>950</td>', '</tr>', '</table>'],
+              solRu: ['<table>', '<tr>', '<th>Игрок</th>', '<th>Очки</th>', '</tr>', '<tr>', '<td>Алекс</td>', '<td>900</td>', '</tr>', '<tr>', '<td>Мия</td>', '<td>950</td>', '</tr>', '</table>'],
+              dist: ['<td>0</td>']
+            }
+          ]
+        },
+        {
+          id: 4, level: 5, chapter: 'html',
+          islandEn: 'HTML Island', islandRu: 'Остров HTML',
+          nameEn: 'Business District', nameRu: 'Деловой Квартал',
+          topicEn: 'Inline style attribute: color, background-color & border',
+          topicRu: 'Атрибут style: цвет текста, цвет фона и рамка',
+          tags: 'style="color; background-color; border"',
+          loreEn: 'Everything shines in the Business District, junior designer! Add inline styles directly inside HTML tags via style="...".',
+          loreRu: 'В Деловом Квартале всё сияет, юный дизайнер! Подключаем оформление прямо внутри HTML-тега через атрибут style="...".',
+          cards: [
+            { tag: 'background-color', origEn: 'Background + Color', origRu: 'Background (фон) + Color', whyEn: 'Fills the backdrop behind text or a container.', whyEn: 'Fills the backdrop behind text or a container.', whyRu: 'Заливает цветом фон за текстом или блоком.', ex: 'background-color: #1a1a2e;' },
+            { tag: 'color', origEn: 'from Color', origRu: 'Color — цвет текста', whyEn: 'Sets the color of the text letters.', whyRu: 'Меняет цвет самих букв текста.', ex: 'color: yellow;' },
+            { tag: 'border', origEn: 'from Border', origRu: 'Border — рамка', whyEn: 'Draws an outline around an element: thickness, line style, and color.', whyRu: 'Рисует рамку вокруг элемента: толщину, стиль линии и цвет.', ex: 'border: 2px solid cyan;' }
+          ],
+          missions: [
+            {
+              id: '5.1', reward: 185,
+              titleEn: 'Mission 5.1: Neon Background & Color', titleRu: 'Миссия 5.1: Неоновый фон и цвет текста',
+              descEn: 'Style <h2> with background-color: #1a1a2e; and color: yellow;.',
+              descRu: 'Оформи заголовок <h2> с background-color: #1a1a2e; и color: yellow;.',
+              solEn: ['<h2 ', 'style="background-color: #1a1a2e; color: yellow;"', '>', 'BUSINESS HQ', '</h2>'],
+              solRu: ['<h2 ', 'style="background-color: #1a1a2e; color: yellow;"', '>', 'BUSINESS HQ', '</h2>'],
+              dist: ['style="color: #1a1a2e;"']
+            },
+            {
+              id: '5.2', reward: 200,
+              titleEn: 'Mission 5.2: Cyber Border Frame', titleRu: 'Миссия 5.2: Кибер-рамка border',
+              descEn: 'Add style="border: 2px solid cyan;" to paragraph "VIP Zone".',
+              descRu: 'Добавь рамку style="border: 2px solid cyan;" к абзацу «VIP-зона».',
+              solEn: ['<p ', 'style="border: 2px solid cyan;"', '>', 'VIP Zone', '</p>'],
+              solRu: ['<p ', 'style="border: 2px solid cyan;"', '>', 'VIP-зона', '</p>'],
+              dist: ['style="color: cyan;"']
+            },
+            {
+              id: '5.3', reward: 225,
+              titleEn: 'Mission 5.3: Triple Style Combo', titleRu: 'Миссия 5.3: Тройное комбо стилей',
+              descEn: 'Style <p> with background-color: black, color: #4cd137, and border: 2px solid #ff2a85.',
+              descRu: 'Сделай вывеску <p> сразу с background-color: black, color: #4cd137 и border: 2px solid #ff2a85.',
+              solEn: ['<p ', 'style="background-color: black; color: #4cd137; border: 2px solid #ff2a85;"', '>', 'NEON CLUB', '</p>'],
+              solRu: ['<p ', 'style="background-color: black; color: #4cd137; border: 2px solid #ff2a85;"', '>', 'NEON CLUB', '</p>'],
+              dist: ['style="border: 1px solid black;"']
+            }
+          ]
+        },
+        {
+          id: 5, level: 6, chapter: 'html',
+          islandEn: 'HTML Island', islandRu: 'Остров HTML',
+          nameEn: 'Vine-Star Studio', nameRu: 'Студия Вайн-Стар',
+          topicEn: 'Containers div & span + class attribute',
+          topicRu: 'Контейнеры div и span + атрибут class',
+          tags: '<div>, <span>, class="..."',
+          loreEn: 'Welcome to Vine-Star Studio! Real web designers group elements into <div> cards and label them with class="..." names.',
+          loreRu: 'Добро пожаловать в Студию Вайн-Стар! Настоящие веб-дизайнеры собирают блоки в контейнеры <div> и дают им имена через class="...".',
+          cards: [
+            { tag: '<div>', origEn: 'from Division', origRu: 'Division — раздел, блок', whyEn: 'A block container grouping headings, text, and images into one card.', whyRu: 'Большой блок-контейнер, объединяющий заголовок, текст и картинку в единую карточку.', ex: '<div class="card">...</div>' },
+            { tag: '<span>', origEn: 'from Span', origRu: 'Span — отрезок текста', whyEn: 'Wraps a word inline inside a sentence without breaking the line.', whyRu: 'Аккуратно выделяет отдельное слово внутри строки без переноса на новую.', ex: '<h3>Rank: <span>PRO</span></h3>' },
+            { tag: 'class="..."', origEn: 'from Class label', origRu: 'Class — имя стиля группы', whyEn: 'Gives an element a reusable role name like <code>class="vip-card"</code>.', whyRu: 'Присваивает элементу понятное имя роли, например <code>class="vip-card"</code>.', ex: '<div class="vip-card">...</div>' }
+          ],
+          missions: [
+            {
+              id: '6.1', reward: 215,
+              titleEn: 'Mission 6.1: Card Container with class', titleRu: 'Миссия 6.1: Контейнер с атрибутом class',
+              descEn: 'Wrap <h2>Studio Pass</h2> and <p>Stage 6</p> inside <div class="card">...</div>.',
+              descRu: 'Оберни <h2>Пропуск в студию</h2> и <p>Этап 6</p> внутрь <div class="card">...</div>.',
+              solEn: ['<div class="card">', '<h2>Studio Pass</h2>', '<p>Stage 6</p>', '</div>'],
+              solRu: ['<div class="card">', '<h2>Пропуск в студию</h2>', '<p>Этап 6</p>', '</div>'],
+              dist: ['<table>']
+            },
+            {
+              id: '6.2', reward: 235,
+              titleEn: 'Mission 6.2: Inline Highlight with <span>', titleRu: 'Миссия 6.2: Выделение слова тегом <span>',
+              descEn: 'Inside <h3>, highlight <span style="color: #ffd166;">SUPERSTAR</span>.',
+              descRu: 'Внутри заголовка <h3> выдели слово <span style="color: #ffd166;">СУПЕРЗВЕЗДА</span>.',
+              solEn: ['<h3>', 'Status: ', '<span style="color: #ffd166;">', 'SUPERSTAR', '</span>', '</h3>'],
+              solRu: ['<h3>', 'Статус: ', '<span style="color: #ffd166;">', 'СУПЕРЗВЕЗДА', '</span>', '</h3>'],
+              dist: ['<div>']
+            },
+            {
+              id: '6.3', reward: 255,
+              titleEn: 'Mission 6.3: Styled Studio Card', titleRu: 'Миссия 6.3: Дизайнерская карточка студии',
+              descEn: 'Build <div class="hero-box" style="background-color: #1a1a2e; border: 2px solid #00f0ff;"> with heading and car.png.',
+              descRu: 'Собери <div class="hero-box" style="background-color: #1a1a2e; border: 2px solid #00f0ff;"> с заголовком и car.png.',
+              solEn: [
+                '<div class="hero-box" style="background-color: #1a1a2e; border: 2px solid #00f0ff;">',
+                '<h2>My Garage</h2>',
+                '<img src="car.png" alt="Sports Car">',
+                '</div>'
+              ],
+              solRu: [
+                '<div class="hero-box" style="background-color: #1a1a2e; border: 2px solid #00f0ff;">',
+                '<h2>Мой гараж</h2>',
+                '<img src="car.png" alt="Спорткар">',
+                '</div>'
+              ],
+              dist: ['</table>']
+            }
+          ]
+        },
+        {
+          id: 6, level: 7, chapter: 'html',
+          islandEn: 'HTML Island', islandRu: 'Остров HTML',
+          nameEn: 'Star Island', nameRu: 'Остров Звёзд',
+          topicEn: 'HTML Island Finale: Complete Mini-Page Assembly',
+          topicRu: 'Финал Острова HTML: сборка полноценной мини-страницы',
+          tags: '<div> + <h2> + <ul> + <table> + <img>',
+          loreEn: 'Final district of HTML Island, future legend! Combine containers, lists, tables, and images. Beat this level to lower the bridges to Neon-City CSS!',
+          loreRu: 'Финальный район Острова HTML, будущая легенда! Объединяем контейнеры, списки, таблицы и картинки. Пройди этот уровень, чтобы открыть мосты в Неон-Сити CSS!',
+          cards: [
+            { tag: 'Full Mini-Site', origEn: 'Combining all HTML blocks', origRu: 'Объединяем все блоки HTML', whyEn: 'A real web page combines a wrapper <code>&lt;div&gt;</code>, headings, lists or tables, and images.', whyRu: 'Настоящая веб-страница объединяет контейнер <code>&lt;div&gt;</code>, заголовки, списки или таблицы и картинки.', ex: '<div><h2>Title</h2><ul><li>Item</li></ul></div>' },
+            { tag: '<td></td>', origEn: 'Empty Table Spacer', origRu: 'Пустая ячейка-отступ', whyEn: 'An empty <code>&lt;td&gt;&lt;/td&gt;</code> keeps grid columns aligned cleanly.', whyRu: 'Пустая пара <code>&lt;td&gt;&lt;/td&gt;</code> сохраняет ровную сетку столбцов.', ex: '<tr><td></td><td><img src="crown.png" alt="Crown"></td></tr>' }
+          ],
+          missions: [
+            {
+              id: '7.1', reward: 250,
+              titleEn: 'Mission 7.1: Mini-Profile with List', titleRu: 'Миссия 7.1: Мини-профиль со списком',
+              descEn: 'Build a dark <div> card with <h2>Racer Profile</h2> and <ul> list of <li>Speed</li> and <li>Style</li>.',
+              descRu: 'Собери тёмную карточку <div> с <h2>Профиль гонщика</h2> и списком <ul> из <li>Скорость</li> и <li>Стиль</li>.',
+              solEn: [
+                '<div style="background-color: #141a34; border: 2px solid #00f0ff;">',
+                '<h2>Racer Profile</h2>',
+                '<ul><li>Speed</li><li>Style</li></ul>',
+                '</div>'
+              ],
+              solRu: [
+                '<div style="background-color: #141a34; border: 2px solid #00f0ff;">',
+                '<h2>Профиль гонщика</h2>',
+                '<ul><li>Скорость</li><li>Стиль</li></ul>',
+                '</div>'
+              ],
+              dist: ['<ol>']
+            },
+            {
+              id: '7.2', reward: 280,
+              titleEn: 'Mission 7.2: Trophy Grid with Blank Cell', titleRu: 'Миссия 7.2: Сетка трофеев с пустой ячейкой',
+              descEn: 'Create <table> with empty <td></td> and <td><img src="crown.png" alt="Crown"></td>.',
+              descRu: 'Создай таблицу <table> с пустой ячейкой <td></td> и <td><img src="crown.png" alt="Корона"></td>.',
+              solEn: ['<table>', '<tr>', '<td></td>', '<td>', '<img src="crown.png" alt="Crown">', '</td>', '</tr>', '</table>'],
+              solRu: ['<table>', '<tr>', '<td></td>', '<td>', '<img src="crown.png" alt="Корона">', '</td>', '</tr>', '</table>'],
+              dist: ['<td>Empty</td>']
+            },
+            {
+              id: '7.3', reward: 360,
+              titleEn: 'Mission 7.3: Star Island Grand Card', titleRu: 'Миссия 7.3: Гранд-карточка Острова Звёзд',
+              descEn: 'Assemble the HTML Island finale card with styled container, LEGEND span, and crown.png!',
+              descRu: 'Собери финальную карточку Острова HTML со стилизованным блоком, словом ЛЕГЕНДА и короной crown.png!',
+              solEn: [
+                '<div style="background-color: #120d24; border: 2px solid #ff2a85; color: white;">',
+                '<h3>Star: ',
+                '<span style="color: #ffd166;">LEGEND</span>',
+                '</h3>',
+                '<img src="crown.png" alt="Crown">',
+                '</div>'
+              ],
+              solRu: [
+                '<div style="background-color: #120d24; border: 2px solid #ff2a85; color: white;">',
+                '<h3>Звезда: ',
+                '<span style="color: #ffd166;">ЛЕГЕНДА</span>',
+                '</h3>',
+                '<img src="crown.png" alt="Корона">',
+                '</div>'
+              ],
+              dist: ['<td></td>']
+            }
+          ]
+        },
+        /* ==================== CHAPTER 2: NEON-CITY CSS (LEVELS 8–11) ==================== */
+        {
+          id: 7, level: 8, chapter: 'css',
+          islandEn: 'Neon-City CSS', islandRu: 'Неон-Сити CSS',
+          nameEn: 'Palette District', nameRu: 'Район Палитры',
+          topicEn: 'CSS Basics: <style>, color, background-color, font-size & font-family',
+          topicRu: 'CSS База: тег <style>, цвета, font-size и font-family',
+          tags: '<style>, font-size, font-family',
+          loreEn: 'Bridges are down — welcome to Neon-City CSS, code master! Inside <style> we define design rules for elements across the page.',
+          loreRu: 'Мосты открыты — добро пожаловать в Неон-Сити CSS, мастер кода! Внутри тега <style> мы задаём общие правила красоты для элементов на странице.',
+          cards: [
+            { tag: '<style>', origEn: 'from Style sheet', origRu: 'Style sheet — таблица стилей', whyEn: 'Target a tag name (like <code>h2</code>) and list its visual rules inside curly braces <code>{ ... }</code>.', whyRu: 'Указываем имя тега (например, <code>h2</code>) и в скобках <code>{ ... }</code> пишем его оформление.', ex: '<style>h2 { color: #00f0ff; }</style>' },
+            { tag: 'font-size', origEn: 'Font + Size', origRu: 'Font (шрифт) + Size (размер)', whyEn: 'Sets letter height in pixels (<code>px</code>).', whyRu: 'Задаёт высоту букв в пикселях (<code>px</code>).', ex: 'font-size: 28px;' },
+            { tag: 'font-family', origEn: 'Font + Family', origRu: 'Font (шрифт) + Family (семейство)', whyEn: 'Chooses the typeface style, such as coder <code>monospace</code>.', whyRu: 'Выбирает стиль шрифта: например, компьютерный <code>monospace</code>.', ex: 'font-family: monospace;' }
+          ],
+          missions: [
+            {
+              id: '8.1', reward: 250,
+              titleEn: 'Mission 8.1: CSS Rule for Heading', titleRu: 'Миссия 8.1: Правило стиля для заголовка',
+              descEn: 'Use <style> to set h2 color: #00f0ff; and font-size: 28px;, then add <h2>NEON CSS</h2>.',
+              descRu: 'Задай через <style> для h2 цвет #00f0ff и font-size: 28px;, а ниже добавь <h2>NEON CSS</h2>.',
+              solEn: ['<style>', 'h2 { color: #00f0ff; font-size: 28px; }', '</style>', '<h2>NEON CSS</h2>'],
+              solRu: ['<style>', 'h2 { color: #00f0ff; font-size: 28px; }', '</style>', '<h2>NEON CSS</h2>'],
+              dist: ['font-size: 10px;']
+            },
+            {
+              id: '8.2', reward: 270,
+              titleEn: 'Mission 8.2: Coder Monospace Font', titleRu: 'Миссия 8.2: Компьютерный шрифт monospace',
+              descEn: 'Style <p> with background #141a34, yellow text, and font-family: monospace;.',
+              descRu: 'Сделай <p> с фоном #141a34, жёлтым текстом и шрифтом font-family: monospace;.',
+              solEn: ['<p ', 'style="background-color: #141a34; color: #ffd166; font-family: monospace;"', '>', 'SYSTEM ONLINE', '</p>'],
+              solRu: ['<p ', 'style="background-color: #141a34; color: #ffd166; font-family: monospace;"', '>', 'SYSTEM ONLINE', '</p>'],
+              dist: ['style="font-size: 12px;"']
+            },
+            {
+              id: '8.3', reward: 290,
+              titleEn: 'Mission 8.3: Palette Sign via <style>', titleRu: 'Миссия 8.3: Вывеска Палитры в <style>',
+              descEn: 'Style p in <style> (bg #1f1135, color #ff2a85, size 20px) and add <p>PALETTE DISTRICT</p>.',
+              descRu: 'Оформи p через <style> (фон #1f1135, цвет #ff2a85, размер 20px) и выведи <p>PALETTE DISTRICT</p>.',
+              solEn: ['<style>', 'p { background-color: #1f1135; color: #ff2a85; font-size: 20px; }', '</style>', '<p>PALETTE DISTRICT</p>'],
+              solRu: ['<style>', 'p { background-color: #1f1135; color: #ff2a85; font-size: 20px; }', '</style>', '<p>PALETTE DISTRICT</p>'],
+              dist: ['<div>']
+            }
+          ]
+        },
+        {
+          id: 8, level: 9, chapter: 'css',
+          islandEn: 'Neon-City CSS', islandRu: 'Неон-Сити CSS',
+          nameEn: 'Box Model District', nameRu: 'Район Рамок',
+          topicEn: 'CSS Box Model: padding, margin, border & border-radius',
+          topicRu: 'CSS Box Model: padding, margin, border и border-radius',
+          tags: 'padding, margin, border, border-radius',
+          loreEn: 'In Box Model District we master the secret of sleek buttons and cards — inner/outer spacing and rounded corners!',
+          loreRu: 'В Районе Рамок мы изучаем главный секрет красивых карточек и кнопок — внутренние и внешние отступы, напарник!',
+          cards: [
+            { tag: 'padding', origEn: 'from Padding', origRu: 'Padding — внутренний отступ', whyEn: 'Cushioning space <strong>inside</strong> the border so text never touches the edges.', whyRu: 'Отступ <strong>внутри</strong> рамки, чтобы текст не прилипал к краям карточки.', ex: 'padding: 16px;' },
+            { tag: 'margin', origEn: 'from Margin', origRu: 'Margin — внешний отступ', whyEn: 'Outer space <strong>outside</strong> the border separating neighboring cards.', whyRu: 'Отступ <strong>снаружи</strong> рамки между соседними блоками.', ex: 'margin: 12px;' },
+            { tag: 'border-radius', origEn: 'Border + Radius', origRu: 'Border + Radius — скругление', whyEn: 'Rounds sharp corners of a box or button.', whyRu: 'Скругляет острые углы рамки, делая карточку плавной.', ex: 'border-radius: 14px;' }
+          ],
+          missions: [
+            {
+              id: '9.1', reward: 280,
+              titleEn: 'Mission 9.1: Roomy Card with Padding', titleRu: 'Миссия 9.1: Просторная карточка с padding',
+              descEn: 'Build a <div> with padding: 16px; and border: 2px solid #00f0ff;.',
+              descRu: 'Собери <div> с padding: 16px; и рамкой border: 2px solid #00f0ff;.',
+              solEn: ['<div ', 'style="padding: 16px; border: 2px solid #00f0ff; background-color: #10162e;"', '>', 'Breathing room inside!', '</div>'],
+              solRu: ['<div ', 'style="padding: 16px; border: 2px solid #00f0ff; background-color: #10162e;"', '>', 'Воздух внутри рамки!', '</div>'],
+              dist: ['style="margin: 0px;"']
+            },
+            {
+              id: '9.2', reward: 300,
+              titleEn: 'Mission 9.2: Rounded Neon Button', titleRu: 'Миссия 9.2: Скруглённая неоновая кнопка',
+              descEn: 'Create a <div> pill button with border-radius: 18px;, padding: 12px;, and pink background.',
+              descRu: 'Создай кнопку <div> с border-radius: 18px;, padding: 12px; и розовым фоном.',
+              solEn: ['<div ', 'style="background-color: #ff2a85; color: white; padding: 12px; border-radius: 18px;"', '>', 'START RACE 🚀', '</div>'],
+              solRu: ['<div ', 'style="background-color: #ff2a85; color: white; padding: 12px; border-radius: 18px;"', '>', 'СТАРТ ГОНКИ 🚀', '</div>'],
+              dist: ['style="border-radius: 0px;"']
+            },
+            {
+              id: '9.3', reward: 320,
+              titleEn: 'Mission 9.3: Complete Box Model Card', titleRu: 'Миссия 9.3: Полный набор Box Model',
+              descEn: 'Build a card with padding: 14px;, margin: 10px;, border, and border-radius: 14px;.',
+              descRu: 'Собери карточку с padding: 14px;, margin: 10px;, рамкой и border-radius: 14px;.',
+              solEn: [
+                '<div style="background-color: #141b34; border: 2px solid #ffd166; border-radius: 14px; padding: 14px; margin: 10px;">',
+                '<h3>BOX MODEL</h3>',
+                '<p>Perfect geometry!</p>',
+                '</div>'
+              ],
+              solRu: [
+                '<div style="background-color: #141b34; border: 2px solid #ffd166; border-radius: 14px; padding: 14px; margin: 10px;">',
+                '<h3>BOX MODEL</h3>',
+                '<p>Идеальная геометрия!</p>',
+                '</div>'
+              ],
+              dist: ['<table>']
+            }
+          ]
+        },
+        {
+          id: 9, level: 10, chapter: 'css',
+          islandEn: 'Neon-City CSS', islandRu: 'Неон-Сити CSS',
+          nameEn: 'Flexbox Port', nameRu: 'Flexbox-Порт',
+          topicEn: 'CSS Flexbox: display: flex, justify-content, align-items & gap',
+          topicRu: 'CSS Flexbox: display: flex, justify-content, align-items и gap',
+          tags: 'display: flex, justify-content, align-items, gap',
+          loreEn: 'Welcome to Flexbox Port! Flexbox lines blocks up side by side like race cars on a starting grid!',
+          loreRu: 'Добро пожаловать в Flexbox-Порт! Flexbox ставит блоки в ровный горизонтальный ряд, как спорткары на стартовой линии!',
+          cards: [
+            { tag: 'display: flex;', origEn: 'Flexible row layout', origRu: 'Flexible layout — гибкий ряд', whyEn: 'Switches a container into row mode so child elements sit side by side.', whyRu: 'Включает гибкий режим контейнера: дочерние блоки встают рядом друг с другом.', ex: 'display: flex;' },
+            { tag: 'justify-content', origEn: 'Horizontal alignment', origRu: 'Justify — выравнивание в ряду', whyEn: '<code>center</code> centers items; <code>space-between</code> pushes them to opposite edges.', whyRu: '<code>center</code> собирает блоки в центре, а <code>space-between</code> раздвигает по краям.', ex: 'justify-content: center;' },
+            { tag: 'align-items & gap', origEn: 'Vertical align & Gap', origRu: 'Align (по высоте) & Gap (зазор)', whyEn: '<code>align-items: center</code> centers vertically; <code>gap</code> adds clean spacing.', whyRu: '<code>align-items: center</code> выравнивает по вертикали, а <code>gap</code> задаёт промежуток.', ex: 'align-items: center; gap: 12px;' }
+          ],
+          missions: [
+            {
+              id: '10.1', reward: 310,
+              titleEn: 'Mission 10.1: Two Badges in a Row', titleRu: 'Миссия 10.1: Два бейджа в ряд с gap',
+              descEn: 'Enable display: flex; gap: 12px; on <div> so two badges sit side by side.',
+              descRu: 'Включи display: flex; gap: 12px; у <div>, чтобы два бейджа встали рядом.',
+              solEn: [
+                '<div style="display: flex; gap: 12px;">',
+                '<div style="background-color: #ff2a85; padding: 10px; border-radius: 8px;">HTML</div>',
+                '<div style="background-color: #00f0ff; color: black; padding: 10px; border-radius: 8px;">CSS</div>',
+                '</div>'
+              ],
+              solRu: [
+                '<div style="display: flex; gap: 12px;">',
+                '<div style="background-color: #ff2a85; padding: 10px; border-radius: 8px;">HTML</div>',
+                '<div style="background-color: #00f0ff; color: black; padding: 10px; border-radius: 8px;">CSS</div>',
+                '</div>'
+              ],
+              dist: ['<br>']
+            },
+            {
+              id: '10.2', reward: 330,
+              titleEn: 'Mission 10.2: Perfect Center Alignment', titleRu: 'Миссия 10.2: Выравнивание по центру',
+              descEn: 'Build a banner with display: flex; justify-content: center; align-items: center; gap: 12px; and car.png.',
+              descRu: 'Собери панель с display: flex; justify-content: center; align-items: center; gap: 12px; и car.png.',
+              solEn: [
+                '<div style="display: flex; justify-content: center; align-items: center; gap: 12px; background-color: #10162e; padding: 12px; border-radius: 12px;">',
+                '<img src="car.png" alt="Car">',
+                '<h3>TURBO FLEX</h3>',
+                '</div>'
+              ],
+              solRu: [
+                '<div style="display: flex; justify-content: center; align-items: center; gap: 12px; background-color: #10162e; padding: 12px; border-radius: 12px;">',
+                '<img src="car.png" alt="Авто">',
+                '<h3>TURBO FLEX</h3>',
+                '</div>'
+              ],
+              dist: ['<td></td>']
+            },
+            {
+              id: '10.3', reward: 350,
+              titleEn: 'Mission 10.3: Navbar space-between', titleRu: 'Миссия 10.3: Шапка сайта space-between',
+              descEn: 'Push logo and score to opposite edges with display: flex; justify-content: space-between; align-items: center;.',
+              descRu: 'Разнеси логотип и счёт по краям с помощью display: flex; justify-content: space-between; align-items: center;.',
+              solEn: [
+                '<div style="display: flex; justify-content: space-between; align-items: center; background-color: #182040; padding: 12px; border: 2px solid #4cd137; border-radius: 10px;">',
+                '<b>NEON CSS</b>',
+                '<span style="color: #4cd137;">$9999</span>',
+                '</div>'
+              ],
+              solRu: [
+                '<div style="display: flex; justify-content: space-between; align-items: center; background-color: #182040; padding: 12px; border: 2px solid #4cd137; border-radius: 10px;">',
+                '<b>NEON CSS</b>',
+                '<span style="color: #4cd137;">$9999</span>',
+                '</div>'
+              ],
+              dist: ['</table>']
+            }
+          ]
+        },
+        {
+          id: 10, level: 11, chapter: 'css',
+          islandEn: 'Neon-City CSS', islandRu: 'Неон-Сити CSS',
+          nameEn: 'Animation Alley', nameRu: 'Аллея Анимаций',
+          topicEn: 'CSS Effects: box-shadow, opacity, transform & transition',
+          topicRu: 'CSS Эффекты: box-shadow, opacity, transform и transition',
+          tags: 'box-shadow, opacity, transform, transition',
+          loreEn: 'Grand finale of the metropolis — Animation Alley! Add neon glows, glass transparency, and smooth transitions!',
+          loreRu: 'Финальный уровень мегаполиса — Аллея Анимаций! Добавим неоновое свечение, стеклянную прозрачность и плавные переходы!',
+          cards: [
+            { tag: 'box-shadow', origEn: 'Box + Shadow', origRu: 'Box + Shadow — неоновая тень', whyEn: 'Casts a drop shadow or vibrant neon glow around a card.', whyRu: 'Создаёт внешнюю тень или яркое неоновое свечение вокруг карточки.', ex: 'box-shadow: 0 0 18px #00f0ff;' },
+            { tag: 'opacity', origEn: 'from Opacity', origRu: 'Opacity — непрозрачность', whyEn: 'Sets transparency from <code>0</code> to <code>1</code>. <code>0.85</code> creates frosted glass.', whyRu: 'Задаёт прозрачность от <code>0</code> (невидимый) до <code>1</code> (плотный). <code>0.85</code> создаёт эффект стекла.', ex: 'opacity: 0.85;' },
+            { tag: 'transform & transition', origEn: 'Transform + Transition', origRu: 'Transform + Transition', whyEn: '<code>transform: scale(1.05)</code> scales a card; <code>transition: 0.3s</code> animates it smoothly.', whyRu: '<code>transform: scale(1.05)</code> масштабирует элемент, а <code>transition: 0.3s</code> делает переход плавным.', ex: 'transition: 0.3s; transform: scale(1.05);' }
+          ],
+          missions: [
+            {
+              id: '11.1', reward: 350,
+              titleEn: 'Mission 11.1: Neon Glow box-shadow', titleRu: 'Миссия 11.1: Неоновое свечение box-shadow',
+              descEn: 'Build a rounded <div> card glowing with box-shadow: 0 0 18px #00f0ff;.',
+              descRu: 'Собери карточку <div> с подсветкой box-shadow: 0 0 18px #00f0ff; и скруглением.',
+              solEn: [
+                '<div style="background-color: #0e152c; border: 2px solid #00f0ff; box-shadow: 0 0 18px #00f0ff; padding: 14px; border-radius: 12px;">',
+                '<h3>NEON GLOW</h3>',
+                '</div>'
+              ],
+              solRu: [
+                '<div style="background-color: #0e152c; border: 2px solid #00f0ff; box-shadow: 0 0 18px #00f0ff; padding: 14px; border-radius: 12px;">',
+                '<h3>NEON GLOW</h3>',
+                '</div>'
+              ],
+              dist: ['opacity: 0;']
+            },
+            {
+              id: '11.2', reward: 380,
+              titleEn: 'Mission 11.2: Glass Card with opacity', titleRu: 'Миссия 11.2: Стеклянный блок opacity',
+              descEn: 'Create a translucent block with opacity: 0.85; and pink glow box-shadow: 0 0 16px #ff2a85;.',
+              descRu: 'Создай полупрозрачный блок с opacity: 0.85; и розовой тенью box-shadow: 0 0 16px #ff2a85;.',
+              solEn: [
+                '<div style="background-color: #241038; opacity: 0.85; box-shadow: 0 0 16px #ff2a85; padding: 14px; border-radius: 12px;">',
+                '<p>Frosted Glass CSS</p>',
+                '</div>'
+              ],
+              solRu: [
+                '<div style="background-color: #241038; opacity: 0.85; box-shadow: 0 0 16px #ff2a85; padding: 14px; border-radius: 12px;">',
+                '<p>Стеклянный эффект CSS</p>',
+                '</div>'
+              ],
+              dist: ['<br>']
+            },
+            {
+              id: '11.3', reward: 500,
+              titleEn: 'Mission 11.3: GRAND FINALE — Legend Trophy!', titleRu: 'Миссия 11.3: ГРАНД-ФИНАЛ — Кубок Легенды HTML & CSS!',
+              descEn: 'Assemble the finale card with Flexbox, gold glow, transition: 0.3s, transform, and crown.png!',
+              descRu: 'Собери финальную карточку с Flexbox, золотым свечением, transition: 0.3s, transform и короной crown.png!',
+              solEn: [
+                '<div style="display: flex; align-items: center; gap: 12px; background-color: #120d24; border: 2px solid #ffd700; box-shadow: 0 0 22px #ffd700; border-radius: 16px; padding: 14px; transition: 0.3s; transform: scale(1.02);">',
+                '<img src="crown.png" alt="Crown">',
+                '<h2>HTML & CSS LEGEND</h2>',
+                '</div>'
+              ],
+              solRu: [
+                '<div style="display: flex; align-items: center; gap: 12px; background-color: #120d24; border: 2px solid #ffd700; box-shadow: 0 0 22px #ffd700; border-radius: 16px; padding: 14px; transition: 0.3s; transform: scale(1.02);">',
+                '<img src="crown.png" alt="Корона">',
+                '<h2>ЛЕГЕНДА HTML & CSS</h2>',
+                '</div>'
+              ],
+              dist: ['<td></td>']
+            }
+          ]
+        }
+      ];
+
