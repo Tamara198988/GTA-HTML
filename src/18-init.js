@@ -25,6 +25,10 @@
           bindClick('btn-lang-en', () => switchLang('en'));
           bindClick('btn-lang-ru', () => switchLang('ru'));
 
+          bindClick('lesson-hud-toggle', () => {
+            document.body.classList.toggle('lesson-hud-open');
+            updateAllUI();
+          });
           bindClick('btn-hud-home', () => { AudioEngine.click(); showView('menu'); });
           bindClick('btn-hud-city', () => { AudioEngine.click(); OpenCityGame.open(); });
           bindClick('btn-hero-city', () => { AudioEngine.click(); OpenCityGame.open(); });

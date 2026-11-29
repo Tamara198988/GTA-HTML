@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <title>NEON CODE CITY: HTML &amp; CSS ARCADE</title>
-  <link rel="stylesheet" href="./assets/styles.css?v=3">
+  <link rel="stylesheet" href="./assets/styles.css?v=4">
 </head>
 <body>
   <!-- Night Neon Skyline Backdrop -->
@@ -47,7 +47,8 @@
 
   <div class="app-wrap">
     <!-- ==================== TOP HUD ==================== -->
-    <header class="arcade-hud">
+    <button type="button" class="lesson-hud-toggle arc-btn btn-sm btn-dark" id="lesson-hud-toggle" aria-controls="main-hud" aria-expanded="false">☰ Menu &amp; radio</button>
+    <header class="arcade-hud" id="main-hud">
       <div class="brand-box" id="btn-logo">
         <div class="brand-badge">NCC</div>
         <div>
@@ -682,7 +683,7 @@
     </section>
   </div>
 
-  <script src="./assets/app.js?v=3"></script>
+  <script src="./assets/app.js?v=4"></script>
   <script>
     if ("serviceWorker" in navigator && window.isSecureContext) {
       window.addEventListener("load", () => {

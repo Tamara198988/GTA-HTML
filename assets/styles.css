@@ -1574,3 +1574,8 @@
 .modes-chevron { color:var(--cyan); transition:transform .2s; }
 .modes-disclosure[open] .modes-chevron { transform:rotate(180deg); }
 .modes-disclosure .modes-grid { margin-bottom:0; }
+
+/* Keep lessons focused while retaining access to radio and navigation. */
+.lesson-hud-toggle { display:none; }
+body.lesson-active .lesson-hud-toggle { display:inline-flex; margin:0 0 10px; }
+body.lesson-active:not(.lesson-hud-open) .arcade-hud { display:none; }

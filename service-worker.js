@@ -1,5 +1,5 @@
-const CACHE_NAME = 'neon-code-city-v4';
-const APP_SHELL = ['./', './index.html', './assets/styles.css?v=3', './assets/app.js?v=3', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
+const CACHE_NAME = 'neon-code-city-v5';
+const APP_SHELL = ['./', './index.html', './assets/styles.css?v=4', './assets/app.js?v=4', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));

@@ -1,6 +1,8 @@
       /* ==================== 17. NAVIGATION, BANNERS & UI REFRESH ==================== */
       function showView(name) {
         State.view = name;
+        document.body.classList.toggle('lesson-active', name === 'briefing' || name === 'missions');
+        document.body.classList.remove('lesson-hud-open');
         document.body.classList.toggle('city-active', name === 'city');
         document.body.classList.toggle('graffiti-active', name === 'graffiti');
         document.body.classList.toggle('bank-active', name === 'bank');
@@ -142,6 +144,12 @@
         const isEn = State.lang === 'en';
         document.getElementById('modes-toggle-label').textContent = isEn ? '🎮 Game modes & missions' : '🎮 Игры и миссии';
         document.documentElement.lang = State.lang;
+        const lessonHudButton = document.getElementById('lesson-hud-toggle');
+        const lessonHudOpen = document.body.classList.contains('lesson-hud-open');
+        lessonHudButton.setAttribute('aria-expanded', String(lessonHudOpen));
+        lessonHudButton.textContent = lessonHudOpen
+          ? (isEn ? '✕ Hide menu' : '✕ Скрыть меню')
+          : (isEn ? '☰ Menu & radio' : '☰ Меню и радио');
         document.getElementById('btn-hud-home').classList.toggle('hidden', State.view === 'menu');
         document.getElementById('btn-lang-en').classList.toggle('active', isEn);
         document.getElementById('btn-lang-ru').classList.toggle('active', !isEn);
