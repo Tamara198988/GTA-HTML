@@ -3786,6 +3786,7 @@
       function updateAllUI() {
         MemoryGame.render();
         const isEn = State.lang === 'en';
+        document.getElementById('modes-toggle-label').textContent = isEn ? '🎮 Game modes & missions' : '🎮 Игры и миссии';
         document.documentElement.lang = State.lang;
         document.getElementById('btn-hud-home').classList.toggle('hidden', State.view === 'menu');
         document.getElementById('btn-lang-en').classList.toggle('active', isEn);

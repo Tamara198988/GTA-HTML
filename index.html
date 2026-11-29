@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <title>NEON CODE CITY: HTML &amp; CSS ARCADE</title>
-  <link rel="stylesheet" href="./assets/styles.css?v=2">
+  <link rel="stylesheet" href="./assets/styles.css?v=3">
 </head>
 <body>
   <!-- Night Neon Skyline Backdrop -->
@@ -107,7 +107,9 @@
         </div>
       </section>
 
-      <section class="modes-grid">
+      <details class="modes-disclosure">
+        <summary class="modes-disclosure-toggle"><span id="modes-toggle-label">🎮 Game modes &amp; missions</span><span class="modes-chevron" aria-hidden="true">▼</span></summary>
+      <section class="modes-grid" aria-label="Game modes">
         <article class="mode-card">
           <div class="mode-head mh-1">
             <span class="arc-pill" id="m1-pill" style="background: var(--ink); color: var(--yellow);">11 DISTRICTS • 33 MISSIONS</span>
@@ -176,6 +178,7 @@
         </article>
 
       </section>
+      </details>
 
       <section class="arc-panel">
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
@@ -679,7 +682,7 @@
     </section>
   </div>
 
-  <script src="./assets/app.js?v=2"></script>
+  <script src="./assets/app.js?v=3"></script>
   <script>
     if ("serviceWorker" in navigator && window.isSecureContext) {
       window.addEventListener("load", () => {

@@ -1559,3 +1559,18 @@
 .memory-card:focus-visible { outline:3px solid var(--pink); outline-offset:2px; }
 .memory-feedback { min-height:1.5em; color:var(--yellow); font-weight:800; }
 @media (max-width:480px) { .memory-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .memory-card { min-height:68px; } }
+
+/* Expandable collection of game modes on the home screen. */
+.modes-disclosure { margin-bottom:18px; }
+.modes-disclosure-toggle {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:56px; padding:12px 16px; border:2px solid var(--cyan); border-radius:12px;
+  background:#111a31; color:#fff; font-weight:900; font-size:1rem; cursor:pointer;
+  list-style:none; box-sizing:border-box;
+}
+.modes-disclosure-toggle::-webkit-details-marker { display:none; }
+.modes-disclosure-toggle:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+.modes-disclosure[open] .modes-disclosure-toggle { margin-bottom:14px; border-color:var(--pink); }
+.modes-chevron { color:var(--cyan); transition:transform .2s; }
+.modes-disclosure[open] .modes-chevron { transform:rotate(180deg); }
+.modes-disclosure .modes-grid { margin-bottom:0; }
