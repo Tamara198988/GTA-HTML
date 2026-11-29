@@ -684,6 +684,12 @@
     </section>
   </div>
 
+  <script>
+    // Count online page opens; analytics failure must never block the game.
+    fetch('https://neon-city-counter.tagadza89.workers.dev/visit', {
+      method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true
+    }).catch(() => {});
+  </script>
   <script src="./assets/app.js?v=6"></script>
   <script>
     if ("serviceWorker" in navigator && window.isSecureContext) {
