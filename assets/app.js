@@ -484,7 +484,7 @@
           topicRu: 'Базовые текстовые теги: заголовки, абзацы, жирный и курсив',
           tags: '<h1>–<h3>, <p>, <b>, <i>',
           loreEn: 'Welcome to NEON CODE CITY, future legend! Websites are built from English command words called tags. Look at the English word behind each tag to remember it effortlessly!',
-          loreRu: 'Добро пожаловать в NEON CODE CITY, будущая легенда! Весь интернет построен из английских слов-команд — тегов. Переведи первую букву тега с английского, и ты сразу поймёшь, что он делает!',
+          loreRu: 'Добро пожаловать в NEON CODE CITY, будущая легенда! Весь интернет построен из английских слов-команд — тегов. Узнай, от какого английского слова произошло название тега: так будет проще запомнить его назначение!',
           cards: [
             { tag: '<h1>–<h3>', origEn: 'from Heading', origRu: 'Heading — заголовок', whyEn: '<strong>Heading</strong> sets a title. 1 is largest main heading, 3 is a smaller subheading.', whyRu: '<strong>Heading</strong> означает «шапка, заголовок». Цифра задаёт уровень: 1 — самый крупный, 3 — поменьше.', ex: '<h1>NEON CITY</h1>' },
             { tag: '<p>', origEn: 'from Paragraph', origRu: 'Paragraph — абзац', whyEn: 'First letter of <strong>Paragraph</strong>. Adds automatic spacing above and below text.', whyRu: 'Первая буква слова <strong>Paragraph</strong> (абзац). Браузер сам добавляет аккуратные отступы вокруг абзаца.', ex: '<p>Welcome!</p>' },
@@ -512,10 +512,10 @@
             {
               id: '1.3', reward: 120,
               titleEn: 'Mission 1.3: Bold & Italic Text', titleRu: 'Миссия 1.3: Жирный шрифт и курсив',
-              descEn: 'Inside <p>, highlight words: <p>Free <b>entry</b> and <i>fun</i></p>.',
-              descRu: 'Внутри абзаца <p> выдели слова: <p>Вход <b>свободный</b> и <i>весёлый</i></p>.',
-              solEn: ['<p>', 'Free ', '<b>', 'entry', '</b>', ' and ', '<i>', 'fun', '</i>', '</p>'],
-              solRu: ['<p>', 'Вход ', '<b>', 'свободный', '</b>', ' и ', '<i>', 'весёлый', '</i>', '</p>'],
+              descEn: 'Build the paragraph <p>Entry is <b>free</b> — have <i>fun</i>!</p>.',
+              descRu: 'Собери абзац: <p>Вход <b>свободный</b> — будет <i>весело</i>!</p>.',
+              solEn: ['<p>', 'Entry is ', '<b>', 'free', '</b>', ' — have ', '<i>', 'fun', '</i>', '!', '</p>'],
+              solRu: ['<p>', 'Вход ', '<b>', 'свободный', '</b>', ' — будет ', '<i>', 'весело', '</i>', '!', '</p>'],
               dist: ['<h3>', '</b>']
             }
           ]
@@ -555,10 +555,10 @@
             },
             {
               id: '2.3', reward: 140,
-              titleEn: 'Mission 2.3: Garage Link', titleRu: 'Миссия 2.3: Ссылка в автосалон',
-              descEn: 'Build <p>Click link:</p> and <a href="#">Open Garage</a>.',
+              titleEn: 'Mission 2.3: Garage Link', titleRu: 'Миссия 2.3: Ссылка в гараж',
+              descEn: 'Build <p>Click the link:</p> and <a href="#">Open Garage</a>.',
               descRu: 'Собери абзац <p>Жми на ссылку:</p> и ссылку <a href="#">Открыть гараж</a>.',
-              solEn: ['<p>', 'Click link:', '</p>', '<a href="#">', 'Open Garage', '</a>'],
+              solEn: ['<p>', 'Click the link:', '</p>', '<a href="#">', 'Open Garage', '</a>'],
               solRu: ['<p>', 'Жми на ссылку:', '</p>', '<a href="#">', 'Открыть гараж', '</a>'],
               dist: ['<li>', '<b>']
             }
@@ -599,9 +599,9 @@
             {
               id: '3.3', reward: 160,
               titleEn: 'Mission 3.3: Racer Card with Photo', titleRu: 'Миссия 3.3: Карточка болида с фото снизу',
-              descEn: 'Build <h3>New Racer</h3>, <p>Speed <b>300 km/h</b></p>, and <img src="car.png" alt="Car">.',
+              descEn: 'Build <h3>New Race Car</h3>, <p>Speed <b>300 km/h</b></p>, and <img src="car.png" alt="Car">.',
               descRu: 'Собери <h3>Новый болид</h3>, <p>Скорость <b>300 км/ч</b></p> и <img src="car.png" alt="Авто">.',
-              solEn: ['<h3>', 'New Racer', '</h3>', '<p>', 'Speed ', '<b>', '300 km/h', '</b>', '</p>', '<img src="car.png" alt="Car">'],
+              solEn: ['<h3>', 'New Race Car', '</h3>', '<p>', 'Speed ', '<b>', '300 km/h', '</b>', '</p>', '<img src="car.png" alt="Car">'],
               solRu: ['<h3>', 'Новый болид', '</h3>', '<p>', 'Скорость ', '<b>', '300 км/ч', '</b>', '</p>', '<img src="car.png" alt="Авто">'],
               dist: ['<i>']
             }
@@ -889,7 +889,7 @@
               id: '9.2', reward: 300,
               titleEn: 'Mission 9.2: Rounded Neon Button', titleRu: 'Миссия 9.2: Скруглённая неоновая кнопка',
               descEn: 'Create a <div> pill button with border-radius: 18px;, padding: 12px;, and pink background.',
-              descRu: 'Создай кнопку <div> с border-radius: 18px;, padding: 12px; и розовым фоном.',
+              descRu: 'Создай блок <div> в виде кнопки с border-radius: 18px;, padding: 12px; и розовым фоном.',
               solEn: ['<div ', 'style="background-color: #ff2a85; color: white; padding: 12px; border-radius: 18px;"', '>', 'START RACE 🚀', '</div>'],
               solRu: ['<div ', 'style="background-color: #ff2a85; color: white; padding: 12px; border-radius: 18px;"', '>', 'СТАРТ ГОНКИ 🚀', '</div>'],
               dist: ['style="border-radius: 0px;"']
@@ -1064,7 +1064,7 @@
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
       const BUG_TASKS = [
         { topicEn: 'Level 1 • HTML', topicRu: 'Уровень 1 • HTML', titleEn: 'Unclosed Bold Tag <b>', titleRu: 'Незакрытый жирный тег <b>', descEn: 'The whole paragraph turned bold! Fix the closing tag.', descRu: 'Весь абзац стал жирным! Исправь закрывающий тег.', before: '<p>Palm Beach — <b>super', broken: '<b>', after: ' spot!</p>', opts: ['</b>', '<b/>', '</i>'], ans: '</b>', ruleEn: 'A closing tag uses a forward slash: </b>.', ruleRu: 'Закрывающий тег пишется со слэшем: </b>.', reward: 100 },
-        { topicEn: 'Level 2 • HTML', topicRu: 'Уровень 2 • HTML', titleEn: 'Broken List Closing Tag', titleRu: 'Сломанный закрывающий тег списка', descEn: 'An unordered list <ul> was closed with </ul> missing its slash.', descRu: 'Маркированный список <ul> закрыли без слэша.', before: '<ul><li>Turbo</li>', broken: '<ul>', after: '', opts: ['</ul>', '</ol>', '</li>'], ans: '</ul>', ruleEn: 'Close an unordered list with </ul>.', ruleRu: 'Маркированный список закрывается тегом </ul>.', reward: 110 },
+        { topicEn: 'Level 2 • HTML', topicRu: 'Уровень 2 • HTML', titleEn: 'Broken List Closing Tag', titleRu: 'Сломанный закрывающий тег списка', descEn: 'The closing tag for an unordered list <ul> is missing its slash.', descRu: 'Маркированный список <ul> закрыли без слэша.', before: '<ul><li>Turbo</li>', broken: '<ul>', after: '', opts: ['</ul>', '</ol>', '</li>'], ans: '</ul>', ruleEn: 'Close an unordered list with </ul>.', ruleRu: 'Маркированный список закрывается тегом </ul>.', reward: 110 },
         { topicEn: 'Level 3 • HTML', topicRu: 'Уровень 3 • HTML', titleEn: 'Wrong Image Attribute', titleRu: 'Сломанный атрибут картинки', descEn: 'The car image failed — wrong attribute on <img>.', descRu: 'Спорткар не отображается — в <img> перепутали атрибут.', before: '<img ', broken: 'href="car.png"', after: ' alt="Car">', opts: ['src="car.png"', 'img="car.png"', 'link="car.png"'], ans: 'src="car.png"', ruleEn: 'Image file paths in <img> always use src.', ruleRu: 'Путь к картинке в <img> всегда задаётся через src.', reward: 115 },
         { topicEn: 'Level 4 • HTML', topicRu: 'Уровень 4 • HTML', titleEn: 'Unclosed Table Row', titleRu: 'Забыли закрыть строку таблицы', descEn: 'An opening <tr> was placed instead of closing it.', descRu: 'Вместо закрытия </tr> написали открывающий тег.', before: '<table><tr><td>Neon</td><td>300$</td>', broken: '<tr>', after: '</table>', opts: ['</tr>', '</td>', '</table>'], ans: '</tr>', ruleEn: 'Every table row <tr> ends with </tr>.', ruleRu: 'Строка таблицы <tr> закрывается тегом </tr>.', reward: 130 },
         { topicEn: 'Level 5 • CSS', topicRu: 'Уровень 5 • CSS', titleEn: 'Syntax Error in style', titleRu: 'Ошибка в синтаксисе style', descEn: 'Used = instead of a colon inside style!', descRu: 'Между свойством и значением поставили = вместо двоеточия!', before: '<h2 ', broken: 'style="color = yellow;"', after: '>NEON CITY</h2>', opts: ['style="color: yellow;"', 'style="color - yellow;"', 'color="yellow"'], ans: 'style="color: yellow;"', ruleEn: 'Separate CSS property and value with a colon: color: yellow;.', ruleRu: 'Свойство и значение в CSS разделяются двоеточием: color: yellow;.', reward: 145 },
