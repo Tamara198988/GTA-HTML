@@ -1579,3 +1579,26 @@
 .lesson-hud-toggle { display:none; }
 body.lesson-active .lesson-hud-toggle { display:inline-flex; margin:0 0 10px; }
 body.lesson-active:not(.lesson-hud-open) .arcade-hud { display:none; }
+
+/* On desktop, compare the goal and the live result side by side. */
+.mission-guide { display:none; }
+@media (min-width:901px) {
+  #view-missions:not(.hidden) {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    grid-template-areas:"progress progress" "intro intro" "guide guide" "target live" "code code" "tiles tiles" "actions actions" "feedback feedback";
+    gap:14px;
+  }
+  #view-missions .mission-row { display:contents; }
+  .mission-progress { grid-area:progress; margin-bottom:0; }
+  .mission-intro { grid-area:intro; }
+  .mission-guide { display:block; grid-area:guide; margin:0; padding:10px 14px; border-left:4px solid var(--yellow); border-radius:8px; background:#151c32; color:#fff; font-size:.9rem; line-height:1.5; }
+  .mission-target { grid-area:target; border-color:var(--yellow); }
+  .mission-live { grid-area:live; border-color:var(--green); }
+  .mission-target .billboard-frame, .mission-live .billboard-frame { min-height:200px; }
+  .mission-code { grid-area:code; }
+  .mission-code .dropzone { min-height:95px; }
+  .mission-tiles { grid-area:tiles; margin-bottom:0 !important; }
+  .mission-actions { grid-area:actions; }
+  #mis-feedback { grid-area:feedback; }
+}

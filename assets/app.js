@@ -3790,6 +3790,9 @@
         const isEn = State.lang === 'en';
         document.getElementById('modes-toggle-label').textContent = isEn ? '🎮 Game modes & missions' : '🎮 Игры и миссии';
         document.documentElement.lang = State.lang;
+        document.getElementById('mission-desktop-guide').textContent = isEn
+          ? '1. Study the example on the left.  2. Select the code tiles below.  3. Compare your result on the right and check your code.'
+          : '1. Посмотри на образец слева.  2. Выбери плитки кода ниже.  3. Сравни результат справа с образцом и проверь код.';
         const lessonHudButton = document.getElementById('lesson-hud-toggle');
         const lessonHudOpen = document.body.classList.contains('lesson-hud-open');
         lessonHudButton.setAttribute('aria-expanded', String(lessonHudOpen));
