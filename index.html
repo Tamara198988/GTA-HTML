@@ -684,6 +684,10 @@
       background:rgba(7,14,34,.96); color:#fff; font-size:.82rem; font-weight:800;
       text-align:center; pointer-events:none;
     }
+    .city-crash-alert { position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; pointer-events:none; background:rgba(9,12,30,.92); color:#fff; border:8px solid #ff315c; box-sizing:border-box; text-shadow:0 2px 8px #000; }
+    .city-crash-alert strong { font-size:clamp(1.4rem,6vw,3rem); }
+    .city-crash-alert span { margin-top:14px; font-size:clamp(1.1rem,5vw,2rem); color:#ffd166; font-weight:900; }
+    .city-crash-alert.hidden { display:none; }
     .graf-police-notice { margin:8px 0; color:var(--muted); font-size:.8rem; line-height:1.4; }
 
     .city-gate-alert {
@@ -1801,6 +1805,7 @@
           <div class="city-gate-alert hidden" id="city-gate-alert"></div>
           <div class="city-police-alert hidden" id="city-police-alert" role="status" aria-live="polite"></div>
 
+          <div class="city-crash-alert hidden" id="city-crash-alert" role="alert"><strong id="city-crash-title"></strong><span id="city-crash-fine"></span></div>
           <div class="city-marker-bar hidden" id="city-marker-bar">
             <span id="city-marker-label" style="font-weight: 800; font-size: 0.88rem;">📍 Palm Beach</span>
             <button type="button" class="arc-btn btn-sm btn-green" id="btn-city-enter">🚀 ENTER MISSION (ENTER)</button>
@@ -3314,6 +3319,10 @@
 
       function buildCarSvg(cfg, flames) {
         const body = cfg.color || '#ffd166';
+        const bodyPath = cfg.bodyStyle === 'sport' ? 'M44,144 L50,117 L98,100 L156,80 L230,80 L286,100 L341,110 L352,138 L342,148 L48,148 Z' : cfg.bodyStyle === 'classic' ? 'M44,144 L48,110 L88,100 L118,62 L226,62 L278,98 L338,108 L352,138 L342,148 L48,148 Z' : 'M44,144 L48,112 L78,100 L128,68 L228,68 L286,98 L342,108 L352,138 L342,148 L48,148 Z';
+        const windowPoints = cfg.bodyStyle === 'sport' ? '160,87 225,87 258,99 126,99' : cfg.bodyStyle === 'classic' ? '124,70 220,70 260,98 102,98' : '134,76 222,76 268,99 102,99';
+        const windowColor = cfg.windows === 'cyan' ? '#39cde4' : cfg.windows === 'purple' ? '#aa7de2' : '#0b152b';
+        const bumper = cfg.bumper === 'sport' ? '<path d="M320,136 L357,136 L350,149 L316,149 Z" fill="#29374e" stroke="#05060b" stroke-width="3"/>' : cfg.bumper === 'chrome' ? '<rect x="325" y="138" width="29" height="8" rx="3" fill="#d8e4ef" stroke="#05060b" stroke-width="3"/>' : '';
         const glow = cfg.underglow && cfg.underglow !== 'none' ? cfg.underglow : null;
         const rim = cfg.rims === 'gold' ? '#ffd700' : cfg.rims === 'neon' ? '#00f0ff' : '#cbd5e1';
         const spoiler = cfg.spoiler === 'cyber'
@@ -3330,8 +3339,8 @@
         return (
           '<svg viewBox="0 0 390 180" xmlns="http://www.w3.org/2000/svg">' +
             underglow + flameSvg + spoiler +
-            '<path d="M44,144 L48,112 L78,100 L128,68 L228,68 L286,98 L342,108 L352,138 L342,148 L48,148 Z" fill="' + body + '" stroke="#05060b" stroke-width="5" stroke-linejoin="round"/>' +
-            '<polygon points="134,76 222,76 268,99 102,99" fill="#0b152b" stroke="#05060b" stroke-width="3.5"/>' +
+            '<path d="' + bodyPath + '" fill="' + body + '" stroke="#05060b" stroke-width="5" stroke-linejoin="round"/>' +
+            '<polygon points="' + windowPoints + '" fill="' + windowColor + '" stroke="#05060b" stroke-width="3.5"/>' + bumper +
             '<rect x="332" y="114" width="16" height="9" rx="3" fill="#fffbeb"/>' +
             '<circle cx="110" cy="146" r="24" fill="#11131d" stroke="#05060b" stroke-width="4"/>' +
             '<circle cx="110" cy="146" r="13" fill="' + rim + '"/>' +
@@ -3350,6 +3359,7 @@
           underglow: 'none',
           spoiler: 'none',
           rims: 'classic',
+          bodyStyle: 'standard', bumper: 'standard', windows: 'dark',
           owned: ['color:#ffd166', 'underglow:none', 'spoiler:none', 'rims:classic']
         };
       }
@@ -3490,6 +3500,8 @@
           { id: 'sunset', freq: '98.4 FM', name: 'SUNSET BAY BEATS', short: 'SUNSET BAY', genre: 'G-Funk Beat', djEn: 'DJ Max', djRu: 'DJ Макс', icon: '🕶️', off: false, notes: [261.63, 311.13, 392, 523.25], tracks: [{ title: 'West Coast Cruiser', bpm: 94, mode: 1 }, { title: 'Neon Bay Groove', bpm: 90, mode: 1 }], linesEn: ['98.4 Sunset Bay Beats! Close every tag without a single bug!', 'DJ Max here! Master Flexbox and tune your ride in the garage!'], linesRu: ['Девяносто восемь и четыре, Сансет Бэй Битс! Закрываем каждый тег без багов!', 'У микрофона Диджей Макс! Прокачивай Флексбокс и тачку в гараже!'] },
           { id: 'ocean', freq: '101.1 FM', name: 'OCEAN LOUNGE FM', short: 'OCEAN FM', genre: 'Lo-Fi Lounge', djEn: 'DJ Nika', djRu: 'DJ Ника', icon: '🎧', off: false, notes: [440, 523.25, 659.25, 783.99], tracks: [{ title: 'Downtown Rain', bpm: 82, mode: 2 }, { title: 'Ocean Breeze', bpm: 78, mode: 2 }], linesEn: ['101.1 Ocean Lounge FM. Smooth lo-fi beats for styling with CSS.', 'DJ Nika with you. Check every bracket and semicolon — you got this!'], linesRu: ['Волна сто один и один, Оушен Лаунж Эф Эм. Уютный лоу-фай для стилей CSS.', 'С вами Диджей Ника. Проверь каждую скобку и точку с запятой!'] },
           { id: 'arcade', freq: '88.8 FM', name: 'RETRO ARCADE FM', short: 'ARCADE FM', genre: 'Chiptune Disco', djEn: 'DJ Bit', djRu: 'DJ Бит', icon: '🕹️', off: false, notes: [587.33, 739.99, 880, 1174.66], tracks: [{ title: 'Pixel Fever 105', bpm: 124, mode: 3 }, { title: 'Turbo Code Rush', bpm: 128, mode: 3 }], linesEn: ['88.8 Retro Arcade FM! Engaging 100% turbo boost!', 'DJ Bit on air! Eight bits of energy for hacking bugs!'], linesRu: ['Восемьдесят восемь и восемь, Ретро Аркада Эф Эм! Включаем турбо!', 'На связи Диджей Бит! Восемь бит энергии для взлома багов!'] },
+          { id: 'codewave', freq: '92.3 FM', name: 'CODE WAVE RADIO', short: 'CODE WAVE', genre: 'HTML Talk', djEn: 'DJ Byte', djRu: 'Диджей Байт', icon: '💻', off: false, podcast: true, notes: [440, 523.25, 659.25, 783.99], tracks: [{ title: 'HTML Minute', bpm: 94, mode: 2 }], linesEn: ['Code Wave tip: the h1 tag gives your page its main heading.', 'Remember to close your tags. A paragraph starts with p and ends with slash p.', 'Every image needs alt text so visitors can understand what it shows.'], linesRu: ['На волне Код Вейв: тег аш один задаёт главный заголовок страницы.', 'Не забывай закрывать теги. Абзац начинается с пэ и заканчивается закрывающим пэ.', 'Добавляй картинкам описание alt, чтобы было понятно, что на них изображено.'] },
+          { id: 'roadbeat', freq: '104.2 FM', name: 'ROAD BEAT RADIO', short: 'ROAD BEAT', genre: 'City Talk', djEn: 'DJ Lane', djRu: 'Диджей Лейн', icon: '🚦', off: false, podcast: true, notes: [261.63, 329.63, 392, 523.25], tracks: [{ title: 'City Drive', bpm: 104, mode: 1 }], linesEn: ['Road Beat update: slow down near a police patrol to avoid a speeding fine.', 'Keep an eye on pedestrians and leave room for them near the parks.', 'A collision brings a fine, and the police will chase you for a while.'], linesRu: ['Дорожная сводка: рядом с патрулём снижай скорость, чтобы избежать штрафа.', 'Будь внимателен к прохожим возле парков и оставляй им место.', 'За столкновение придётся заплатить штраф, а полиция ненадолго отправится в погоню.'] },
           { id: 'off', freq: 'OFF', name: 'OFF', short: 'OFF', genre: 'Silence', djEn: '—', djRu: '—', icon: '🔇', off: true, notes: [], tracks: [{ title: 'Off', bpm: 100, mode: 0 }], linesEn: [], linesRu: [] }
         ];
 
@@ -3552,6 +3564,7 @@
           if (s % 4 === 0) synth(65, 0.14, 'sine', 0.28, radioGain);
           if (s === 4 || s === 12) synth(210, 0.09, 'triangle', 0.14, radioGain);
           step++;
+          if (step % 128 === 0 && STATIONS[stIdx].podcast) speakDj(STATIONS[stIdx]);
         }
 
         function speakDj(st) {
@@ -3671,6 +3684,7 @@
           ok:    () => { sfx(523.25, 0.12, 'triangle', 0.12, 0); sfx(659.25, 0.16, 'triangle', 0.12, 0.08); },
           error: () => { sfx(180, 0.15, 'sawtooth', 0.1, 0); sfx(135, 0.2, 'sawtooth', 0.1, 0.1); },
           horn:  () => { sfx(330, 0.18, 'sawtooth', 0.1, 0); sfx(415, 0.22, 'sawtooth', 0.1, 0.02); },
+          collision: () => { sfx(130, 0.13, 'sawtooth', 0.12, 0); [650, 880, 650, 880].forEach((f, i) => sfx(f, 0.16, 'square', 0.06, 0.1 + i * 0.16)); },
           spray: () => sfx(1400, 0.08, 'sawtooth', 0.04, 0),
           rev:   () => { [80, 120, 175, 220, 130].forEach((f, i) => sfx(f, 0.22, 'sawtooth', 0.12, i * 0.14)); },
           fanfare: () => { [392, 493.88, 587.33, 783.99, 1046.5].forEach((f, i) => sfx(f, 0.35, 'triangle', 0.13, i * 0.08)); }
@@ -3845,6 +3859,8 @@
         let policeCooldown = 0;
         let speedingTime = 0;
         let policeWarned = false;
+        let crashAlertTime = 0, collisionCooldown = 0, chaseTime = 0, chasingPatrol = null;
+        const touching = new Set();
 
         const keys = { up: false, down: false, left: false, right: false };
         const car = { x: 420, y: 340, vx: 0, vy: 0, angle: 0 };
@@ -3882,7 +3898,19 @@
         }
 
         function updatePolice(dt, speed) {
-          patrols.forEach((patrol, i) => Object.assign(patrol, patrolPosition(patrolRoutes[i], clock * 90 + patrol.phase)));
+          chaseTime = Math.max(0, chaseTime - dt);
+          patrols.forEach((patrol, i) => {
+            if (patrol === chasingPatrol && chaseTime > 0) {
+              const dx = car.x - patrol.x, dy = car.y - patrol.y, distance = Math.hypot(dx, dy);
+              if (distance > 32) {
+                const move = Math.min(distance - 32, 135 * dt);
+                const nx = patrol.x + dx / distance * move, ny = patrol.y + dy / distance * move;
+                if (onLand(nx, patrol.y) && !hitBuilding(nx, patrol.y, 14)) patrol.x = nx;
+                if (onLand(patrol.x, ny) && !hitBuilding(patrol.x, ny, 14)) patrol.y = ny;
+                patrol.angle = Math.atan2(dy, dx);
+              }
+            } else Object.assign(patrol, patrolPosition(patrolRoutes[i], clock * 90 + patrol.phase));
+          });
           if (policeAlertTime > 0) {
             policeAlertTime -= dt;
             if (policeAlertTime <= 0) document.getElementById('city-police-alert').classList.add('hidden');
@@ -4003,13 +4031,15 @@
           });
         }
 
+        function walkerPosition(person) {
+          const length = Math.hypot(person.dx, person.dy), progress = (clock * person.speed / length + person.phase) % 2;
+          const t = progress <= 1 ? progress : 2 - progress;
+          return { x: person.x + person.dx * t, y: person.y + person.dy * t };
+        }
+
         function drawPedestrians(camX, camY, cw, ch) {
           CITY_WALKERS.forEach(person => {
-            const length = Math.hypot(person.dx, person.dy);
-            const progress = ((clock * person.speed / length + person.phase) % 2);
-            const t = progress <= 1 ? progress : 2 - progress;
-            const x = person.x + person.dx * t;
-            const y = person.y + person.dy * t;
+            const { x, y } = walkerPosition(person);
             if (x < camX - 20 || x > camX + cw + 20 || y < camY - 20 || y > camY + ch + 20) return;
             const step = Math.sin(clock * 9 + person.phase) * 3;
             ctx.fillStyle = 'rgba(0,0,0,0.35)';
@@ -4051,6 +4081,38 @@
 
         function hitBuilding(x, y, rad) {
           return BUILDINGS.some(b => x + rad > b.x && x - rad < b.x + b.w && y + rad > b.y && y - rad < b.y + b.h);
+        }
+
+        function checkCityCollisions(dt, speed) {
+          collisionCooldown = Math.max(0, collisionCooldown - dt);
+          if (crashAlertTime > 0) {
+            crashAlertTime -= dt;
+            if (crashAlertTime <= 0) document.getElementById('city-crash-alert').classList.add('hidden');
+          }
+          const targets = CITY_WALKERS.map(person => ({ key: person, pos: walkerPosition(person), radius: 25 }))
+            .concat(patrols.map(patrol => ({ key: patrol, pos: patrol, radius: 38 })));
+          targets.forEach(target => {
+            const close = Math.hypot(car.x - target.pos.x, car.y - target.pos.y) < target.radius;
+            if (!close) { touching.delete(target.key); return; }
+            if (touching.has(target.key) || speed < 35) return;
+            touching.add(target.key);
+            if (collisionCooldown > 0) return;
+            collisionCooldown = 3;
+            car.vx *= 0.3; car.vy *= 0.3;
+            const fine = Math.min(150, Math.max(0, State.cash));
+            if (fine) addCash(-fine, true);
+            const en = State.lang === 'en';
+            document.getElementById('city-crash-title').textContent = en ? '🚨 POLICE ARE CHASING YOU!' : '🚨 ЗА ТОБОЙ ГОНИТСЯ ПОЛИЦИЯ!';
+            document.getElementById('city-crash-fine').textContent = (en ? 'Fine: −$' : 'Штраф: −$') + fine;
+            document.getElementById('city-crash-alert').classList.remove('hidden');
+            crashAlertTime = 1;
+            AudioEngine.collision();
+            policeCooldown = 30; speedingTime = 0; policeWarned = false;
+            const sameIsland = patrols.filter(patrol => (patrol.x > 1400) === (car.x > 1400));
+            chasingPatrol = (sameIsland.length ? sameIsland : patrols).reduce((best, patrol) =>
+              Math.hypot(patrol.x - car.x, patrol.y - car.y) < Math.hypot(best.x - car.x, best.y - car.y) ? patrol : best);
+            chaseTime = 10;
+          });
         }
 
         function stepPhysics(dt) {
@@ -4100,6 +4162,7 @@
 
           activeMarker = MARKERS.find(m => Math.hypot(car.x - m.x, car.y - m.y) <= m.r + 14) || null;
           updatePolice(dt, spd);
+          checkCityCollisions(dt, spd);
           updateHud();
         }
 
@@ -4307,12 +4370,17 @@
               ctx.fillRect(-27, -16, 54, 32);
             }
             ctx.fillStyle = State.garage.color || '#ffd166';
-            ctx.fillRect(-23, -12, 46, 24);
+            const bodyWidth = State.garage.bodyStyle === 'sport' ? 20 : State.garage.bodyStyle === 'classic' ? 26 : 24;
+            ctx.fillRect(-23, -bodyWidth / 2, 46, bodyWidth);
             ctx.strokeStyle = '#05060b';
             ctx.lineWidth = 2.5;
-            ctx.strokeRect(-23, -12, 46, 24);
-            ctx.fillStyle = '#0b152b';
-            ctx.fillRect(2, -9, 10, 18);
+            ctx.strokeRect(-23, -bodyWidth / 2, 46, bodyWidth);
+            ctx.fillStyle = State.garage.windows === 'cyan' ? '#39cde4' : State.garage.windows === 'purple' ? '#aa7de2' : '#0b152b';
+            ctx.fillRect(2, -8, 10, 16);
+            if (State.garage.bumper !== 'standard') {
+              ctx.fillStyle = State.garage.bumper === 'chrome' ? '#d8e4ef' : '#29374e';
+              ctx.fillRect(22, -10, State.garage.bumper === 'sport' ? 5 : 3, 20);
+            }
             ctx.fillStyle = '#fffbeb';
             ctx.fillRect(20, -10, 3, 5);
             ctx.fillRect(20, 5, 3, 5);
@@ -4418,7 +4486,8 @@
             }
           },
           pause() {
-            running = false;
+            running = false; chaseTime = 0; crashAlertTime = 0; touching.clear();
+            document.getElementById('city-crash-alert').classList.add('hidden');
             Object.keys(keys).forEach(key => { keys[key] = false; });
             document.querySelectorAll('.pad-btn.pressed').forEach(button => button.classList.remove('pressed'));
             if (raf) { cancelAnimationFrame(raf); raf = null; }
@@ -4945,6 +5014,15 @@
             { id: '#ff7b00', en: 'Sunset Orange', ru: 'Закатный Оранж', price: 220, dot: '#ff7b00' },
             { id: '#ffffff', en: 'Ghost White', ru: 'Белый Призрак', price: 260, dot: '#ffffff' },
             { id: '#f59e0b', en: 'Boss Gold', ru: 'Золотой Босс', price: 400, dot: '#f59e0b' }
+          ]},
+          { key: 'bodyStyle', titleEn: 'Body shape', titleRu: 'Форма кузова', list: [
+            { id: 'standard', en: 'Standard', ru: 'Стандарт', price: 0 }, { id: 'sport', en: 'Sport', ru: 'Спорт', price: 0 }, { id: 'classic', en: 'Classic', ru: 'Классика', price: 0 }
+          ]},
+          { key: 'bumper', titleEn: 'Front bumper', titleRu: 'Передний бампер', list: [
+            { id: 'standard', en: 'Standard', ru: 'Стандарт', price: 0 }, { id: 'sport', en: 'Sport', ru: 'Спорт', price: 0 }, { id: 'chrome', en: 'Chrome', ru: 'Хром', price: 0 }
+          ]},
+          { key: 'windows', titleEn: 'Windows', titleRu: 'Стёкла', list: [
+            { id: 'dark', en: 'Dark', ru: 'Тёмные', price: 0 }, { id: 'cyan', en: 'Cyan', ru: 'Голубые', price: 0, dot: '#39cde4' }, { id: 'purple', en: 'Purple', ru: 'Фиолетовые', price: 0, dot: '#aa7de2' }
           ]},
           { key: 'underglow', titleEn: '2. Neon Underglow (6 options)', titleRu: '2. Неоновая подсветка днища (6 вариантов)', list: [
             { id: 'none', en: 'Off', ru: 'Выкл', price: 0 },
