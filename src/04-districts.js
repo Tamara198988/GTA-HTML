@@ -35,18 +35,18 @@
               dist: ['<h1>', '</p>']
             },
             {
-              id: '1.link', reward: 120, typed: true,
+              id: '1.link', reward: 120,
               titleEn: 'Mission 1.3: Write a link', titleRu: 'Миссия 1.3: Напиши ссылку',
-              descEn: 'Type <a href="#">Garage</a>: first <a, then a space and href="#", then >, the link text and </a>.',
-              descRu: 'Напечатай <a href="#">Гараж</a>: сначала <a, пробел и href="#", затем >, текст ссылки и </a>.',
-              solEn: ['<a href="#">Garage</a>'], solRu: ['<a href="#">Гараж</a>'], dist: []
+              descEn: 'Write a link with the text “Garage” and the destination #. Use the lesson if you need to remember how a link is structured.',
+              descRu: 'Напиши ссылку с текстом «Гараж» и адресом #. Если забыл строение ссылки, загляни в брифинг.',
+              solEn: ['<a ', 'href=', '"#"', '>', 'Garage', '</a>'], solRu: ['<a ', 'href=', '"#"', '>', 'Гараж', '</a>'], dist: ['src=', '</p>']
             },
             {
-              id: '1.image', reward: 130, typed: true,
+              id: '1.image', reward: 130,
               titleEn: 'Mission 1.4: Write an image tag', titleRu: 'Миссия 1.4: Напиши тег картинки',
-              descEn: 'Type <img src="car.png" alt="Car">. After img add a space, src with the quoted address, then alt with the description.',
-              descRu: 'Напечатай <img src="car.png" alt="Машина">. После img поставь пробел, src и адрес в кавычках, затем пробел и alt с описанием.',
-              solEn: ['<img src="car.png" alt="Car">'], solRu: ['<img src="car.png" alt="Машина">'], dist: []
+              descEn: 'Write an image tag for the file car.png with the alternative text “Car”.',
+              descRu: 'Напиши тег картинки для файла car.png. Добавь описание «Машина».',
+              solEn: ['<img ', 'src=', '"car.png"', ' alt=', '"Car"', '>'], solRu: ['<img ', 'src=', '"car.png"', ' alt=', '"Машина"', '>'], dist: ['href=', '</img>']
             }
           ]
         },
@@ -98,42 +98,43 @@
           id: 2, level: 3, chapter: 'html',
           islandEn: 'HTML Island', islandRu: 'Остров HTML',
           nameEn: 'Bayside Port', nameRu: 'Порт Бэйсайд',
-          topicEn: 'Images with src/alt attributes & line breaks',
-          topicRu: 'Картинки с атрибутами src/alt и перенос строк',
-          tags: '<img src="..." alt="...">, <br>',
-          loreEn: 'At Bayside Port we load bright graphics onto city billboards! Always include src (image file) and alt (text description).',
-          loreRu: 'В Порту Бэйсайд мы загружаем яркую графику на билборды города! Всегда указывай src (файл картинки) и alt (описание).',
+          topicEn: 'Line breaks, bold and italic text',
+          topicRu: 'Перенос строки, жирный текст и курсив',
+          tags: '<br>, <b>, <i>',
+          loreEn: 'Welcome to Bayside Port! Learn to move text to a new line and give important words a bold or italic style.',
+          loreRu: 'Добро пожаловать в Порт Бэйсайд! Научись переносить текст на новую строку и выделять важные слова жирным шрифтом или курсивом.',
           cards: [
-            { tag: '<img src="..." alt="...">', origEn: 'Image + Source + Alt', origRu: 'Image + Source + Alt', whyEn: '<strong>src</strong> sets the image file; <strong>alt</strong> provides accessible text description.', whyRu: '<strong>src</strong> (Source) задаёт файл картинки, а <strong>alt</strong> (Alternative) — её текстовое описание.', ex: '<img src="car.png" alt="Car">' },
-            { tag: '<br>', origEn: 'from line Break', origRu: 'line Break — разрыв строки', whyEn: 'Works like Enter to move text or an image onto a new line inside a paragraph.', whyRu: 'Работает как клавиша Enter — переносит текст или картинку на новую строчку.', ex: '<p>Summer<br><img src="palm.png" alt="Palm"></p>' }
+            { tag: '<br>', origEn: 'Line break', origRu: 'Break — перенос', whyEn: '<strong>br</strong> moves the next text to a new line. It is a single tag, so it needs no closing tag.', whyRu: '<strong>br</strong> переносит следующий текст на новую строку. Это одиночный тег: закрывать его не нужно.', ex: '<p>One<br>Two</p>' },
+            { tag: '<b>', origEn: 'Bold', origRu: 'Bold — жирный', whyEn: 'Put the important word between the opening and closing <strong>b</strong> tags to make it bold.', whyRu: 'Помести важное слово между открывающим и закрывающим тегами <strong>b</strong>, чтобы сделать его жирным.', ex: '<p><b>Turbo</b></p>' },
+            { tag: '<i>', origEn: 'Italic', origRu: 'Italic — курсив', whyEn: 'Put text between the opening and closing <strong>i</strong> tags to make it italic.', whyRu: 'Помести текст между открывающим и закрывающим тегами <strong>i</strong>, чтобы написать его курсивом.', ex: '<p><i>Neon</i></p>' }
           ],
           missions: [
             {
-              id: '3.1', reward: 140,
-              titleEn: 'Mission 3.1: Heading, Text & Cyber Cat', titleRu: 'Миссия 3.1: Заголовок, текст и кибер-кот',
-              descEn: 'Assemble <h2>My Partner</h2>, <p>Cyber cat ready!</p>, and <img src="cat.png" alt="Cat"> below.',
-              descRu: 'Собери <h2>Мой напарник</h2>, <p>Кибер-кот готов!</p> и <img src="cat.png" alt="Кот"> после текста.',
-              solEn: ['<h2>', 'My Partner', '</h2>', '<p>', 'Cyber cat ready!', '</p>', '<img src="cat.png" alt="Cat">'],
-              solRu: ['<h2>', 'Мой напарник', '</h2>', '<p>', 'Кибер-кот готов!', '</p>', '<img src="cat.png" alt="Кот">'],
-              dist: ['</img>', '<br>']
+              id: '3.break', reward: 140,
+              titleEn: 'Mission 3.1: Two lines', titleRu: 'Миссия 3.1: Две строки',
+              descEn: 'Create a paragraph with “First line”, then put “Second line” on a new line.',
+              descRu: 'Создай абзац: сначала «Первая строка», а под ней на новой строке — «Вторая строка».',
+              solEn: ['<p>', 'First line', '<br>', 'Second line', '</p>'],
+              solRu: ['<p>', 'Первая строка', '<br>', 'Вторая строка', '</p>'],
+              dist: ['</br>', '<b>']
             },
             {
-              id: '3.2', reward: 150,
-              titleEn: 'Mission 3.2: Text, Line Break & Palm', titleRu: 'Миссия 3.2: Текст, перенос и пальма',
-              descEn: 'Inside <p> write "Summer in town", add <br> and <img src="palm.png" alt="Palm">.',
-              descRu: 'Внутри <p> напиши «Лето в городе», добавь <br> и <img src="palm.png" alt="Пальма">.',
-              solEn: ['<p>', 'Summer in town', '<br>', '<img src="palm.png" alt="Palm">', '</p>'],
-              solRu: ['<p>', 'Лето в городе', '<br>', '<img src="palm.png" alt="Пальма">', '</p>'],
-              dist: ['</br>', '<h3>']
+              id: '3.bold', reward: 150,
+              titleEn: 'Mission 3.2: Bold discount', titleRu: 'Миссия 3.2: Жирная скидка',
+              descEn: 'Create a paragraph with “Discount ” and make “50%” bold.',
+              descRu: 'Создай абзац со словом «Скидка» и выдели «50%» жирным шрифтом.',
+              solEn: ['<p>', 'Discount ', '<b>', '50%', '</b>', '</p>'],
+              solRu: ['<p>', 'Скидка ', '<b>', '50%', '</b>', '</p>'],
+              dist: ['<i>', '</h3>']
             },
             {
-              id: '3.3', reward: 160,
-              titleEn: 'Mission 3.3: Racer Card with Photo', titleRu: 'Миссия 3.3: Карточка болида с фото снизу',
-              descEn: 'Build <h3>New Race Car</h3>, <p>Speed <b>300 km/h</b></p>, and <img src="car.png" alt="Car">.',
-              descRu: 'Собери <h3>Новый болид</h3>, <p>Скорость <b>300 км/ч</b></p> и <img src="car.png" alt="Авто">.',
-              solEn: ['<h3>', 'New Race Car', '</h3>', '<p>', 'Speed ', '<b>', '300 km/h', '</b>', '</p>', '<img src="car.png" alt="Car">'],
-              solRu: ['<h3>', 'Новый болид', '</h3>', '<p>', 'Скорость ', '<b>', '300 км/ч', '</b>', '</p>', '<img src="car.png" alt="Авто">'],
-              dist: ['<i>']
+              id: '3.emphasis', reward: 160,
+              titleEn: 'Mission 3.3: Bold and italic', titleRu: 'Миссия 3.3: Жирный текст и курсив',
+              descEn: 'Create a paragraph: make “Turbo” bold and “neon” italic, with “ and ” between them.',
+              descRu: 'Создай абзац: слово «Турбо» сделай жирным, слово «неон» — курсивом, а между ними напиши « и ».',
+              solEn: ['<p>', '<b>', 'Turbo', '</b>', ' and ', '<i>', 'neon', '</i>', '</p>'],
+              solRu: ['<p>', '<b>', 'Турбо', '</b>', ' и ', '<i>', 'неон', '</i>', '</p>'],
+              dist: ['<br>', '</h2>']
             }
           ]
         },
@@ -590,5 +591,17 @@
           ]
         }
       ];
+
+      // Keep stable mission IDs for existing saves while changing the teaching order.
+      [DISTRICTS[1], DISTRICTS[3]] = [DISTRICTS[3], DISTRICTS[1]];
+      [1, 3].forEach(index => {
+        const district = DISTRICTS[index];
+        district.id = index;
+        district.level = index + 1;
+        district.missions.forEach((mission, i) => {
+          mission.titleEn = mission.titleEn.replace(/^Mission \d+\.\d+/, 'Mission ' + district.level + '.' + (i + 1));
+          mission.titleRu = mission.titleRu.replace(/^Миссия \d+\.\d+/, 'Миссия ' + district.level + '.' + (i + 1));
+        });
+      });
 
 

@@ -69,24 +69,24 @@
         const tasks = [
           {
             titleRu: 'Открой вход', titleEn: 'Open the entrance',
-            taskRu: 'В секции lobby измени data-door с closed на open. Нажми «Проверить маршрут».',
-            taskEn: 'In the lobby section, change data-door from closed to open. Tap Test route.',
-            hintRu: 'Найди строку с id="lobby" и напиши data-door="open".',
-            hintEn: 'Find the line with id="lobby" and write data-door="open".'
+            taskRu: 'Вход в секции lobby закрыт. Измени его состояние на открытое и проверь маршрут.',
+            taskEn: 'The entrance in the lobby section is closed. Change its state to open and test the route.',
+            hintRu: 'Найди атрибут двери. Состояние «открыто» по-английски — open.',
+            hintEn: 'Find the door attribute. Its new state should mean open.'
           },
           {
             titleRu: 'Отключи камеру', titleEn: 'Disable the camera',
-            taskRu: 'В секции hall измени data-camera с on на off. Сохрани открытый вход.',
-            taskEn: 'In the hall section, change data-camera from on to off. Keep the entrance open.',
-            hintRu: 'В строке с id="hall" замени data-camera="on" на data-camera="off".',
-            hintEn: 'On the line with id="hall", replace data-camera="on" with data-camera="off".'
+            taskRu: 'Камера в секции hall включена. Выключи её, не закрывая вход.',
+            taskEn: 'The camera in the hall section is on. Turn it off without closing the entrance.',
+            hintRu: 'Найди атрибут камеры. Состояние «выключено» по-английски — off.',
+            hintEn: 'Find the camera attribute and change its state to off.'
           },
           {
             titleRu: 'Открой хранилище', titleEn: 'Open the vault',
-            taskRu: 'В секции vault замени data-code="000" на код 314. Сохрани предыдущие изменения.',
-            taskEn: 'In the vault section, replace data-code="000" with code 314. Keep your previous changes.',
-            hintRu: 'Последняя строка секции должна содержать id="vault" и data-code="314".',
-            hintEn: 'The vault section must contain id="vault" and data-code="314".'
+            taskRu: 'Код от хранилища — 314. Введи его в секции vault, сохранив предыдущие изменения.',
+            taskEn: 'The vault code is 314. Enter it in the vault section and keep your previous changes.',
+            hintRu: 'Найди атрибут кода в секции хранилища и замени его значение.',
+            hintEn: 'Find the code attribute in the vault section and change its value.'
           }
         ];
 
@@ -203,4 +203,5 @@
         editor.addEventListener('input', () => { if (!finished) render(); });
         return { open, refresh: render };
       })();
+
 

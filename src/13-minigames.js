@@ -180,7 +180,6 @@
           setTimeout(() => { if (State.view === 'chase' && State.chTimer) nextChaseQ(); }, 340);
         } else {
           btn.classList.add('bad');
-          all.forEach(b => { if (b.textContent === ans) b.classList.add('ok'); });
           State.chStreak = 0;
           State.chShields--;
           AudioEngine.error();
@@ -273,4 +272,5 @@
         }
         return { start, render, leave };
       })();
+
 

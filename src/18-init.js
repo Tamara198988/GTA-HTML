@@ -66,6 +66,12 @@
           bindClick('btn-mis-city', () => { AudioEngine.click(); OpenCityGame.open(State.distIdx); });
           bindClick('btn-mis-check', checkMission);
           bindClick('btn-mis-hint', useHint);
+          bindClick('btn-mis-mode', () => {
+            if (State.misSolved) return;
+            State.misWriteMode = !State.misWriteMode;
+            document.getElementById('mis-feedback').className = 'hidden';
+            renderMissionEditor();
+          });
 
           bindClick('btn-mis-ad-hint', () => {
             if (State.misSolved) return;
@@ -212,6 +218,7 @@
               State.resetArmed = false;
               State.cash = 0;
               State.completedMissions = [];
+              State.legacyUnlockedThrough = 0;
               State.completedBugs = [];
               State.chaseBest = 0;
               State.unlockedAchievements = [];

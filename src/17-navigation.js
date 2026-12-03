@@ -144,9 +144,9 @@
         const isEn = State.lang === 'en';
         document.getElementById('modes-toggle-label').textContent = isEn ? '🎮 Game modes & missions' : '🎮 Игры и миссии';
         document.documentElement.lang = State.lang;
-        document.getElementById('mission-desktop-guide').textContent = isEn
-          ? '1. Study the example on the left.  2. Select the code tiles below.  3. Compare your result on the right and check your code.'
-          : '1. Посмотри на образец слева.  2. Выбери плитки кода ниже.  3. Сравни результат справа с образцом и проверь код.';
+        document.getElementById('mission-desktop-guide').textContent = State.misWriteMode
+          ? (isEn ? 'Look at the goal, write your code, then check it.' : 'Посмотри на цель, напиши код и проверь его.')
+          : (isEn ? '1. Study the example on the left.  2. Select the code tiles below.  3. Compare your result on the right and check your code.' : '1. Посмотри на образец слева.  2. Выбери плитки кода ниже.  3. Сравни результат справа с образцом и проверь код.');
         const lessonHudButton = document.getElementById('lesson-hud-toggle');
         const lessonHudOpen = document.body.classList.contains('lesson-hud-open');
         lessonHudButton.setAttribute('aria-expanded', String(lessonHudOpen));
@@ -236,6 +236,10 @@
         setTxt('bb-live-lbl', 'bbLive');
         setTxt('mis-dz-cap', 'dzCap');
         setTxt('mis-pool-cap', 'poolCap');
+        if (State.view === 'missions' && State.misWriteMode) {
+          document.getElementById('mis-dz-cap').textContent = isEn ? 'Your code: write it yourself' : 'Твой код: напиши самостоятельно';
+          document.getElementById('mis-pool-cap').textContent = isEn ? 'Write your code above, then check it.' : 'Напиши код выше и проверь его.';
+        }
         setTxt('btn-mis-check', 'btnCheck');
         setTxt('btn-mis-ad-hint', 'btnAdHint');
         setTxt('btn-mis-hint', 'btnHint');
@@ -374,6 +378,5 @@
         }, true);
         if (!SafeStore.get(storageKey)) openTour();
       }
-
 
 

@@ -99,7 +99,7 @@
           errTitle: 'OOPS, BUG IN CODE!',
           errSub: 'CHECK TILE ORDER',
           errEmpty: 'Workspace is empty — pick tiles below.',
-          errPos: 'Mismatch at #{pos}: you placed «{u}», expected «{s}».',
+          errPos: 'Check tile #{pos} («{u}») and its position.',
           fixBtn: '🔄 Fix Code',
           noCashHint: '❌ You need $50 for a hint! Earn cash in missions or watch a short ad.',
           hintWrong: '💡 Hint: tile #{pos} («{tile}») is misplaced — click it to remove!',
@@ -250,7 +250,7 @@
           errTitle: 'ОЙ, БАГ В КОДЕ!',
           errSub: 'ПРОВЕРЬ ПОРЯДОК ПЛИТОК',
           errEmpty: 'Поле кода пустое — выбери плитки снизу.',
-          errPos: 'Ошибка на позиции #{pos}: у тебя «{u}», а нужно «{s}».',
+          errPos: 'Проверь плитку #{pos} («{u}») и её положение.',
           fixBtn: '🔄 Поправить код',
           noCashHint: '❌ Нужно $50 для подсказки! Заработай кэш в миссиях или посмотри короткую рекламу.',
           hintWrong: '💡 Подсказка: плитка #{pos} («{tile}») лишняя или не на месте — кликни по ней!',
@@ -314,6 +314,5 @@
         }
         return str;
       }
-
 
 

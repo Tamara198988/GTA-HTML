@@ -258,7 +258,7 @@
           errTitle: 'OOPS, BUG IN CODE!',
           errSub: 'CHECK TILE ORDER',
           errEmpty: 'Workspace is empty — pick tiles below.',
-          errPos: 'Mismatch at #{pos}: you placed «{u}», expected «{s}».',
+          errPos: 'Check tile #{pos} («{u}») and its position.',
           fixBtn: '🔄 Fix Code',
           noCashHint: '❌ You need $50 for a hint! Earn cash in missions or watch a short ad.',
           hintWrong: '💡 Hint: tile #{pos} («{tile}») is misplaced — click it to remove!',
@@ -409,7 +409,7 @@
           errTitle: 'ОЙ, БАГ В КОДЕ!',
           errSub: 'ПРОВЕРЬ ПОРЯДОК ПЛИТОК',
           errEmpty: 'Поле кода пустое — выбери плитки снизу.',
-          errPos: 'Ошибка на позиции #{pos}: у тебя «{u}», а нужно «{s}».',
+          errPos: 'Проверь плитку #{pos} («{u}») и её положение.',
           fixBtn: '🔄 Поправить код',
           noCashHint: '❌ Нужно $50 для подсказки! Заработай кэш в миссиях или посмотри короткую рекламу.',
           hintWrong: '💡 Подсказка: плитка #{pos} («{tile}») лишняя или не на месте — кликни по ней!',
@@ -475,7 +475,6 @@
       }
 
 
-
       /* ==================== 4. 11 DISTRICTS DATA (33 MISSIONS) ==================== */
       const DISTRICTS = [
         {
@@ -513,18 +512,18 @@
               dist: ['<h1>', '</p>']
             },
             {
-              id: '1.link', reward: 120, typed: true,
+              id: '1.link', reward: 120,
               titleEn: 'Mission 1.3: Write a link', titleRu: 'Миссия 1.3: Напиши ссылку',
-              descEn: 'Type <a href="#">Garage</a>: first <a, then a space and href="#", then >, the link text and </a>.',
-              descRu: 'Напечатай <a href="#">Гараж</a>: сначала <a, пробел и href="#", затем >, текст ссылки и </a>.',
-              solEn: ['<a href="#">Garage</a>'], solRu: ['<a href="#">Гараж</a>'], dist: []
+              descEn: 'Write a link with the text “Garage” and the destination #. Use the lesson if you need to remember how a link is structured.',
+              descRu: 'Напиши ссылку с текстом «Гараж» и адресом #. Если забыл строение ссылки, загляни в брифинг.',
+              solEn: ['<a ', 'href=', '"#"', '>', 'Garage', '</a>'], solRu: ['<a ', 'href=', '"#"', '>', 'Гараж', '</a>'], dist: ['src=', '</p>']
             },
             {
-              id: '1.image', reward: 130, typed: true,
+              id: '1.image', reward: 130,
               titleEn: 'Mission 1.4: Write an image tag', titleRu: 'Миссия 1.4: Напиши тег картинки',
-              descEn: 'Type <img src="car.png" alt="Car">. After img add a space, src with the quoted address, then alt with the description.',
-              descRu: 'Напечатай <img src="car.png" alt="Машина">. После img поставь пробел, src и адрес в кавычках, затем пробел и alt с описанием.',
-              solEn: ['<img src="car.png" alt="Car">'], solRu: ['<img src="car.png" alt="Машина">'], dist: []
+              descEn: 'Write an image tag for the file car.png with the alternative text “Car”.',
+              descRu: 'Напиши тег картинки для файла car.png. Добавь описание «Машина».',
+              solEn: ['<img ', 'src=', '"car.png"', ' alt=', '"Car"', '>'], solRu: ['<img ', 'src=', '"car.png"', ' alt=', '"Машина"', '>'], dist: ['href=', '</img>']
             }
           ]
         },
@@ -576,42 +575,43 @@
           id: 2, level: 3, chapter: 'html',
           islandEn: 'HTML Island', islandRu: 'Остров HTML',
           nameEn: 'Bayside Port', nameRu: 'Порт Бэйсайд',
-          topicEn: 'Images with src/alt attributes & line breaks',
-          topicRu: 'Картинки с атрибутами src/alt и перенос строк',
-          tags: '<img src="..." alt="...">, <br>',
-          loreEn: 'At Bayside Port we load bright graphics onto city billboards! Always include src (image file) and alt (text description).',
-          loreRu: 'В Порту Бэйсайд мы загружаем яркую графику на билборды города! Всегда указывай src (файл картинки) и alt (описание).',
+          topicEn: 'Line breaks, bold and italic text',
+          topicRu: 'Перенос строки, жирный текст и курсив',
+          tags: '<br>, <b>, <i>',
+          loreEn: 'Welcome to Bayside Port! Learn to move text to a new line and give important words a bold or italic style.',
+          loreRu: 'Добро пожаловать в Порт Бэйсайд! Научись переносить текст на новую строку и выделять важные слова жирным шрифтом или курсивом.',
           cards: [
-            { tag: '<img src="..." alt="...">', origEn: 'Image + Source + Alt', origRu: 'Image + Source + Alt', whyEn: '<strong>src</strong> sets the image file; <strong>alt</strong> provides accessible text description.', whyRu: '<strong>src</strong> (Source) задаёт файл картинки, а <strong>alt</strong> (Alternative) — её текстовое описание.', ex: '<img src="car.png" alt="Car">' },
-            { tag: '<br>', origEn: 'from line Break', origRu: 'line Break — разрыв строки', whyEn: 'Works like Enter to move text or an image onto a new line inside a paragraph.', whyRu: 'Работает как клавиша Enter — переносит текст или картинку на новую строчку.', ex: '<p>Summer<br><img src="palm.png" alt="Palm"></p>' }
+            { tag: '<br>', origEn: 'Line break', origRu: 'Break — перенос', whyEn: '<strong>br</strong> moves the next text to a new line. It is a single tag, so it needs no closing tag.', whyRu: '<strong>br</strong> переносит следующий текст на новую строку. Это одиночный тег: закрывать его не нужно.', ex: '<p>One<br>Two</p>' },
+            { tag: '<b>', origEn: 'Bold', origRu: 'Bold — жирный', whyEn: 'Put the important word between the opening and closing <strong>b</strong> tags to make it bold.', whyRu: 'Помести важное слово между открывающим и закрывающим тегами <strong>b</strong>, чтобы сделать его жирным.', ex: '<p><b>Turbo</b></p>' },
+            { tag: '<i>', origEn: 'Italic', origRu: 'Italic — курсив', whyEn: 'Put text between the opening and closing <strong>i</strong> tags to make it italic.', whyRu: 'Помести текст между открывающим и закрывающим тегами <strong>i</strong>, чтобы написать его курсивом.', ex: '<p><i>Neon</i></p>' }
           ],
           missions: [
             {
-              id: '3.1', reward: 140,
-              titleEn: 'Mission 3.1: Heading, Text & Cyber Cat', titleRu: 'Миссия 3.1: Заголовок, текст и кибер-кот',
-              descEn: 'Assemble <h2>My Partner</h2>, <p>Cyber cat ready!</p>, and <img src="cat.png" alt="Cat"> below.',
-              descRu: 'Собери <h2>Мой напарник</h2>, <p>Кибер-кот готов!</p> и <img src="cat.png" alt="Кот"> после текста.',
-              solEn: ['<h2>', 'My Partner', '</h2>', '<p>', 'Cyber cat ready!', '</p>', '<img src="cat.png" alt="Cat">'],
-              solRu: ['<h2>', 'Мой напарник', '</h2>', '<p>', 'Кибер-кот готов!', '</p>', '<img src="cat.png" alt="Кот">'],
-              dist: ['</img>', '<br>']
+              id: '3.break', reward: 140,
+              titleEn: 'Mission 3.1: Two lines', titleRu: 'Миссия 3.1: Две строки',
+              descEn: 'Create a paragraph with “First line”, then put “Second line” on a new line.',
+              descRu: 'Создай абзац: сначала «Первая строка», а под ней на новой строке — «Вторая строка».',
+              solEn: ['<p>', 'First line', '<br>', 'Second line', '</p>'],
+              solRu: ['<p>', 'Первая строка', '<br>', 'Вторая строка', '</p>'],
+              dist: ['</br>', '<b>']
             },
             {
-              id: '3.2', reward: 150,
-              titleEn: 'Mission 3.2: Text, Line Break & Palm', titleRu: 'Миссия 3.2: Текст, перенос и пальма',
-              descEn: 'Inside <p> write "Summer in town", add <br> and <img src="palm.png" alt="Palm">.',
-              descRu: 'Внутри <p> напиши «Лето в городе», добавь <br> и <img src="palm.png" alt="Пальма">.',
-              solEn: ['<p>', 'Summer in town', '<br>', '<img src="palm.png" alt="Palm">', '</p>'],
-              solRu: ['<p>', 'Лето в городе', '<br>', '<img src="palm.png" alt="Пальма">', '</p>'],
-              dist: ['</br>', '<h3>']
+              id: '3.bold', reward: 150,
+              titleEn: 'Mission 3.2: Bold discount', titleRu: 'Миссия 3.2: Жирная скидка',
+              descEn: 'Create a paragraph with “Discount ” and make “50%” bold.',
+              descRu: 'Создай абзац со словом «Скидка» и выдели «50%» жирным шрифтом.',
+              solEn: ['<p>', 'Discount ', '<b>', '50%', '</b>', '</p>'],
+              solRu: ['<p>', 'Скидка ', '<b>', '50%', '</b>', '</p>'],
+              dist: ['<i>', '</h3>']
             },
             {
-              id: '3.3', reward: 160,
-              titleEn: 'Mission 3.3: Racer Card with Photo', titleRu: 'Миссия 3.3: Карточка болида с фото снизу',
-              descEn: 'Build <h3>New Race Car</h3>, <p>Speed <b>300 km/h</b></p>, and <img src="car.png" alt="Car">.',
-              descRu: 'Собери <h3>Новый болид</h3>, <p>Скорость <b>300 км/ч</b></p> и <img src="car.png" alt="Авто">.',
-              solEn: ['<h3>', 'New Race Car', '</h3>', '<p>', 'Speed ', '<b>', '300 km/h', '</b>', '</p>', '<img src="car.png" alt="Car">'],
-              solRu: ['<h3>', 'Новый болид', '</h3>', '<p>', 'Скорость ', '<b>', '300 км/ч', '</b>', '</p>', '<img src="car.png" alt="Авто">'],
-              dist: ['<i>']
+              id: '3.emphasis', reward: 160,
+              titleEn: 'Mission 3.3: Bold and italic', titleRu: 'Миссия 3.3: Жирный текст и курсив',
+              descEn: 'Create a paragraph: make “Turbo” bold and “neon” italic, with “ and ” between them.',
+              descRu: 'Создай абзац: слово «Турбо» сделай жирным, слово «неон» — курсивом, а между ними напиши « и ».',
+              solEn: ['<p>', '<b>', 'Turbo', '</b>', ' and ', '<i>', 'neon', '</i>', '</p>'],
+              solRu: ['<p>', '<b>', 'Турбо', '</b>', ' и ', '<i>', 'неон', '</i>', '</p>'],
+              dist: ['<br>', '</h2>']
             }
           ]
         },
@@ -1069,20 +1069,42 @@
         }
       ];
 
+      // Keep stable mission IDs for existing saves while changing the teaching order.
+      [DISTRICTS[1], DISTRICTS[3]] = [DISTRICTS[3], DISTRICTS[1]];
+      [1, 3].forEach(index => {
+        const district = DISTRICTS[index];
+        district.id = index;
+        district.level = index + 1;
+        district.missions.forEach((mission, i) => {
+          mission.titleEn = mission.titleEn.replace(/^Mission \d+\.\d+/, 'Mission ' + district.level + '.' + (i + 1));
+          mission.titleRu = mission.titleRu.replace(/^Миссия \d+\.\d+/, 'Миссия ' + district.level + '.' + (i + 1));
+        });
+      });
+
 
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
       const BUG_TASKS = [
         { topicEn: 'Level 1 • HTML', topicRu: 'Уровень 1 • HTML', titleEn: 'Unclosed Bold Tag <b>', titleRu: 'Незакрытый жирный тег <b>', descEn: 'The whole paragraph turned bold! Fix the closing tag.', descRu: 'Весь абзац стал жирным! Исправь закрывающий тег.', before: '<p>Palm Beach — <b>super', broken: '<b>', after: ' spot!</p>', opts: ['</b>', '<b/>', '</i>'], ans: '</b>', ruleEn: 'A closing tag uses a forward slash: </b>.', ruleRu: 'Закрывающий тег пишется со слэшем: </b>.', reward: 100 },
         { topicEn: 'Level 2 • HTML', topicRu: 'Уровень 2 • HTML', titleEn: 'Broken List Closing Tag', titleRu: 'Сломанный закрывающий тег списка', descEn: 'The closing tag for an unordered list <ul> is missing its slash.', descRu: 'Маркированный список <ul> закрыли без слэша.', before: '<ul><li>Turbo</li>', broken: '<ul>', after: '', opts: ['</ul>', '</ol>', '</li>'], ans: '</ul>', ruleEn: 'Close an unordered list with </ul>.', ruleRu: 'Маркированный список закрывается тегом </ul>.', reward: 110 },
         { topicEn: 'Level 3 • HTML', topicRu: 'Уровень 3 • HTML', titleEn: 'Wrong Image Attribute', titleRu: 'Сломанный атрибут картинки', descEn: 'The car image failed — wrong attribute on <img>.', descRu: 'Спорткар не отображается — в <img> перепутали атрибут.', before: '<img ', broken: 'href="car.png"', after: ' alt="Car">', opts: ['src="car.png"', 'img="car.png"', 'link="car.png"'], ans: 'src="car.png"', ruleEn: 'Image file paths in <img> always use src.', ruleRu: 'Путь к картинке в <img> всегда задаётся через src.', reward: 115 },
-        { topicEn: 'Level 4 • HTML', topicRu: 'Уровень 4 • HTML', titleEn: 'Unclosed Table Row', titleRu: 'Забыли закрыть строку таблицы', descEn: 'An opening <tr> was placed instead of closing it.', descRu: 'Вместо закрытия </tr> написали открывающий тег.', before: '<table><tr><td>Neon</td><td>300$</td>', broken: '<tr>', after: '</table>', opts: ['</tr>', '</td>', '</table>'], ans: '</tr>', ruleEn: 'Every table row <tr> ends with </tr>.', ruleRu: 'Строка таблицы <tr> закрывается тегом </tr>.', reward: 130 },
+        { topicEn: 'Level 4 • HTML', topicRu: 'Уровень 4 • HTML', titleEn: 'Unclosed Table Row', titleRu: 'Забыли закрыть строку таблицы', descEn: 'The table row needs a closing tag. Choose the right one.', descRu: 'Строка таблицы не закрыта. Выбери подходящий закрывающий тег.', before: '<table><tr><td>Neon</td><td>300$</td>', broken: '<tr>', after: '</table>', opts: ['</tr>', '</td>', '</table>'], ans: '</tr>', ruleEn: 'Every table row <tr> ends with </tr>.', ruleRu: 'Строка таблицы <tr> закрывается тегом </tr>.', reward: 130 },
         { topicEn: 'Level 5 • CSS', topicRu: 'Уровень 5 • CSS', titleEn: 'Syntax Error in style', titleRu: 'Ошибка в синтаксисе style', descEn: 'Used = instead of a colon inside style!', descRu: 'Между свойством и значением поставили = вместо двоеточия!', before: '<h2 ', broken: 'style="color = yellow;"', after: '>NEON CITY</h2>', opts: ['style="color: yellow;"', 'style="color - yellow;"', 'color="yellow"'], ans: 'style="color: yellow;"', ruleEn: 'Separate CSS property and value with a colon: color: yellow;.', ruleRu: 'Свойство и значение в CSS разделяются двоеточием: color: yellow;.', reward: 145 },
         { topicEn: 'Level 6 • HTML', topicRu: 'Уровень 6 • HTML', titleEn: 'Unclosed Span Tag', titleRu: 'Незакрытый тег <span>', descEn: 'Highlight only the word PRO inside the heading.', descRu: 'Выдели только слово PRO внутри заголовка.', before: '<h3>Rank: <span>PRO', broken: '<span>', after: '</h3>', opts: ['</span>', '</div>', '</h3>'], ans: '</span>', ruleEn: 'Close inline wrappers with </span>.', ruleRu: 'Строчный тег <span> закрывается с помощью </span>.', reward: 155 },
-        { topicEn: 'Level 8 • CSS', topicRu: 'Уровень 8 • CSS', titleEn: 'Missing px Unit', titleRu: 'Потерялись единицы измерения px', descEn: 'Forgot px after 28 in font-size.', descRu: 'Забыли написать px после числа 28.', before: '<h2 style="font-size: ', broken: '28', after: ';">NEON CSS</h2>', opts: ['28px', '28kg', '28#'], ans: '28px', ruleEn: 'In this example, use pixels: font-size: 28px;. Other units such as rem and em also work.', ruleRu: 'В этом примере используем пиксели: font-size: 28px;. Также можно использовать rem и em.', reward: 165 },
-        { topicEn: 'Level 9 • CSS', topicRu: 'Уровень 9 • CSS', titleEn: 'Wrong Corner Rounding Property', titleRu: 'Перепутали скругление углов', descEn: 'Use border-radius to round corners.', descRu: 'Для скругления углов нужно border-radius, а не border-color.', before: '<div style="', broken: 'border-color: 16px;', after: '">Card</div>', opts: ['border-radius: 16px;', 'border-size: 16px;', 'round: 16px;'], ans: 'border-radius: 16px;', ruleEn: 'border-radius controls rounded corners.', ruleRu: 'За скругление углов отвечает свойство border-radius.', reward: 175 },
-        { topicEn: 'Level 10 • CSS', topicRu: 'Уровень 10 • CSS', titleEn: 'Blocks Not in a Row', titleRu: 'Блоки не встают в ряд', descEn: 'Enable Flexbox row layout with display: flex;.', descRu: 'Для Flexbox нужно написать display: flex;.', before: '<div style="', broken: 'display: block;', after: ' gap: 12px;">...</div>', opts: ['display: flex;', 'display: table;', 'flex: row;'], ans: 'display: flex;', ruleEn: 'display: flex; aligns child items in a horizontal row.', ruleRu: 'Команда display: flex; выстраивает блоки в ряд.', reward: 185 },
-        { topicEn: 'Level 11 • CSS', topicRu: 'Уровень 11 • CSS', titleEn: 'Invisible Opacity Value', titleRu: 'Неверное значение opacity', descEn: 'Box vanished because opacity: 0; was used instead of 0.85.', descRu: 'Блок исчез из-за opacity: 0; вместо полупрозрачного 0.85.', before: '<div style="background-color: #241038; ', broken: 'opacity: 0;', after: '">Glass</div>', opts: ['opacity: 0.85;', 'opacity: 85px;', 'opacity: #fff;'], ans: 'opacity: 0.85;', ruleEn: 'opacity ranges from 0 (invisible) to 1 (solid).', ruleRu: 'opacity принимает число от 0 до 1.', reward: 200 }
+        { topicEn: 'Level 8 • CSS', topicRu: 'Уровень 8 • CSS', titleEn: 'Missing Size Unit', titleRu: 'Потерялись единицы размера', descEn: 'The heading should be 28 pixels high. Choose the correct way to write its size.', descRu: 'Размер заголовка должен быть 28 пикселей. Выбери подходящую запись.', before: '<h2 style="font-size: ', broken: '28', after: ';">NEON CSS</h2>', opts: ['28px', '28kg', '28#'], ans: '28px', ruleEn: 'In this example, use pixels: font-size: 28px;. Other units such as rem and em also work.', ruleRu: 'В этом примере используем пиксели: font-size: 28px;. Также можно использовать rem и em.', reward: 165 },
+        { topicEn: 'Level 9 • CSS', topicRu: 'Уровень 9 • CSS', titleEn: 'Wrong Corner Rounding Property', titleRu: 'Перепутали скругление углов', descEn: 'The card should have rounded corners. Choose the property that controls their shape.', descRu: 'У карточки должны быть скруглённые углы. Выбери свойство, которое отвечает за их форму.', before: '<div style="', broken: 'border-color: 16px;', after: '">Card</div>', opts: ['border-radius: 16px;', 'border-size: 16px;', 'round: 16px;'], ans: 'border-radius: 16px;', ruleEn: 'border-radius controls rounded corners.', ruleRu: 'За скругление углов отвечает свойство border-radius.', reward: 175 },
+        { topicEn: 'Level 10 • CSS', topicRu: 'Уровень 10 • CSS', titleEn: 'Blocks Not in a Row', titleRu: 'Блоки не встают в ряд', descEn: 'The blocks should form a flexible row. Choose the correct display mode.', descRu: 'Блоки должны выстроиться гибким рядом. Выбери подходящий режим отображения.', before: '<div style="', broken: 'display: block;', after: ' gap: 12px;">...</div>', opts: ['display: flex;', 'display: table;', 'flex: row;'], ans: 'display: flex;', ruleEn: 'display: flex; aligns child items in a horizontal row.', ruleRu: 'Команда display: flex; выстраивает блоки в ряд.', reward: 185 },
+        { topicEn: 'Level 11 • CSS', topicRu: 'Уровень 11 • CSS', titleEn: 'Invisible Opacity Value', titleRu: 'Неверное значение opacity', descEn: 'The block disappeared. Choose a value that makes it partially transparent.', descRu: 'Блок исчез. Выбери значение, при котором он будет полупрозрачным.', before: '<div style="background-color: #241038; ', broken: 'opacity: 0;', after: '">Glass</div>', opts: ['opacity: 0.85;', 'opacity: 85px;', 'opacity: #fff;'], ans: 'opacity: 0.85;', ruleEn: 'opacity ranges from 0 (invisible) to 1 (solid).', ruleRu: 'opacity принимает число от 0 до 1.', reward: 200 }
       ];
+
+      // Match the updated lesson order: tables are level 2, lists are level 4.
+      BUG_TASKS[1].topicEn = 'Level 4 • HTML';
+      BUG_TASKS[1].topicRu = 'Уровень 4 • HTML';
+      BUG_TASKS[3].topicEn = 'Level 2 • HTML';
+      BUG_TASKS[3].topicRu = 'Уровень 2 • HTML';
+      BUG_TASKS[0].topicEn = 'Level 3 • HTML';
+      BUG_TASKS[0].topicRu = 'Уровень 3 • HTML';
+      BUG_TASKS[2].topicEn = 'Level 1 • HTML';
+      BUG_TASKS[2].topicRu = 'Уровень 1 • HTML';
 
       const CHASE_POOL = [
         { qEn: 'Largest main heading tag?', qRu: 'Самый крупный главный заголовок?', a: '<h1>', opts: ['<h1>', '<h3>', '<p>', '<div>'] },
@@ -1104,6 +1126,7 @@
         { qEn: 'Spacing between Flexbox items?', qRu: 'Зазор между элементами во Flexbox?', a: 'gap', opts: ['gap', 'margin', 'padding', 'border'] },
         { qEn: 'Neon shadow around a box?', qRu: 'Неоновая тень вокруг блока?', a: 'box-shadow', opts: ['box-shadow', 'opacity', 'font-family', 'border'] }
       ];
+
 
       /* ==================== 6. EMBEDDED SVG ASSETS & CAR RENDERER ==================== */
       const SVG_IMAGES = {
@@ -1164,6 +1187,7 @@
         lang: 'en',
         cash: 0,
         completedMissions: [],
+        legacyUnlockedThrough: 0,
         completedBugs: [],
         chaseBest: 0,
         unlockedAchievements: [],
@@ -1182,6 +1206,8 @@
         misPlaced: [],
         misPool: [],
         misSolved: false,
+        misWriteMode: false,
+        misDraft: '',
         briefFromMission: false,
 
         bugIdx: 0,
@@ -1209,6 +1235,17 @@
           if (d.lang === 'en' || d.lang === 'ru') State.lang = d.lang;
           if (typeof d.cash === 'number') State.cash = d.cash;
           if (Array.isArray(d.completedMissions)) State.completedMissions = d.completedMissions;
+          if (d.districtOrderVersion === 2) {
+            State.legacyUnlockedThrough = Math.max(0, Math.min(10, Number(d.legacyUnlockedThrough) || 0));
+          } else {
+            const done = State.completedMissions;
+            const firstDone = ['1.1', '1.2'].every(id => done.includes(id)) &&
+              (done.includes('1.3') || ['1.link', '1.image'].every(id => done.includes(id)));
+            State.legacyUnlockedThrough = firstDone ? 1 : 0;
+            for (let level = 2; level <= 10; level++) {
+              if ([1, 2, 3].every(n => done.includes(level + '.' + n))) State.legacyUnlockedThrough = level;
+            }
+          }
           if (Array.isArray(d.completedBugs)) State.completedBugs = d.completedBugs;
           if (typeof d.chaseBest === 'number') State.chaseBest = d.chaseBest;
           if (Array.isArray(d.unlockedAchievements)) State.unlockedAchievements = d.unlockedAchievements;
@@ -1230,6 +1267,8 @@
             lang: State.lang,
             cash: State.cash,
             completedMissions: State.completedMissions,
+            districtOrderVersion: 2,
+            legacyUnlockedThrough: State.legacyUnlockedThrough,
             completedBugs: State.completedBugs,
             chaseBest: State.chaseBest,
             unlockedAchievements: State.unlockedAchievements,
@@ -1246,11 +1285,13 @@
 
       function isDistCompleted(idx) {
         const d = DISTRICTS[idx];
-        return d && (d.missions.every(m => State.completedMissions.includes(m.id)) || (idx === 0 && State.completedMissions.includes('1.3')));
+        return d && (d.missions.every(m => State.completedMissions.includes(m.id)) ||
+          (idx === 0 && State.completedMissions.includes('1.3')) ||
+          (idx === 2 && ['3.1', '3.2', '3.3'].every(id => State.completedMissions.includes(id))));
       }
 
       function isDistUnlocked(idx) {
-        if (idx === 0) return true;
+        if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
         return isDistCompleted(idx - 1);
       }
 
@@ -1276,7 +1317,6 @@
           AchievementSystem.checkAll();
         }
       }
-
 
 
       /* ==================== 8. AUTONOMOUS NEON FM RADIO + AUTO-MUTE ON BLUR/ADS ==================== */
@@ -2415,6 +2455,67 @@
         loadMission();
       }
 
+      // Describe the visual goal and necessary values without giving away the code.
+      const MISSION_GOALS = {
+        '5.1': ['Оформи заголовок h2: тёмный фон #1a1a2e и жёлтый текст.', 'Style the h2 heading with background #1a1a2e and yellow text.'],
+        '5.2': ['Добавь абзацу «VIP-зона» сплошную голубую рамку толщиной 2px.', 'Give the “VIP Zone” paragraph a solid cyan 2px border.'],
+        '5.3': ['Сделай вывеску: чёрный фон, зелёный текст #4cd137 и сплошная розовая рамка #ff2a85 толщиной 2px.', 'Make a sign with a black background, green text #4cd137 and a solid pink #ff2a85 border, 2px wide.'],
+        '6.1': ['Помести заголовок «Пропуск в студию» и абзац «Этап 6» в контейнер с классом card.', 'Put the heading “Studio Pass” and paragraph “Stage 6” in a container with the class card.'],
+        '6.2': ['В заголовке h3 выдели слово «СУПЕРЗВЕЗДА» цветом #ffd166.', 'Highlight “SUPERSTAR” in an h3 heading using color #ffd166.'],
+        '6.3': ['Создай карточку класса hero-box с фоном #1a1a2e, сплошной рамкой #00f0ff толщиной 2px, заголовком и изображением car.png.', 'Make a hero-box card with background #1a1a2e, a solid 2px #00f0ff border, a heading and car.png.'],
+        '7.1': ['Собери тёмную карточку с заголовком «Профиль гонщика» и списком «Скорость», «Стиль».', 'Build a dark card with the heading “Racer Profile” and the list items “Speed” and “Style”.'],
+        '7.2': ['Создай таблицу с пустой ячейкой и ячейкой с картинкой crown.png и описанием «Корона».', 'Create a table with one empty cell and another containing crown.png with the alternative text “Crown”.'],
+        '7.3': ['Собери финальную карточку Острова HTML со стилизованным блоком, словом ЛЕГЕНДА и короной crown.png.', 'Create the HTML Island finale card with a styled block, LEGEND text and crown.png.'],
+        '8.1': ['Задай для заголовков h2 цвет #00f0ff и размер 28px в таблице стилей. Ниже добавь заголовок NEON CSS.', 'Use a stylesheet to make h2 headings #00f0ff and 28px, then add the heading NEON CSS.'],
+        '8.2': ['Оформи абзац: фон #141a34, жёлтый текст и моноширинный шрифт.', 'Style a paragraph with background #141a34, yellow text and a monospace font.'],
+        '8.3': ['Настрой абзацы через таблицу стилей: фон #1f1135, цвет #ff2a85 и размер 20px. Выведи PALETTE DISTRICT.', 'Style paragraphs in a stylesheet: background #1f1135, color #ff2a85, size 20px. Display PALETTE DISTRICT.'],
+        '9.1': ['Собери карточку с внутренним отступом 16px и сплошной рамкой #00f0ff толщиной 2px.', 'Build a card with 16px inner spacing and a solid 2px #00f0ff border.'],
+        '9.2': ['Создай блок-кнопку с округлением 18px, внутренним отступом 12px и розовым фоном.', 'Create a button-shaped block with 18px rounded corners, 12px inner spacing and a pink background.'],
+        '9.3': ['Собери карточку с внутренним отступом 14px, внешним отступом 10px, рамкой и скруглением 14px.', 'Build a card with 14px inner spacing, 10px outer spacing, a border and 14px rounded corners.'],
+        '10.1': ['Расположи два бейджа в гибком ряду с промежутком 12px.', 'Place two badges in a flexible row with a 12px gap.'],
+        '10.2': ['Собери гибкую панель с картинкой car.png: выровняй содержимое по центру и добавь промежуток 12px.', 'Build a flexible panel with car.png, centered contents and a 12px gap.'],
+        '10.3': ['Разнеси логотип и счёт по краям гибкой панели и выровняй элементы по вертикали.', 'Place the logo and score at opposite edges of a flexible panel and center them vertically.'],
+        '11.1': ['Собери карточку со скруглением и голубым свечением #00f0ff радиусом 18px.', 'Create a rounded card with a #00f0ff glow of 18px.'],
+        '11.2': ['Создай полупрозрачный блок с непрозрачностью 0.85 и розовым свечением #ff2a85 радиусом 16px.', 'Create a translucent block with opacity 0.85 and a pink #ff2a85 glow of 16px.'],
+        '11.3': ['Собери финальную карточку с гибким расположением, золотым свечением, переходом 0.3 секунды, увеличением и короной crown.png.', 'Create the final card with flexible layout, golden glow, a 0.3-second transition, scaling and crown.png.']
+      };
+      function missionGoal(description, isEn, mission) {
+        const goal = mission && MISSION_GOALS[mission.id];
+        if (goal) return goal[isEn ? 1 : 0];
+        let text = description
+          .replace(/<\/\s*[a-z][\w-]*\s*>/gi, ' ')
+          .replace(/<([a-z][\w-]*)(\s[^<>]*?)?\s*\/?\s*>/gi, (whole, name, rawAttrs) => {
+            const attrs = [];
+            const attrPattern = /([\w-]+)\s*=\s*["']([^"']*)["']/g;
+            let match;
+            while ((match = attrPattern.exec(rawAttrs || ''))) attrs.push(match[1] + ': ' + match[2]);
+            return ' ' + name + (attrs.length ? ' (' + attrs.join(', ') + ')' : '') + ' ';
+          })
+          .replace(/\s*\.\.\.\s*/g, ' ')
+          .replace(/\s{2,}/g, ' ')
+          .replace(/\s+([.,!?;:])/g, '$1')
+          .trim();
+        text = text.replace(/style\s*=\s*"([^"]*)"/gi, '$1');
+        const names = isEn ? {
+          'background-color': 'background', 'color': 'text color', 'font-size': 'text size',
+          'font-family': 'font', 'border-radius': 'corner radius', 'border': 'border',
+          'padding': 'inner spacing', 'margin': 'outer spacing', 'gap': 'space between items',
+          'box-shadow': 'shadow', 'opacity': 'opacity', 'transition': 'transition duration'
+        } : {
+          'background-color': 'фон', 'color': 'цвет текста', 'font-size': 'размер текста',
+          'font-family': 'шрифт', 'border-radius': 'скругление', 'border': 'рамка',
+          'padding': 'внутренний отступ', 'margin': 'внешний отступ', 'gap': 'промежуток',
+          'box-shadow': 'тень', 'opacity': 'непрозрачность', 'transition': 'длительность перехода'
+        };
+        text = text.replace(/display\s*:\s*flex\s*;?/gi, isEn ? 'Flexbox layout' : 'расположение Flexbox')
+          .replace(/justify-content\s*:\s*space-between\s*;?/gi, isEn ? 'spread to the edges' : 'распределение по краям')
+          .replace(/justify-content\s*:\s*center\s*;?/gi, isEn ? 'center horizontally' : 'выравнивание по горизонтали в центре')
+          .replace(/align-items\s*:\s*center\s*;?/gi, isEn ? 'center vertically' : 'выравнивание по вертикали в центре')
+          .replace(/\b(background-color|font-size|font-family|border-radius|box-shadow|padding|margin|border|color|gap|opacity|transition)\s*:\s*([^;,)]+)\s*;?/gi,
+            (whole, property, value) => names[property.toLowerCase()] + ' ' + value.trim());
+        return text.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?;:])/g, '$1').trim();
+      }
+
       function loadMission() {
         const d = DISTRICTS[State.distIdx];
         const m = d.missions[State.misIdx];
@@ -2423,6 +2524,7 @@
 
         State.misPlaced = [];
         State.misSolved = false;
+        State.misDraft = '';
         const all = sol.concat(m.dist || []);
         State.misPool = shuffle(all.map((txt, i) => ({
           id: 't_' + m.id + '_' + i,
@@ -2438,7 +2540,7 @@
         document.getElementById('mis-earned').textContent = State.misEarned;
         document.getElementById('mis-dist-label').textContent = '📍 ' + (isEn ? d.nameEn : d.nameRu).toUpperCase();
         document.getElementById('mis-title').textContent = isEn ? m.titleEn : m.titleRu;
-        document.getElementById('mis-desc').textContent = isEn ? m.descEn : m.descRu;
+        document.getElementById('mis-desc').textContent = missionGoal(isEn ? m.descEn : m.descRu, isEn, m);
 
         renderBillboardIframe(document.getElementById('frame-target'), sol.join(''));
         const fb = document.getElementById('mis-feedback');
@@ -2450,7 +2552,26 @@
           if (b) b.disabled = false;
         });
 
-        if (m.typed) {
+        renderMissionEditor();
+      }
+
+      function renderMissionEditor() {
+        const isEn = State.lang === 'en';
+        const writing = State.misWriteMode;
+        const mode = document.getElementById('btn-mis-mode');
+        mode.textContent = writing ? (isEn ? '🧩 Switch to tiles' : '🧩 Режим плиток') : (isEn ? '⌨️ Challenge: write code' : '⌨️ Сложнее: написать код');
+        mode.setAttribute('aria-pressed', String(writing));
+        mode.disabled = State.misSolved;
+        document.getElementById('mis-dz-cap').textContent = writing
+          ? (isEn ? 'Your code: write it yourself' : 'Твой код: напиши самостоятельно')
+          : tr('dzCap');
+        document.getElementById('mission-desktop-guide').textContent = writing
+          ? (isEn ? 'Look at the goal, write your code, then check it.' : 'Посмотри на цель, напиши код и проверь его.')
+          : (isEn ? '1. Study the example on the left.  2. Select the code tiles below.  3. Compare your result on the right and check your code.' : '1. Посмотри на образец слева.  2. Выбери плитки кода ниже.  3. Сравни результат справа с образцом и проверь код.');
+        ['btn-mis-ad-hint','btn-mis-undo','btn-mis-clear'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = writing || State.misSolved; });
+        const hint = document.getElementById('btn-mis-hint');
+        if (hint) hint.disabled = State.misSolved;
+        if (writing) {
           const dz = document.getElementById('mis-dropzone');
           dz.innerHTML = '';
           const input = document.createElement('textarea');
@@ -2458,11 +2579,12 @@
           input.setAttribute('aria-label', isEn ? 'Type your HTML code' : 'Напиши свой HTML-код');
           input.placeholder = isEn ? 'Type the code here...' : 'Напиши код здесь...';
           input.spellcheck = false;
+          input.value = State.misDraft;
+          input.addEventListener('input', () => { State.misDraft = input.value; });
           input.style.cssText = 'width:100%;min-height:110px;resize:vertical;background:#070914;color:#fff;border:0;padding:12px;font:1rem monospace;box-sizing:border-box';
           dz.appendChild(input);
           document.getElementById('mis-pool').innerHTML = '';
-          document.getElementById('mis-pool-cap').textContent = isEn ? 'Type the example above, then check your code.' : 'Напечатай пример выше и нажми «Проверить код».';
-          ['btn-mis-ad-hint','btn-mis-hint','btn-mis-undo','btn-mis-clear'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
+          document.getElementById('mis-pool-cap').textContent = isEn ? 'Write your code above, then check it.' : 'Напиши код выше и проверь его.';
           renderBillboardIframe(document.getElementById('frame-live'), '');
         } else {
           document.getElementById('mis-pool-cap').textContent = tr('poolCap');
@@ -2563,22 +2685,46 @@
         }
       }
 
+      function normaliseWrittenCode(code) {
+        return code.trim().replace(/[“”']/g, '"')
+          .replace(/>\s+</g, '><')
+          .replace(/\s*=\s*/g, '=')
+          .replace(/\s*([:;{}])\s*/g, '$1')
+          .replace(/\s*\/?>/g, '>')
+          .replace(/\s+/g, ' ');
+      }
+
+      // Hints can reveal the values needed by a challenge, never a complete tag.
+      function writingHintData(mission, isEn) {
+        const code = (isEn ? mission.solEn : mission.solRu).join('');
+        const values = new Set();
+        const add = value => { value = value.trim(); if (value && value.length <= 45) values.add(value); };
+        for (const match of code.matchAll(/\b(?:src|alt|href|class)\s*=\s*["']([^"']+)["']/gi)) add(match[1]);
+        const styles = [...code.matchAll(/\bstyle\s*=\s*["']([^"']*)["']/gi)].map(m => m[1]);
+        for (const match of code.matchAll(/<style>([\s\S]*?)<\/style>/gi)) styles.push(match[1]);
+        styles.forEach(style => { for (const match of style.matchAll(/:\s*([^;{}]+)\s*(?:;|$)/g)) add(match[1]); });
+        const withoutStyles = code.replace(/<style>[\s\S]*?<\/style>/gi, '');
+        for (const match of withoutStyles.matchAll(/>([^<>]+)</g)) add(match[1]);
+        return [...values].sort((a, b) => a.localeCompare(b)).slice(0, 24).join(' · ');
+      }
+
       function checkMission() {
         if (State.misSolved) return;
         const d = DISTRICTS[State.distIdx];
         const m = d.missions[State.misIdx];
         const isEn = State.lang === 'en';
         const sol = isEn ? m.solEn : m.solRu;
-        const typedInput = m.typed ? document.getElementById('mis-typed-code') : null;
+        const typedInput = State.misWriteMode ? document.getElementById('mis-typed-code') : null;
         const userCode = typedInput ? typedInput.value.trim() : State.misPlaced.map(x => x.text).join('');
 
-        if (userCode === sol.join('')) {
+        if (typedInput ? normaliseWrittenCode(userCode) === normaliseWrittenCode(sol.join('')) : userCode === sol.join('')) {
           State.misSolved = true;
           State.misEarned += m.reward;
           if (!State.completedMissions.includes(m.id)) State.completedMissions.push(m.id);
           addCash(m.reward);
           document.getElementById('mis-earned').textContent = State.misEarned;
           document.getElementById('mis-prog').style.width = (((State.misIdx + 1) / d.missions.length) * 100) + '%';
+          document.getElementById('btn-mis-mode').disabled = true;
           if (typedInput) { typedInput.disabled = true; renderBillboardIframe(document.getElementById('frame-live'), sol.join('')); }
           else renderTiles(null, null);
 
@@ -2620,8 +2766,16 @@
             btns: btns
           });
         } else {
-          let detail = typedInput ? (isEn ? 'Compare with the example: spaces, = and quotes matter.' : 'Сравни с примером: проверь пробелы, знак = и кавычки.') : tr('errEmpty');
-          if (State.misPlaced.length > 0) {
+          let detail = tr('errEmpty');
+          if (typedInput) {
+            const actual = normaliseWrittenCode(userCode);
+            const expected = normaliseWrittenCode(sol.join(''));
+            let pos = 0;
+            while (pos < actual.length && pos < expected.length && actual[pos] === expected[pos]) pos++;
+            detail = actual ? (isEn ? 'Check the code near character ' + (pos + 1) + '. Try again or use a hint.' : 'Проверь код рядом с символом №' + (pos + 1) + '. Попробуй ещё раз или воспользуйся подсказкой.')
+              : (isEn ? 'Write your code first, then check it.' : 'Сначала напиши код, затем проверь его.');
+          }
+          if (!typedInput && State.misPlaced.length > 0) {
             for (let i = 0; i < Math.max(State.misPlaced.length, sol.length); i++) {
               const u = State.misPlaced[i] ? State.misPlaced[i].text : '—';
               const s = sol[i] || '—';
@@ -2652,9 +2806,21 @@
         }
         addCash(-50);
         AudioEngine.click();
+        const mission = DISTRICTS[State.distIdx].missions[State.misIdx];
+        if (State.misWriteMode) {
+          const en = State.lang === 'en';
+          fb.className = 'feedback-box fb-info';
+          const guidance = mission.id === '1.link'
+            ? (en ? 'A link needs an address attribute, link text and a closing tag.' : 'У ссылки есть атрибут с адресом, видимый текст и закрывающий тег.')
+            : mission.id === '1.image'
+              ? (en ? 'An image needs a source attribute and alternative text. It has no closing tag.' : 'Картинке нужны атрибут источника и описание. Закрывающий тег не нужен.')
+              : (en ? 'Look at the target and check the lesson: build the structure first, then add its contents and attributes.' : 'Посмотри на цель и вспомни брифинг: сначала построй структуру, затем добавь содержимое и атрибуты.');
+          const values = writingHintData(mission, en);
+          fb.textContent = guidance + (values ? (en ? ' Values to use: ' : ' Данные для задания: ') + values : '');
+          return;
+        }
         applyNextTileHint(false);
       }
-
 
 
       /* ==================== 13. BUG HACK & BUG CHASE ==================== */
@@ -2839,7 +3005,6 @@
           setTimeout(() => { if (State.view === 'chase' && State.chTimer) nextChaseQ(); }, 340);
         } else {
           btn.classList.add('bad');
-          all.forEach(b => { if (b.textContent === ans) b.classList.add('ok'); });
           State.chStreak = 0;
           State.chShields--;
           AudioEngine.error();
@@ -2932,6 +3097,7 @@
         }
         return { start, render, leave };
       })();
+
 
       /* ==================== 14. GARAGE «HTML CUSTOMS» ==================== */
       const GarageCustoms = (() => {
@@ -3586,24 +3752,24 @@
         const tasks = [
           {
             titleRu: 'Открой вход', titleEn: 'Open the entrance',
-            taskRu: 'В секции lobby измени data-door с closed на open. Нажми «Проверить маршрут».',
-            taskEn: 'In the lobby section, change data-door from closed to open. Tap Test route.',
-            hintRu: 'Найди строку с id="lobby" и напиши data-door="open".',
-            hintEn: 'Find the line with id="lobby" and write data-door="open".'
+            taskRu: 'Вход в секции lobby закрыт. Измени его состояние на открытое и проверь маршрут.',
+            taskEn: 'The entrance in the lobby section is closed. Change its state to open and test the route.',
+            hintRu: 'Найди атрибут двери. Состояние «открыто» по-английски — open.',
+            hintEn: 'Find the door attribute. Its new state should mean open.'
           },
           {
             titleRu: 'Отключи камеру', titleEn: 'Disable the camera',
-            taskRu: 'В секции hall измени data-camera с on на off. Сохрани открытый вход.',
-            taskEn: 'In the hall section, change data-camera from on to off. Keep the entrance open.',
-            hintRu: 'В строке с id="hall" замени data-camera="on" на data-camera="off".',
-            hintEn: 'On the line with id="hall", replace data-camera="on" with data-camera="off".'
+            taskRu: 'Камера в секции hall включена. Выключи её, не закрывая вход.',
+            taskEn: 'The camera in the hall section is on. Turn it off without closing the entrance.',
+            hintRu: 'Найди атрибут камеры. Состояние «выключено» по-английски — off.',
+            hintEn: 'Find the camera attribute and change its state to off.'
           },
           {
             titleRu: 'Открой хранилище', titleEn: 'Open the vault',
-            taskRu: 'В секции vault замени data-code="000" на код 314. Сохрани предыдущие изменения.',
-            taskEn: 'In the vault section, replace data-code="000" with code 314. Keep your previous changes.',
-            hintRu: 'Последняя строка секции должна содержать id="vault" и data-code="314".',
-            hintEn: 'The vault section must contain id="vault" and data-code="314".'
+            taskRu: 'Код от хранилища — 314. Введи его в секции vault, сохранив предыдущие изменения.',
+            taskEn: 'The vault code is 314. Enter it in the vault section and keep your previous changes.',
+            hintRu: 'Найди атрибут кода в секции хранилища и замени его значение.',
+            hintEn: 'Find the code attribute in the vault section and change its value.'
           }
         ];
 
@@ -3720,6 +3886,7 @@
         editor.addEventListener('input', () => { if (!finished) render(); });
         return { open, refresh: render };
       })();
+
 
       /* ==================== 17. NAVIGATION, BANNERS & UI REFRESH ==================== */
       function showView(name) {
@@ -3867,9 +4034,9 @@
         const isEn = State.lang === 'en';
         document.getElementById('modes-toggle-label').textContent = isEn ? '🎮 Game modes & missions' : '🎮 Игры и миссии';
         document.documentElement.lang = State.lang;
-        document.getElementById('mission-desktop-guide').textContent = isEn
-          ? '1. Study the example on the left.  2. Select the code tiles below.  3. Compare your result on the right and check your code.'
-          : '1. Посмотри на образец слева.  2. Выбери плитки кода ниже.  3. Сравни результат справа с образцом и проверь код.';
+        document.getElementById('mission-desktop-guide').textContent = State.misWriteMode
+          ? (isEn ? 'Look at the goal, write your code, then check it.' : 'Посмотри на цель, напиши код и проверь его.')
+          : (isEn ? '1. Study the example on the left.  2. Select the code tiles below.  3. Compare your result on the right and check your code.' : '1. Посмотри на образец слева.  2. Выбери плитки кода ниже.  3. Сравни результат справа с образцом и проверь код.');
         const lessonHudButton = document.getElementById('lesson-hud-toggle');
         const lessonHudOpen = document.body.classList.contains('lesson-hud-open');
         lessonHudButton.setAttribute('aria-expanded', String(lessonHudOpen));
@@ -3959,6 +4126,10 @@
         setTxt('bb-live-lbl', 'bbLive');
         setTxt('mis-dz-cap', 'dzCap');
         setTxt('mis-pool-cap', 'poolCap');
+        if (State.view === 'missions' && State.misWriteMode) {
+          document.getElementById('mis-dz-cap').textContent = isEn ? 'Your code: write it yourself' : 'Твой код: напиши самостоятельно';
+          document.getElementById('mis-pool-cap').textContent = isEn ? 'Write your code above, then check it.' : 'Напиши код выше и проверь его.';
+        }
         setTxt('btn-mis-check', 'btnCheck');
         setTxt('btn-mis-ad-hint', 'btnAdHint');
         setTxt('btn-mis-hint', 'btnHint');
@@ -4099,7 +4270,6 @@
       }
 
 
-
       /* ==================== 18. INITIALIZATION ==================== */
       function init() {
         try {
@@ -4168,6 +4338,12 @@
           bindClick('btn-mis-city', () => { AudioEngine.click(); OpenCityGame.open(State.distIdx); });
           bindClick('btn-mis-check', checkMission);
           bindClick('btn-mis-hint', useHint);
+          bindClick('btn-mis-mode', () => {
+            if (State.misSolved) return;
+            State.misWriteMode = !State.misWriteMode;
+            document.getElementById('mis-feedback').className = 'hidden';
+            renderMissionEditor();
+          });
 
           bindClick('btn-mis-ad-hint', () => {
             if (State.misSolved) return;
@@ -4314,6 +4490,7 @@
               State.resetArmed = false;
               State.cash = 0;
               State.completedMissions = [];
+              State.legacyUnlockedThrough = 0;
               State.completedBugs = [];
               State.chaseBest = 0;
               State.unlockedAchievements = [];
@@ -4344,4 +4521,5 @@
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
       else init();
+
     })();

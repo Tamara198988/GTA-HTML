@@ -16,6 +16,7 @@
         lang: 'en',
         cash: 0,
         completedMissions: [],
+        legacyUnlockedThrough: 0,
         completedBugs: [],
         chaseBest: 0,
         unlockedAchievements: [],
@@ -34,6 +35,8 @@
         misPlaced: [],
         misPool: [],
         misSolved: false,
+        misWriteMode: false,
+        misDraft: '',
         briefFromMission: false,
 
         bugIdx: 0,
@@ -61,6 +64,17 @@
           if (d.lang === 'en' || d.lang === 'ru') State.lang = d.lang;
           if (typeof d.cash === 'number') State.cash = d.cash;
           if (Array.isArray(d.completedMissions)) State.completedMissions = d.completedMissions;
+          if (d.districtOrderVersion === 2) {
+            State.legacyUnlockedThrough = Math.max(0, Math.min(10, Number(d.legacyUnlockedThrough) || 0));
+          } else {
+            const done = State.completedMissions;
+            const firstDone = ['1.1', '1.2'].every(id => done.includes(id)) &&
+              (done.includes('1.3') || ['1.link', '1.image'].every(id => done.includes(id)));
+            State.legacyUnlockedThrough = firstDone ? 1 : 0;
+            for (let level = 2; level <= 10; level++) {
+              if ([1, 2, 3].every(n => done.includes(level + '.' + n))) State.legacyUnlockedThrough = level;
+            }
+          }
           if (Array.isArray(d.completedBugs)) State.completedBugs = d.completedBugs;
           if (typeof d.chaseBest === 'number') State.chaseBest = d.chaseBest;
           if (Array.isArray(d.unlockedAchievements)) State.unlockedAchievements = d.unlockedAchievements;
@@ -82,6 +96,8 @@
             lang: State.lang,
             cash: State.cash,
             completedMissions: State.completedMissions,
+            districtOrderVersion: 2,
+            legacyUnlockedThrough: State.legacyUnlockedThrough,
             completedBugs: State.completedBugs,
             chaseBest: State.chaseBest,
             unlockedAchievements: State.unlockedAchievements,
@@ -98,11 +114,13 @@
 
       function isDistCompleted(idx) {
         const d = DISTRICTS[idx];
-        return d && (d.missions.every(m => State.completedMissions.includes(m.id)) || (idx === 0 && State.completedMissions.includes('1.3')));
+        return d && (d.missions.every(m => State.completedMissions.includes(m.id)) ||
+          (idx === 0 && State.completedMissions.includes('1.3')) ||
+          (idx === 2 && ['3.1', '3.2', '3.3'].every(id => State.completedMissions.includes(id))));
       }
 
       function isDistUnlocked(idx) {
-        if (idx === 0) return true;
+        if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
         return isDistCompleted(idx - 1);
       }
 
@@ -128,6 +146,5 @@
           AchievementSystem.checkAll();
         }
       }
-
 
 
