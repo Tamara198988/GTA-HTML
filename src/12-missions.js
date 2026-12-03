@@ -15,7 +15,8 @@
           'ul,ol{margin:0 0 6px;padding-left:20px;color:#ffd166;font-weight:700;}' +
           'a{color:#00f0ff;font-weight:700;}' +
           'img{max-width:105px;max-height:72px;border-radius:8px;border:2px solid rgba(255,255,255,0.25);margin-top:4px;}' +
-          'table{border-collapse:collapse;width:100%;background:#10162a;}' +
+          'header{background:#182a4a;padding:8px;}main{padding:8px;background:#10162a;}footer{padding:8px;background:#263455;}' +
+          'table{border-collapse:' + (State.distIdx === 3 ? 'separate;border-spacing:4px' : 'collapse') + ';width:100%;background:#10162a;}' +
           'th{border:2px solid #ffd166;padding:6px 8px;background:#1e1b4b;color:#ffd166;}' +
           'td{border:2px solid #00f0ff;padding:6px 8px;text-align:center;min-width:44px;min-height:28px;}' +
           'td:empty{background:rgba(255,42,133,0.16);}' +
@@ -30,6 +31,17 @@
           preview.addEventListener('submit', event => event.preventDefault());
         };
         iframeEl.srcdoc = docHtml;
+      }
+
+      function renderMissionPreview(iframeEl, code, mission, isTarget) {
+        if (mission.tabPreview) {
+          const expected = (State.lang === 'en' ? mission.solEn : mission.solRu).join('');
+          const ready = isTarget || normaliseWrittenCode(code) === normaliseWrittenCode(expected);
+          const label = State.lang === 'en' ? 'Browser tab title' : 'Название вкладки браузера';
+          renderBillboardIframe(iframeEl, ready ? '<p>📑 ' + label + ': <b>NEON CITY</b></p>' : '');
+        } else {
+          renderBillboardIframe(iframeEl, code);
+        }
       }
 
       function openBriefing(distIdx, fromMission) {
@@ -162,7 +174,7 @@
         document.getElementById('mis-title').textContent = isEn ? m.titleEn : m.titleRu;
         document.getElementById('mis-desc').textContent = missionGoal(isEn ? m.descEn : m.descRu, isEn, m);
 
-        renderBillboardIframe(document.getElementById('frame-target'), sol.join(''));
+        renderMissionPreview(document.getElementById('frame-target'), sol.join(''), m, true);
         const fb = document.getElementById('mis-feedback');
         fb.className = 'hidden';
         fb.textContent = '';
@@ -261,7 +273,8 @@
           pool.appendChild(b);
         });
 
-        renderBillboardIframe(document.getElementById('frame-live'), State.misPlaced.map(x => x.text).join(''));
+        const mission = DISTRICTS[State.distIdx].missions[State.misIdx];
+        renderMissionPreview(document.getElementById('frame-live'), State.misPlaced.map(x => x.text).join(''), mission, false);
       }
 
       function applyNextTileHint(autoPlace) {
@@ -306,12 +319,21 @@
       }
 
       function normaliseWrittenCode(code) {
+        const sortRules = rules => rules.split(';').map(rule => rule.trim()).filter(Boolean).sort().join(';');
         return code.trim().replace(/[“”']/g, '"')
           .replace(/>\s+</g, '><')
           .replace(/\s*=\s*/g, '=')
           .replace(/\s*([:;{}])\s*/g, '$1')
           .replace(/\s*\/?>/g, '>')
-          .replace(/\s+/g, ' ');
+          .replace(/\s+/g, ' ')
+          .replace(/style="([^"]*)"/gi, (whole, rules) => 'style="' + sortRules(rules) + '"')
+          .replace(/\{([^{}]*)\}/g, (whole, rules) => '{' + sortRules(rules) + '}')
+          .replace(/<([a-z][\w-]*)(\s+[^<>]+)>/gi, (whole, name, rawAttrs) => {
+            const pattern = /[\w-]+="[^"]*"/g;
+            const attrs = rawAttrs.match(pattern) || [];
+            if (!attrs.length || rawAttrs.replace(pattern, '').trim()) return whole;
+            return '<' + name.toLowerCase() + ' ' + attrs.sort().join(' ') + '>';
+          });
       }
 
       // Hints can reveal the values needed by a challenge, never a complete tag.
@@ -345,7 +367,7 @@
           document.getElementById('mis-earned').textContent = State.misEarned;
           document.getElementById('mis-prog').style.width = (((State.misIdx + 1) / d.missions.length) * 100) + '%';
           document.getElementById('btn-mis-mode').disabled = true;
-          if (typedInput) { typedInput.disabled = true; renderBillboardIframe(document.getElementById('frame-live'), sol.join('')); }
+          if (typedInput) { typedInput.disabled = true; renderMissionPreview(document.getElementById('frame-live'), sol.join(''), m, false); }
           else renderTiles(null, null);
 
           const distName = isEn ? d.nameEn : d.nameRu;

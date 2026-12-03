@@ -604,4 +604,165 @@
         });
       });
 
+      DISTRICTS[3] = {
+        id: 3, level: 4, chapter: 'html',
+        islandEn: 'HTML Island', islandRu: 'Остров HTML',
+        nameEn: 'Neon Boulevard', nameRu: 'Неоновый Бульвар',
+        topicEn: 'Inline styles: background, text color and table borders',
+        topicRu: 'Оформление: фон, цвет текста и границы таблицы',
+        tags: 'style, background-color, color, border, border-collapse',
+        loreEn: 'Time to decorate tables! The style attribute holds CSS rules for one element. Learn the punctuation, then try each property.',
+        loreRu: 'Пора украшать таблицы! Атрибут style хранит CSS-правила для одного элемента. Разберём знаки, а затем попробуем свойства на практике.',
+        cards: [
+          { tag: 'style="..."', origEn: 'Inline CSS', origRu: 'Стиль внутри тега',
+            whyEn: '<strong>style</strong> names an HTML attribute; <strong>=</strong> assigns its value, and quotes surround that value. Inside the quotes, a <strong>colon :</strong> separates a CSS property from its value; a <strong>semicolon ;</strong> separates rules. The last semicolon is optional. For example: <code>style="color: cyan;"</code>.',
+            whyRu: '<strong>style</strong> — имя HTML-атрибута; знак <strong>=</strong> присваивает ему значение, а кавычки окружают его. Внутри кавычек <strong>двоеточие :</strong> отделяет CSS-свойство от значения; <strong>точка с запятой ;</strong> разделяет правила. После последнего правила она необязательна. Пример: <code>style="color: cyan;"</code>.', ex: '<span>🎨 style</span>' },
+          { tag: '< > / - #', origEn: 'Signs explained', origRu: 'Что означают знаки',
+            whyEn: '<code>&lt;</code> and <code>&gt;</code> surround a tag; <code>/</code> marks a closing tag. A hyphen <code>-</code> joins words in CSS property names. A hash <code>#</code> starts a hexadecimal color. Spaces after the colon are optional.',
+            whyRu: '<code>&lt;</code> и <code>&gt;</code> окружают тег; <code>/</code> обозначает закрывающий тег. Дефис <code>-</code> соединяет слова в названии CSS-свойства. Решётка <code>#</code> начинает шестнадцатеричный код цвета. Пробел после двоеточия необязателен.', ex: '<span>&lt; table … &gt;</span>' },
+          { tag: 'background-color', origEn: 'Background color', origRu: 'Цвет фона',
+            whyEn: 'Sets the background color of an element. A color can be named or written as a hex code.', whyRu: 'Задаёт цвет фона элемента. Цвет можно записать словом или шестнадцатеричным кодом.', ex: '<span style="background-color:#254060;padding:4px;">Background</span>' },
+          { tag: 'color', origEn: 'Text color', origRu: 'Цвет текста',
+            whyEn: 'Sets the color of the text inside an element.', whyRu: 'Задаёт цвет текста внутри элемента.', ex: '<span style="color:cyan">Neon</span>' },
+          { tag: 'border', origEn: 'Border', origRu: 'Рамка',
+            whyEn: 'A border can combine a width, a line style and a color. For example, 3px is the width and solid means a solid line.', whyRu: 'Рамка может объединять толщину, тип линии и цвет. Например, 3px — толщина, а solid — сплошная линия.', ex: '<span style="border:3px solid #ff2a85;padding:3px">Border</span>' },
+          { tag: 'border-collapse', origEn: 'Table borders', origRu: 'Общие границы ячеек',
+            whyEn: 'For a table, the value collapse merges neighboring cell borders into a shared border.', whyRu: 'Для таблицы значение collapse объединяет соседние границы ячеек в одну общую линию.', ex: '<span>▦ → ▦</span>' }
+        ],
+        missions: [
+          { id:'4.background', reward:160, titleEn:'Mission 4.1: Table background', titleRu:'Миссия 4.1: Фон таблицы',
+            descEn:'Create a one-cell table containing “Garage” with background #141a34.',
+            descRu:'Создай таблицу с одной ячейкой «Гараж» и фоном #141a34.',
+            solEn:['<table ', 'style=', '"background-color: #141a34;"', '>', '<tr>', '<td>', 'Garage', '</td>', '</tr>', '</table>'],
+            solRu:['<table ', 'style=', '"background-color: #141a34;"', '>', '<tr>', '<td>', 'Гараж', '</td>', '</tr>', '</table>'], dist:['"color: #141a34;"','</p>'] },
+          { id:'4.color', reward:170, titleEn:'Mission 4.2: Text color', titleRu:'Миссия 4.2: Цвет текста',
+            descEn:'Create a one-cell table with “Neon”. Make its text color #ffd166.',
+            descRu:'Создай таблицу с одной ячейкой «Неон». Задай тексту цвет #ffd166.',
+            solEn:['<table ', 'style=', '"color: #ffd166;"', '>', '<tr>', '<td>', 'Neon', '</td>', '</tr>', '</table>'],
+            solRu:['<table ', 'style=', '"color: #ffd166;"', '>', '<tr>', '<td>', 'Неон', '</td>', '</tr>', '</table>'], dist:['"background-color: #ffd166;"','</p>'] },
+          { id:'4.border', reward:180, titleEn:'Mission 4.3: Table border', titleRu:'Миссия 4.3: Рамка таблицы',
+            descEn:'Create a table with the cell “Price” and a solid 2px cyan border (#00f0ff).',
+            descRu:'Создай таблицу с ячейкой «Цена» и сплошной голубой рамкой #00f0ff толщиной 2px.',
+            solEn:['<table ', 'style=', '"border: 2px solid #00f0ff;"', '>', '<tr>', '<td>', 'Price', '</td>', '</tr>', '</table>'],
+            solRu:['<table ', 'style=', '"border: 2px solid #00f0ff;"', '>', '<tr>', '<td>', 'Цена', '</td>', '</tr>', '</table>'], dist:['"color: #00f0ff;"','</p>'] },
+          { id:'4.collapse', reward:190, titleEn:'Mission 4.4: Shared borders', titleRu:'Миссия 4.4: Общие границы',
+            descEn:'Create a table with one row and the cells “Part” and “Price”. Merge neighboring cell borders.',
+            descRu:'Создай таблицу с одной строкой и ячейками «Деталь» и «Цена». Объедини соседние границы ячеек.',
+            solEn:['<table ', 'style=', '"border-collapse: collapse;"', '>', '<tr>', '<td>', 'Part', '</td>', '<td>', 'Price', '</td>', '</tr>', '</table>'],
+            solRu:['<table ', 'style=', '"border-collapse: collapse;"', '>', '<tr>', '<td>', 'Деталь', '</td>', '<td>', 'Цена', '</td>', '</tr>', '</table>'], dist:['"border-collapse: separate;"','</p>'] }
+        ]
+      };
+
+      DISTRICTS[4] = {
+        id: 4, level: 5, chapter: 'html',
+        islandEn: 'HTML Island', islandRu: 'Остров HTML',
+        nameEn: 'Business District', nameRu: 'Деловой Квартал',
+        topicEn: 'Text alignment, size and font family',
+        topicRu: 'Выравнивание текста, размер и семейство шрифта',
+        tags: 'text-align, font-size, font-family',
+        loreEn: 'Create city signs! Use CSS to position text, adjust its size and choose a font family.',
+        loreRu: 'Создаём городские вывески! С помощью CSS будем выравнивать текст, менять его размер и выбирать семейство шрифта.',
+        cards: [
+          { tag: 'text-align', origEn: 'Text alignment', origRu: 'Выравнивание текста',
+            whyEn: 'Aligns inline content inside a block: <strong>left</strong> is left, <strong>center</strong> is center, and <strong>right</strong> is right. The default depends on the writing direction.', 
+            whyRu: 'Выравнивает строчное содержимое внутри блока: <strong>left</strong> — слева, <strong>center</strong> — по центру, <strong>right</strong> — справа. Выравнивание по умолчанию зависит от направления письма.', ex: '<div style="text-align:center">Centered text</div>' },
+          { tag: 'font-size', origEn: 'Font size', origRu: 'Размер шрифта',
+            whyEn: 'Sets the font size. <strong>px</strong> means CSS pixels: a larger number produces larger text. CSS also supports units such as em and rem.',
+            whyRu: 'Задаёт размер шрифта. <strong>px</strong> означает CSS-пиксели: чем больше число, тем крупнее текст. Бывают и другие единицы, например em и rem.', ex: '<span style="font-size:20px">Neon text</span>' },
+          { tag: 'font-family', origEn: 'Font family', origRu: 'Семейство шрифта',
+            whyEn: 'Chooses the typeface or font family. <strong>sans-serif</strong> means a generic font without serifs; the browser chooses an available font.',
+            whyRu: 'Выбирает шрифт или семейство шрифтов. <strong>sans-serif</strong> — общее семейство без засечек; браузер подберёт доступный шрифт.', ex: '<span style="font-family:sans-serif">ABC / АБВ</span>' },
+          { tag: 'style="…"', origEn: 'Combining rules', origRu: 'Несколько правил',
+            whyEn: 'Put several CSS rules inside the same style attribute. A colon separates each property and value; semicolons separate the rules. The last semicolon is optional.',
+            whyRu: 'Несколько CSS-правил можно записать внутри одного атрибута style. Двоеточие отделяет свойство от значения, а точка с запятой разделяет правила. После последнего правила она необязательна.', ex: '<span>🎨 + 📐 + 🔤</span>' }
+        ],
+        missions: [
+          { id:'5.align', reward:200, titleEn:'Mission 5.1: Center the sign', titleRu:'Миссия 5.1: Вывеска по центру',
+            descEn:'Create a paragraph with “Welcome!” and center its text.',
+            descRu:'Создай абзац «Добро пожаловать!» и выровняй текст по центру.',
+            solEn:['<p ', 'style=', '"text-align: center;"', '>', 'Welcome!', '</p>'],
+            solRu:['<p ', 'style=', '"text-align: center;"', '>', 'Добро пожаловать!', '</p>'], dist:['"text-align: right;"','</h2>'] },
+          { id:'5.size', reward:210, titleEn:'Mission 5.2: Big text', titleRu:'Миссия 5.2: Крупный текст',
+            descEn:'Create a paragraph with “NEON CITY” and set its text size to 24px.',
+            descRu:'Создай абзац «NEON CITY» и задай тексту размер 24px.',
+            solEn:['<p ', 'style=', '"font-size: 24px;"', '>', 'NEON CITY', '</p>'],
+            solRu:['<p ', 'style=', '"font-size: 24px;"', '>', 'NEON CITY', '</p>'], dist:['"font-size: 14px;"','</h2>'] },
+          { id:'5.font', reward:220, titleEn:'Mission 5.3: A font without serifs', titleRu:'Миссия 5.3: Шрифт без засечек',
+            descEn:'Create a paragraph with “Code City” and choose the sans-serif font family.',
+            descRu:'Создай абзац «Город кода» и выбери семейство шрифта sans-serif.',
+            solEn:['<p ', 'style=', '"font-family: sans-serif;"', '>', 'Code City', '</p>'],
+            solRu:['<p ', 'style=', '"font-family: sans-serif;"', '>', 'Город кода', '</p>'], dist:['"font-family: serif;"','</h2>'] },
+          { id:'5.combine', reward:230, titleEn:'Mission 5.4: Complete sign', titleRu:'Миссия 5.4: Готовая вывеска',
+            descEn:'Create a paragraph with “Night City”, align it to the right, set the size to 24px and use sans-serif.',
+            descRu:'Создай абзац «Ночной город»: выровняй текст по правому краю, задай размер 24px и семейство sans-serif.',
+            solEn:['<p ', 'style=', '"text-align: right; font-size: 24px; font-family: sans-serif;"', '>', 'Night City', '</p>'],
+            solRu:['<p ', 'style=', '"text-align: right; font-size: 24px; font-family: sans-serif;"', '>', 'Ночной город', '</p>'], dist:['"text-align: center;"','</h2>'] }
+        ]
+      };
+
+      DISTRICTS[5] = {
+        id: 5, level: 6, chapter: 'html',
+        islandEn: 'HTML Island', islandRu: 'Остров HTML',
+        nameEn: 'Vine-Star Studio', nameRu: 'Студия Вайн-Стар',
+        topicEn: 'Page structure: body, main, header, footer and title',
+        topicRu: 'Структура страницы: body, main, header, footer и title',
+        tags: '<body>, <main>, <header>, <footer>, <title>',
+        loreEn: 'Build a page like a city building: a visible body, a header, the main area and a footer. Its browser-tab title lives in the head.',
+        loreRu: 'Построим страницу как здание: видимая часть body, верхняя часть header, главное содержимое main и нижняя часть footer. Название вкладки title находится в head.',
+        cards: [
+          { tag: '<body>', origEn: 'Body — visible page', origRu: 'Body — тело страницы',
+            whyEn: 'Contains the page content shown in the browser window. A document normally has one body.', whyRu: 'Содержит то, что отображается на странице в окне браузера. Обычно у документа один body.', ex: '<p>Visible content</p>' },
+          { tag: '<main>', origEn: 'Main content', origRu: 'Main — главное содержимое',
+            whyEn: 'Marks the main content unique to the page. Normally one main is visible at a time.', whyRu: 'Обозначает главное содержимое именно этой страницы. Обычно одновременно виден один main.', ex: '<span>⭐ Main content</span>' },
+          { tag: '<header>', origEn: 'Header', origRu: 'Header — верхняя часть',
+            whyEn: 'Introduces a page or section: it can contain a title, logo or navigation.', whyRu: 'Вводная часть страницы или раздела: здесь могут быть заголовок, логотип или навигация.', ex: '<span>🏠 Header</span>' },
+          { tag: '<footer>', origEn: 'Footer', origRu: 'Footer — нижняя часть',
+            whyEn: 'Concluding information for a page or section, such as author details or contacts.', whyRu: 'Заключительная часть страницы или раздела: например, сведения об авторе или контакты.', ex: '<span>📬 Footer</span>' },
+          { tag: '<title>', origEn: 'Browser tab title', origRu: 'Title — название вкладки',
+            whyEn: 'Goes inside <code>&lt;head&gt;</code> and names the browser tab. It is metadata, not a visible page heading. Close it with <code>&lt;/title&gt;</code>.',
+            whyRu: 'Находится внутри <code>&lt;head&gt;</code> и задаёт название вкладки браузера. Это служебные данные, а не видимый заголовок страницы. Закрывается тегом <code>&lt;/title&gt;</code>.', ex: '<span>📑 Browser tab</span>' }
+        ],
+        missions: [
+          { id:'6.body', reward:220, titleEn:'Mission 6.1: Page body', titleRu:'Миссия 6.1: Тело страницы',
+            descEn:'Create a page body containing a paragraph with “Welcome!”.',
+            descRu:'Создай тело страницы и помести внутрь абзац «Добро пожаловать!».',
+            solEn:['<body>', '<p>', 'Welcome!', '</p>', '</body>'], solRu:['<body>', '<p>', 'Добро пожаловать!', '</p>', '</body>'], dist:['<head>','</main>'] },
+          { id:'6.main', reward:230, titleEn:'Mission 6.2: Main content', titleRu:'Миссия 6.2: Главное содержимое',
+            descEn:'Mark the main content and place the h2 heading “Code City” inside.',
+            descRu:'Обозначь главное содержимое страницы и помести внутрь заголовок h2 «Город кода».',
+            solEn:['<main>', '<h2>', 'Code City', '</h2>', '</main>'], solRu:['<main>', '<h2>', 'Город кода', '</h2>', '</main>'], dist:['<footer>','</header>'] },
+          { id:'6.header', reward:240, titleEn:'Mission 6.3: Page header', titleRu:'Миссия 6.3: Верхняя часть',
+            descEn:'Create the top section of the page with the h2 heading “NEON CITY”.',
+            descRu:'Создай верхнюю часть страницы и помести в неё заголовок h2 «NEON CITY».',
+            solEn:['<header>', '<h2>', 'NEON CITY', '</h2>', '</header>'], solRu:['<header>', '<h2>', 'NEON CITY', '</h2>', '</header>'], dist:['<footer>','</main>'] },
+          { id:'6.footer', reward:250, titleEn:'Mission 6.4: Page footer', titleRu:'Миссия 6.4: Нижняя часть',
+            descEn:'Create the bottom section of the page with a paragraph saying “See you!”.',
+            descRu:'Создай нижнюю часть страницы с абзацем «До встречи!».',
+            solEn:['<footer>', '<p>', 'See you!', '</p>', '</footer>'], solRu:['<footer>', '<p>', 'До встречи!', '</p>', '</footer>'], dist:['<header>','</main>'] },
+          { id:'6.title', reward:260, tabPreview:true, titleEn:'Mission 6.5: Browser tab', titleRu:'Миссия 6.5: Название вкладки',
+            descEn:'Inside the document head, set the browser-tab title to “NEON CITY”.',
+            descRu:'В служебной части документа задай название вкладки браузера «NEON CITY».',
+            solEn:['<head>', '<title>', 'NEON CITY', '</title>', '</head>'], solRu:['<head>', '<title>', 'NEON CITY', '</title>', '</head>'], dist:['<body>','</main>'] },
+          { id:'6.structure', reward:280, titleEn:'Mission 6.6: Build the page', titleRu:'Миссия 6.6: Собери страницу',
+            descEn:'Inside the body, add a header with “NEON CITY” as an h2, main content with “Hello!” as a paragraph, and a footer with “See you!” as a paragraph.',
+            descRu:'В теле страницы создай верхнюю часть с заголовком h2 «NEON CITY», главное содержимое с абзацем «Привет!» и нижнюю часть с абзацем «До встречи!».',
+            solEn:['<body>', '<header>', '<h2>', 'NEON CITY', '</h2>', '</header>', '<main>', '<p>', 'Hello!', '</p>', '</main>', '<footer>', '<p>', 'See you!', '</p>', '</footer>', '</body>'],
+            solRu:['<body>', '<header>', '<h2>', 'NEON CITY', '</h2>', '</header>', '<main>', '<p>', 'Привет!', '</p>', '</main>', '<footer>', '<p>', 'До встречи!', '</p>', '</footer>', '</body>'], dist:['<title>','</div>'] }
+        ]
+      };
+
+      // The former list lesson still appears before the HTML finale.
+      DISTRICTS[6].cards.unshift({
+        tag: '<ul> · <ol> · <li>', origEn: 'Lists', origRu: 'Списки',
+        whyEn: '<strong>ul</strong> creates a bulleted list, <strong>ol</strong> creates a numbered list, and each <strong>li</strong> is one item.',
+        whyRu: '<strong>ul</strong> создаёт маркированный список, <strong>ol</strong> — нумерованный, а каждый <strong>li</strong> — отдельный пункт.',
+        ex: '<ul><li>Neon</li><li>Turbo</li></ul>'
+      });
+      DISTRICTS[6].cards.push({
+        tag: '<span>', origEn: 'Inline text container', origRu: 'Строчный контейнер для текста',
+        whyEn: 'Wraps part of a line so you can style it separately without starting a new block.',
+        whyRu: 'Оборачивает часть строки, чтобы оформить её отдельно и не начинать новый блок.',
+        ex: '<p>Star: <span style="color:#ffd166">LEGEND</span></p>'
+      });
+
 

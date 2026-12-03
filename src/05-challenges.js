@@ -12,15 +12,21 @@
         { topicEn: 'Level 11 • CSS', topicRu: 'Уровень 11 • CSS', titleEn: 'Invisible Opacity Value', titleRu: 'Неверное значение opacity', descEn: 'The block disappeared. Choose a value that makes it partially transparent.', descRu: 'Блок исчез. Выбери значение, при котором он будет полупрозрачным.', before: '<div style="background-color: #241038; ', broken: 'opacity: 0;', after: '">Glass</div>', opts: ['opacity: 0.85;', 'opacity: 85px;', 'opacity: #fff;'], ans: 'opacity: 0.85;', ruleEn: 'opacity ranges from 0 (invisible) to 1 (solid).', ruleRu: 'opacity принимает число от 0 до 1.', reward: 200 }
       ];
 
-      // Match the updated lesson order: tables are level 2, lists are level 4.
-      BUG_TASKS[1].topicEn = 'Level 4 • HTML';
-      BUG_TASKS[1].topicRu = 'Уровень 4 • HTML';
+      // Match the updated lesson order.
+      BUG_TASKS[1].topicEn = 'Level 7 • HTML';
+      BUG_TASKS[1].topicRu = 'Уровень 7 • HTML';
       BUG_TASKS[3].topicEn = 'Level 2 • HTML';
       BUG_TASKS[3].topicRu = 'Уровень 2 • HTML';
       BUG_TASKS[0].topicEn = 'Level 3 • HTML';
       BUG_TASKS[0].topicRu = 'Уровень 3 • HTML';
       BUG_TASKS[2].topicEn = 'Level 1 • HTML';
       BUG_TASKS[2].topicRu = 'Уровень 1 • HTML';
+      BUG_TASKS[4].topicEn = 'Level 4 • CSS';
+      BUG_TASKS[4].topicRu = 'Уровень 4 • CSS';
+      BUG_TASKS[5].topicEn = 'Level 7 • HTML';
+      BUG_TASKS[5].topicRu = 'Уровень 7 • HTML';
+      BUG_TASKS[6].topicEn = 'Level 5 • CSS';
+      BUG_TASKS[6].topicRu = 'Уровень 5 • CSS';
 
       const CHASE_POOL = [
         { qEn: 'Largest main heading tag?', qRu: 'Самый крупный главный заголовок?', a: '<h1>', opts: ['<h1>', '<h3>', '<p>', '<div>'] },

@@ -17,4 +17,9 @@ raw=JSON.stringify({completedMissions:['1.1','1.2','1.3','2.1','2.2','2.3','3.1'
 ctx.loadState();
 assert.equal(ctx.isDistCompleted(2),true);
 assert.equal(ctx.isDistUnlocked(3),true);
+raw=JSON.stringify({completedMissions:['2.1','2.2','2.3','5.1','5.2','5.3','6.1','6.2','6.3']});
+ctx.loadState();
+assert.equal(ctx.isDistCompleted(3),true);
+assert.equal(ctx.isDistCompleted(4),true);
+assert.equal(ctx.isDistCompleted(5),true);
 console.log('Old progress and previously unlocked levels are preserved.');

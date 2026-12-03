@@ -116,7 +116,10 @@
         const d = DISTRICTS[idx];
         return d && (d.missions.every(m => State.completedMissions.includes(m.id)) ||
           (idx === 0 && State.completedMissions.includes('1.3')) ||
-          (idx === 2 && ['3.1', '3.2', '3.3'].every(id => State.completedMissions.includes(id))));
+          (idx === 2 && ['3.1', '3.2', '3.3'].every(id => State.completedMissions.includes(id))) ||
+          (idx === 3 && ['2.1', '2.2', '2.3'].every(id => State.completedMissions.includes(id))) ||
+          (idx === 4 && ['5.1', '5.2', '5.3'].every(id => State.completedMissions.includes(id))) ||
+          (idx === 5 && ['6.1', '6.2', '6.3'].every(id => State.completedMissions.includes(id))));
       }
 
       function isDistUnlocked(idx) {
