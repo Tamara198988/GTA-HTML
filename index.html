@@ -580,6 +580,23 @@
   </div>
 
   <!-- ==================== VICTORY / ERROR BANNER ==================== -->
+  <div class="overlay-backdrop hidden" id="burger-modal" role="dialog" aria-modal="true" aria-labelledby="burger-title" aria-describedby="burger-intro">
+    <div class="modal-card burger-card">
+      <div class="burger-kicker" id="burger-kicker">🍔 CODE BURGER</div>
+      <h2 id="burger-title"></h2>
+      <p id="burger-intro"></p>
+      <div class="burger-example" aria-label="HTML example">
+        <div class="burger-bun">&lt;p&gt;</div>
+        <div class="burger-filling" id="burger-filling"></div>
+        <div class="burger-bun">&lt;/p&gt;</div>
+      </div>
+      <div class="burger-explanation" id="burger-explanation"></div>
+      <div class="burger-actions">
+        <button type="button" class="arc-btn btn-green" id="btn-burger-lesson"></button>
+        <button type="button" class="arc-btn btn-dark" id="btn-burger-close"></button>
+      </div>
+    </div>
+  </div>
   <div class="overlay-backdrop hidden" id="banner-modal" role="dialog" aria-modal="true">
     <div class="modal-card" id="banner-card">
       <div id="banner-title" style="font-weight: 900; font-size: clamp(1.5rem, 3.6vw, 2.2rem); color: var(--yellow); text-transform: uppercase; margin-bottom: 6px;">MISSION PASSED!</div>
@@ -700,3 +717,4 @@
   </script>
 </body>
 </html>
+

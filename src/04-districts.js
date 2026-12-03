@@ -7,8 +7,8 @@
           topicEn: 'Headings, paragraphs, links and images',
           topicRu: 'Заголовки, абзацы, ссылки и картинки',
           tags: '<h1>–<h3>, <p>, <a>, <img>',
-          loreEn: 'Welcome to NEON CODE CITY, future legend! Websites are built from English command words called tags. Look at the English word behind each tag to remember it effortlessly!',
-          loreRu: 'Добро пожаловать в NEON CODE CITY, будущая легенда! Весь интернет построен из английских слов-команд — тегов. Узнай, от какого английского слова произошло название тега: так будет проще запомнить его назначение!',
+          loreEn: 'Welcome to NEON CODE CITY! Websites are built with tags. Visit Code Burger near the Palm Beach starting point to learn how tags fit together.',
+          loreRu: 'Добро пожаловать в NEON CODE CITY! Сайты строятся из тегов. Заезжай в бургерную «Код-Бургер» рядом со стартом на Пальмовом пляже: там узнаешь, как устроены теги.',
           cards: [
             { tag: '<h1>–<h3>', origEn: 'from Heading', origRu: 'Heading — заголовок', whyEn: '<strong>Heading</strong> sets a title. 1 is largest main heading, 3 is a smaller subheading.', whyRu: '<strong>Heading</strong> означает «шапка, заголовок». Цифра задаёт уровень: 1 — самый крупный, 3 — поменьше.', ex: '<h1>NEON CITY</h1>' },
             { tag: '<p>', origEn: 'from Paragraph', origRu: 'Paragraph — абзац', whyEn: 'First letter of <strong>Paragraph</strong>. Adds automatic spacing above and below text.', whyRu: 'Первая буква слова <strong>Paragraph</strong> (абзац). Браузер сам добавляет аккуратные отступы вокруг абзаца.', ex: '<p>Welcome!</p>' },
@@ -590,6 +590,5 @@
           ]
         }
       ];
-
 
 

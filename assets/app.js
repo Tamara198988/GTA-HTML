@@ -485,8 +485,8 @@
           topicEn: 'Headings, paragraphs, links and images',
           topicRu: 'Заголовки, абзацы, ссылки и картинки',
           tags: '<h1>–<h3>, <p>, <a>, <img>',
-          loreEn: 'Welcome to NEON CODE CITY, future legend! Websites are built from English command words called tags. Look at the English word behind each tag to remember it effortlessly!',
-          loreRu: 'Добро пожаловать в NEON CODE CITY, будущая легенда! Весь интернет построен из английских слов-команд — тегов. Узнай, от какого английского слова произошло название тега: так будет проще запомнить его назначение!',
+          loreEn: 'Welcome to NEON CODE CITY! Websites are built with tags. Visit Code Burger near the Palm Beach starting point to learn how tags fit together.',
+          loreRu: 'Добро пожаловать в NEON CODE CITY! Сайты строятся из тегов. Заезжай в бургерную «Код-Бургер» рядом со стартом на Пальмовом пляже: там узнаешь, как устроены теги.',
           cards: [
             { tag: '<h1>–<h3>', origEn: 'from Heading', origRu: 'Heading — заголовок', whyEn: '<strong>Heading</strong> sets a title. 1 is largest main heading, 3 is a smaller subheading.', whyRu: '<strong>Heading</strong> означает «шапка, заголовок». Цифра задаёт уровень: 1 — самый крупный, 3 — поменьше.', ex: '<h1>NEON CITY</h1>' },
             { tag: '<p>', origEn: 'from Paragraph', origRu: 'Paragraph — абзац', whyEn: 'First letter of <strong>Paragraph</strong>. Adds automatic spacing above and below text.', whyRu: 'Первая буква слова <strong>Paragraph</strong> (абзац). Браузер сам добавляет аккуратные отступы вокруг абзаца.', ex: '<p>Welcome!</p>' },
@@ -1068,7 +1068,6 @@
           ]
         }
       ];
-
 
 
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
@@ -1756,6 +1755,7 @@
           { kind: 'dist', idx: 8, x: 2420, y: 420, r: 46 },
           { kind: 'dist', idx: 9, x: 1840, y: 1260, r: 46 },
           { kind: 'dist', idx: 10, x: 2420, y: 1260, r: 46 },
+          { kind: 'burger', x: 550, y: 340, r: 35 },
           { kind: 'garage', x: 690, y: 550, r: 42 },
           { kind: 'bank', x: 690, y: 340, r: 40 },
           { kind: 'graffiti', idx: 1, x: 690, y: 970, r: 40 },
@@ -1765,7 +1765,7 @@
 
         const BUILDINGS = [
           { x: 180, y: 140, w: 170, h: 130, neon: '#ff2a85', name: 'PALM HOTEL' },
-          { x: 510, y: 140, w: 360, h: 130, neon: '#00f0ff', name: 'HTML PLAZA' },
+          { x: 510, y: 140, w: 360, h: 130, neon: '#ffd166', name: '🍔 CODE BURGER' },
           { x: 1040, y: 140, w: 150, h: 130, neon: '#ffd166', name: 'CLUB 106.5' },
           { x: 180, y: 440, w: 170, h: 240, neon: '#4cd137', name: 'BAY TOWER' },
           { x: 760, y: 410, w: 120, h: 260, neon: '#ff2a85', name: 'NEON BANK' },
@@ -1997,6 +1997,10 @@
             lbl.textContent = (unl ? '📍 ' : '🔒 ') + name + ' (' + (isEn ? 'Lv.' : 'Ур.') + d.level + ')';
             btn.textContent = unl ? tr('enterMissionBtn') : tr('locked');
             btn.disabled = !unl;
+          } else if (activeMarker.kind === 'burger') {
+            lbl.textContent = isEn ? '🍔 Code Burger — learn HTML' : '🍔 Код-Бургер — узнай про теги';
+            btn.textContent = isEn ? '🍔 Enter burger shop' : '🍔 Зайти в бургерную';
+            btn.disabled = false;
           } else if (activeMarker.kind === 'bank') {
             lbl.textContent = isEn ? '🌆 Shadow City — bank mission' : '🌆 Теневой город — миссия в банке';
             btn.textContent = isEn ? '🚆 Travel to Shadow City' : '🚆 В Теневой город';
@@ -2021,6 +2025,9 @@
             saveState();
             AchievementSystem.checkAll();
             openBriefing(activeMarker.idx, false);
+          } else if (activeMarker.kind === 'burger') {
+            AudioEngine.ok();
+            openBurgerLesson();
           } else if (activeMarker.kind === 'bank') {
             AudioEngine.ok();
             ShadowBank.open();
@@ -2031,6 +2038,31 @@
             AudioEngine.ok();
             GarageCustoms.open();
           }
+        }
+
+        function openBurgerLesson() {
+          const en = State.lang === 'en';
+          car.vx = 0; car.vy = 0;
+          OpenCityGame.pause();
+          document.getElementById('burger-title').textContent = en ? 'A tag burger 🍔' : 'Бургер из тегов 🍔';
+          document.getElementById('burger-intro').textContent = en
+            ? 'Imagine a paragraph as a burger: the tags are the buns and the text is the filling.'
+            : 'Представь абзац как бургер: теги — это булочки, а текст между ними — начинка.';
+          document.getElementById('burger-filling').textContent = en ? 'Hello!' : 'Привет!';
+          document.getElementById('burger-explanation').innerHTML = en
+            ? '<p>🍞 <code>&lt;p&gt;</code> is the top bun: it starts a paragraph. <code>&lt;</code> and <code>&gt;</code> mark the beginning and end of a tag; <code>p</code> names it.</p><p>🥬 The text between the tags is the filling.</p><p>🍞 <code>&lt;/p&gt;</code> is the matching bottom bun. The slash <code>/</code> means the paragraph ends.</p><p>🖼️ An image is different: <code>&lt;img src="car.png" alt="Car"&gt;</code> is a single tag and needs no closing bun.</p>'
+            : '<p>🍞 <code>&lt;p&gt;</code> — верхняя булочка: она начинает абзац. Знаки <code>&lt;</code> и <code>&gt;</code> показывают, где начинается и заканчивается тег, а <code>p</code> — его название.</p><p>🥬 Текст между тегами — начинка бургера.</p><p>🍞 <code>&lt;/p&gt;</code> — нижняя булочка с тем же названием. Черта <code>/</code> означает, что абзац закончился.</p><p>🖼️ Картинка — исключение: <code>&lt;img src="car.png" alt="Машина"&gt;</code> записывается одним тегом, без нижней булочки.</p>';
+          document.getElementById('btn-burger-lesson').textContent = en ? '📖 First lesson' : '📖 К первому уроку';
+          document.getElementById('btn-burger-close').textContent = en ? '🚗 Back to city' : '🚗 Вернуться в город';
+          document.getElementById('burger-modal').classList.remove('hidden');
+          document.getElementById('btn-burger-close').focus();
+        }
+
+        function closeBurgerLesson() {
+          const modal = document.getElementById('burger-modal');
+          if (modal.classList.contains('hidden')) return;
+          modal.classList.add('hidden');
+          if (State.view === 'city') { OpenCityGame.resume(); document.getElementById('btn-city-enter').focus(); }
         }
 
         function render() {
@@ -2113,6 +2145,9 @@
                 const cap = isDistCompleted(m.idx);
                 col = cap ? '#4cd137' : unl ? '#ffd166' : '#64748b';
                 lbl = (isEn ? 'Lv.' : 'Ур.') + d.level + ': ' + (isEn ? d.nameEn : d.nameRu);
+              } else if (m.kind === 'burger') {
+                col = '#ff9f43';
+                lbl = isEn ? '🍔 Code Burger' : '🍔 Код-Бургер';
               } else if (m.kind === 'bank') {
                 col = '#9d4edd';
                 lbl = isEn ? '🚆 Shadow City' : '🚆 Теневой город';
@@ -2243,9 +2278,15 @@
         bindPad('pad-right', 'right');
         bindClick('pad-horn', () => AudioEngine.horn());
         bindClick('btn-city-enter', enterMarker);
+        bindClick('btn-burger-close', closeBurgerLesson);
+        bindClick('btn-burger-lesson', () => {
+          document.getElementById('burger-modal').classList.add('hidden');
+          openBriefing(0, false);
+        });
         bindClick('btn-city-home', () => { AudioEngine.click(); showView('menu'); });
 
         document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !document.getElementById('burger-modal').classList.contains('hidden')) { e.preventDefault(); closeBurgerLesson(); return; }
           if (!running || PortalAdSDK.isAdActive()) return;
           const tag = document.activeElement ? document.activeElement.tagName : '';
           if (tag === 'INPUT' || tag === 'SELECT') return;
@@ -2295,6 +2336,7 @@
           }
         };
       })();
+
 
       /* ==================== 12. MENTOR BRIEFING & MISSION BUILDER ==================== */
       function renderBillboardIframe(iframeEl, rawCode) {

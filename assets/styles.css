@@ -1165,6 +1165,18 @@
       animation: popIn 0.22s ease;
     }
 
+    .burger-card { max-width: 590px; max-height: min(90vh, 760px); overflow-y: auto; border-color: #ffd166; text-align: left; }
+    .burger-kicker { color: #ff2a85; font-weight: 900; letter-spacing: .08em; }
+    .burger-card h2 { color: #ffd166; margin: .35rem 0; }
+    .burger-card p { line-height: 1.5; }
+    .burger-example { max-width: 310px; margin: 16px auto; text-align: center; font: 800 1.1rem monospace; }
+    .burger-bun { background: #ffbc4b; color: #2c1705; border: 3px solid #d68124; border-radius: 28px 28px 10px 10px; padding: 9px; }
+    .burger-bun:last-child { border-radius: 10px 10px 26px 26px; }
+    .burger-filling { background: #55c96a; color: #102016; border-block: 5px solid #814523; padding: 7px; }
+    .burger-explanation { line-height: 1.5; color: #e5e9f3; }
+    .burger-explanation p { margin: .6rem 0; }
+    .burger-explanation code { color: #00f0ff; overflow-wrap: anywhere; }
+    .burger-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .modal-card.wasted {
       border-color: var(--red);
     }
@@ -1602,3 +1614,4 @@ body.lesson-active:not(.lesson-hud-open) .arcade-hud { display:none; }
   .mission-actions { grid-area:actions; }
   #mis-feedback { grid-area:feedback; }
 }
+
