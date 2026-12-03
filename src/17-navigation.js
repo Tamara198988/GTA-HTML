@@ -109,7 +109,7 @@
           const card = document.createElement('article');
           card.className = 'district-card' + (d.chapter === 'css' ? ' css-card' : '') + (cap ? ' captured' : '') + (!unl ? ' locked' : '');
 
-          const stTxt = cap ? tr('captured') : unl ? '⚡ ' + done + '/3' : tr('locked');
+          const stTxt = cap ? tr('captured') : unl ? '⚡ ' + done + '/' + d.missions.length : tr('locked');
           const art = State.graffiti[d.id];
           const artHtml = art
             ? '<div class="dist-art-row"><img class="dist-art-thumb" src="' + art + '" alt="Art"><span style="font-size:0.74rem;font-weight:800;color:var(--yellow);">' + tr('wallArtTag') + '</span></div>'
@@ -374,4 +374,6 @@
         }, true);
         if (!SafeStore.get(storageKey)) openTour();
       }
+
+
 

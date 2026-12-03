@@ -4,15 +4,16 @@
           id: 0, level: 1, chapter: 'html',
           islandEn: 'HTML Island', islandRu: 'Остров HTML',
           nameEn: 'Palm Beach', nameRu: 'Пальмовый Пляж',
-          topicEn: 'Basic text tags: headings, paragraphs, bold & italic',
-          topicRu: 'Базовые текстовые теги: заголовки, абзацы, жирный и курсив',
-          tags: '<h1>–<h3>, <p>, <b>, <i>',
+          topicEn: 'Headings, paragraphs, links and images',
+          topicRu: 'Заголовки, абзацы, ссылки и картинки',
+          tags: '<h1>–<h3>, <p>, <a>, <img>',
           loreEn: 'Welcome to NEON CODE CITY, future legend! Websites are built from English command words called tags. Look at the English word behind each tag to remember it effortlessly!',
           loreRu: 'Добро пожаловать в NEON CODE CITY, будущая легенда! Весь интернет построен из английских слов-команд — тегов. Узнай, от какого английского слова произошло название тега: так будет проще запомнить его назначение!',
           cards: [
             { tag: '<h1>–<h3>', origEn: 'from Heading', origRu: 'Heading — заголовок', whyEn: '<strong>Heading</strong> sets a title. 1 is largest main heading, 3 is a smaller subheading.', whyRu: '<strong>Heading</strong> означает «шапка, заголовок». Цифра задаёт уровень: 1 — самый крупный, 3 — поменьше.', ex: '<h1>NEON CITY</h1>' },
             { tag: '<p>', origEn: 'from Paragraph', origRu: 'Paragraph — абзац', whyEn: 'First letter of <strong>Paragraph</strong>. Adds automatic spacing above and below text.', whyRu: 'Первая буква слова <strong>Paragraph</strong> (абзац). Браузер сам добавляет аккуратные отступы вокруг абзаца.', ex: '<p>Welcome!</p>' },
-            { tag: '<b> & <i>', origEn: 'Bold & Italic', origRu: 'Bold (жирный) & Italic (курсив)', whyEn: '<strong>Bold</strong> makes text thick and strong; <strong>Italic</strong> slants letters.', whyRu: '<strong>Bold</strong> делает буквы толстыми и заметными, а <strong>Italic</strong> — наклонными.', ex: '<p><b>VIP</b> <i>drive</i></p>' }
+            { tag: '<a href="...">', origEn: 'Anchor + Hypertext Reference', origRu: 'Anchor — ссылка, href — адрес', whyEn: '<strong>a</strong> makes a link. <strong>href</strong> means hypertext reference: the address. <strong>=</strong> assigns the address in quotes. The link text goes before <code>&lt;/a&gt;</code>.', whyRu: '<strong>a</strong> создаёт ссылку. <strong>href</strong> (hypertext reference — адрес ссылки) указывает, куда она ведёт. Знак <strong>=</strong> присваивает адрес в кавычках. Текст ссылки пишем перед <code>&lt;/a&gt;</code>.', ex: '<span>🔗 Гараж</span>' },
+            { tag: '<img src="..." alt="...">', origEn: 'Image + Source', origRu: 'Image — картинка, src — источник', whyEn: '<strong>img</strong> inserts an image; <strong>src</strong> (source) is its address. <strong>=</strong> assigns a quoted value. <strong>alt</strong> describes the image. img has no closing tag.', whyRu: '<strong>img</strong> вставляет картинку, <strong>src</strong> (source — источник) хранит адрес файла. Знак <strong>=</strong> присваивает значение в кавычках. <strong>alt</strong> — описание картинки. Закрывающий тег для img не нужен.', ex: '<span>🖼️ car.png</span>' }
           ],
           missions: [
             {
@@ -34,13 +35,18 @@
               dist: ['<h1>', '</p>']
             },
             {
-              id: '1.3', reward: 120,
-              titleEn: 'Mission 1.3: Bold & Italic Text', titleRu: 'Миссия 1.3: Жирный шрифт и курсив',
-              descEn: 'Build the paragraph <p>Entry is <b>free</b> — have <i>fun</i>!</p>.',
-              descRu: 'Собери абзац: <p>Вход <b>свободный</b> — будет <i>весело</i>!</p>.',
-              solEn: ['<p>', 'Entry is ', '<b>', 'free', '</b>', ' — have ', '<i>', 'fun', '</i>', '!', '</p>'],
-              solRu: ['<p>', 'Вход ', '<b>', 'свободный', '</b>', ' — будет ', '<i>', 'весело', '</i>', '!', '</p>'],
-              dist: ['<h3>', '</b>']
+              id: '1.link', reward: 120, typed: true,
+              titleEn: 'Mission 1.3: Write a link', titleRu: 'Миссия 1.3: Напиши ссылку',
+              descEn: 'Type <a href="#">Garage</a>: first <a, then a space and href="#", then >, the link text and </a>.',
+              descRu: 'Напечатай <a href="#">Гараж</a>: сначала <a, пробел и href="#", затем >, текст ссылки и </a>.',
+              solEn: ['<a href="#">Garage</a>'], solRu: ['<a href="#">Гараж</a>'], dist: []
+            },
+            {
+              id: '1.image', reward: 130, typed: true,
+              titleEn: 'Mission 1.4: Write an image tag', titleRu: 'Миссия 1.4: Напиши тег картинки',
+              descEn: 'Type <img src="car.png" alt="Car">. After img add a space, src with the quoted address, then alt with the description.',
+              descRu: 'Напечатай <img src="car.png" alt="Машина">. После img поставь пробел, src и адрес в кавычках, затем пробел и alt с описанием.',
+              solEn: ['<img src="car.png" alt="Car">'], solRu: ['<img src="car.png" alt="Машина">'], dist: []
             }
           ]
         },
@@ -584,4 +590,6 @@
           ]
         }
       ];
+
+
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neon-code-city-v7';
+const CACHE_NAME = 'neon-code-city-v8';
 const APP_SHELL = ['./', './index.html', './assets/styles.css?v=6', './assets/app.js?v=6', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'];
 
 self.addEventListener('install', event => {
@@ -28,3 +28,5 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
 });
+
+

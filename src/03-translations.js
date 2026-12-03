@@ -21,7 +21,7 @@
           btnCity: '🏎️ Drive in City',
           btnGraffiti: 'Graffiti Wall',
           btnGarage: '🔧 HTML Customs Garage',
-          m1Pill: '11 DISTRICTS • 33 MISSIONS',
+          m1Pill: '11 DISTRICTS • 34 MISSIONS',
           m1Title: '🗺️ HTML & CSS Chapters',
           m1Desc: 'Build real code from tiles step by step: 7 HTML districts + 4 CSS districts (colors, box model, Flexbox & animations)!',
           m1Btn: '▶ Continue Missions',
@@ -38,7 +38,7 @@
           mapHeading: '🗺️ 11 Districts Map — NEON CODE CITY (Progressive)',
           wheelPill: 'Radio Wheel: R',
           ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE & TAGS (LEVELS 1–7)',
-          ch1Pill: '21 missions',
+          ch1Pill: '22 missions',
           ch2Title: '🌉 NEON-CITY CSS — CHAPTER 2: STYLES, FLEXBOX & ANIMATIONS (LEVELS 8–11)',
           ch2Pill: '12 missions • Unlocks after Level 7',
           resetBtn: '🗑️ Reset Progress',
@@ -90,8 +90,8 @@
           winSub: 'Awesome coding in «{name}»!',
           winIsland: 'HTML Island cleared! Bridges to Neon-City CSS are open — next up Level 8: «{next}»!',
           winNextDist: 'District «{name}» cleared! Unlocked Level {lvl}: «{next}»!',
-          winAll: 'Congratulations! All 11 districts (HTML + CSS) and 33 missions cleared! You are an HTML & CSS Legend 👑!',
-          nextMisBtn: '▶ Next Mission ({n}/3)',
+          winAll: 'Congratulations! All 11 districts (HTML + CSS) and 34 missions cleared! You are an HTML & CSS Legend 👑!',
+          nextMisBtn: '▶ Next Mission ({n}/{total})',
           nextLvlBtn: '🚀 Level {lvl}: {next}',
           backCityBtn: '🏎️ Back to 2D City',
           goGrafBtn: '🎨 Graffiti Wall',
@@ -172,7 +172,7 @@
           btnCity: '🏎️ Выехать в город',
           btnGraffiti: 'Стена граффити',
           btnGarage: '🔧 Гараж HTML Customs',
-          m1Pill: '11 РАЙОНОВ • 33 МИССИИ',
+          m1Pill: '11 РАЙОНОВ • 34 МИССИИ',
           m1Title: '🗺️ Главы HTML & CSS',
           m1Desc: 'Собирай код из плиток по нарастающей: 7 районов HTML + 4 района CSS (цвета, рамки, Flexbox и анимации)!',
           m1Btn: '▶ Продолжить миссии',
@@ -189,7 +189,7 @@
           mapHeading: '🗺️ Карта 11 районов NEON CODE CITY (по нарастающей)',
           wheelPill: 'Колесо Радио: R',
           ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: СТРУКТУРА И ТЕГИ (УРОВНИ 1–7)',
-          ch1Pill: '21 миссия',
+          ch1Pill: '22 миссии',
           ch2Title: '🌉 НЕОН-СИТИ CSS — ГЛАВА 2: СТИЛИ, FLEXBOX И АНИМАЦИИ (УРОВНИ 8–11)',
           ch2Pill: '12 миссий • Открывается после Уровня 7',
           resetBtn: '🗑️ Сбросить прогресс',
@@ -241,8 +241,8 @@
           winSub: 'Отличная работа в районе «{name}»!',
           winIsland: 'Остров HTML пройден! Мосты в Неон-Сити CSS открыты — впереди Уровень 8: «{next}»!',
           winNextDist: 'Район «{name}» пройден! Открыт Уровень {lvl}: «{next}»!',
-          winAll: 'Поздравляем! Все 11 районов (HTML + CSS) и все 33 миссии пройдены! Ты — Легенда HTML & CSS 👑!',
-          nextMisBtn: '▶ Следующая миссия ({n}/3)',
+          winAll: 'Поздравляем! Все 11 районов (HTML + CSS) и все 34 миссии пройдены! Ты — Легенда HTML & CSS 👑!',
+          nextMisBtn: '▶ Следующая миссия ({n}/{total})',
           nextLvlBtn: '🚀 Уровень {lvl}: {next}',
           backCityBtn: '🏎️ Вернуться в 2D-город',
           goGrafBtn: '🎨 Стена граффити',
@@ -314,4 +314,6 @@
         }
         return str;
       }
+
+
 

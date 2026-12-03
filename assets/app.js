@@ -42,6 +42,7 @@
         return copy;
       }
 
+
       /* ==================== 2. PORTAL AD SDK BRIDGE (CrazyGames / GamePix / Poki + QA Fallback) ==================== */
       const PortalAdSDK = (() => {
         let adRunning = false;
@@ -157,6 +158,7 @@
         };
       })();
 
+
       /* ==================== 3. BILINGUAL DICTIONARY (EN DEFAULT / RU) ==================== */
       const I18N = {
         en: {
@@ -180,7 +182,7 @@
           btnCity: '🏎️ Drive in City',
           btnGraffiti: 'Graffiti Wall',
           btnGarage: '🔧 HTML Customs Garage',
-          m1Pill: '11 DISTRICTS • 33 MISSIONS',
+          m1Pill: '11 DISTRICTS • 34 MISSIONS',
           m1Title: '🗺️ HTML & CSS Chapters',
           m1Desc: 'Build real code from tiles step by step: 7 HTML districts + 4 CSS districts (colors, box model, Flexbox & animations)!',
           m1Btn: '▶ Continue Missions',
@@ -197,7 +199,7 @@
           mapHeading: '🗺️ 11 Districts Map — NEON CODE CITY (Progressive)',
           wheelPill: 'Radio Wheel: R',
           ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE & TAGS (LEVELS 1–7)',
-          ch1Pill: '21 missions',
+          ch1Pill: '22 missions',
           ch2Title: '🌉 NEON-CITY CSS — CHAPTER 2: STYLES, FLEXBOX & ANIMATIONS (LEVELS 8–11)',
           ch2Pill: '12 missions • Unlocks after Level 7',
           resetBtn: '🗑️ Reset Progress',
@@ -249,8 +251,8 @@
           winSub: 'Awesome coding in «{name}»!',
           winIsland: 'HTML Island cleared! Bridges to Neon-City CSS are open — next up Level 8: «{next}»!',
           winNextDist: 'District «{name}» cleared! Unlocked Level {lvl}: «{next}»!',
-          winAll: 'Congratulations! All 11 districts (HTML + CSS) and 33 missions cleared! You are an HTML & CSS Legend 👑!',
-          nextMisBtn: '▶ Next Mission ({n}/3)',
+          winAll: 'Congratulations! All 11 districts (HTML + CSS) and 34 missions cleared! You are an HTML & CSS Legend 👑!',
+          nextMisBtn: '▶ Next Mission ({n}/{total})',
           nextLvlBtn: '🚀 Level {lvl}: {next}',
           backCityBtn: '🏎️ Back to 2D City',
           goGrafBtn: '🎨 Graffiti Wall',
@@ -331,7 +333,7 @@
           btnCity: '🏎️ Выехать в город',
           btnGraffiti: 'Стена граффити',
           btnGarage: '🔧 Гараж HTML Customs',
-          m1Pill: '11 РАЙОНОВ • 33 МИССИИ',
+          m1Pill: '11 РАЙОНОВ • 34 МИССИИ',
           m1Title: '🗺️ Главы HTML & CSS',
           m1Desc: 'Собирай код из плиток по нарастающей: 7 районов HTML + 4 района CSS (цвета, рамки, Flexbox и анимации)!',
           m1Btn: '▶ Продолжить миссии',
@@ -348,7 +350,7 @@
           mapHeading: '🗺️ Карта 11 районов NEON CODE CITY (по нарастающей)',
           wheelPill: 'Колесо Радио: R',
           ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: СТРУКТУРА И ТЕГИ (УРОВНИ 1–7)',
-          ch1Pill: '21 миссия',
+          ch1Pill: '22 миссии',
           ch2Title: '🌉 НЕОН-СИТИ CSS — ГЛАВА 2: СТИЛИ, FLEXBOX И АНИМАЦИИ (УРОВНИ 8–11)',
           ch2Pill: '12 миссий • Открывается после Уровня 7',
           resetBtn: '🗑️ Сбросить прогресс',
@@ -400,8 +402,8 @@
           winSub: 'Отличная работа в районе «{name}»!',
           winIsland: 'Остров HTML пройден! Мосты в Неон-Сити CSS открыты — впереди Уровень 8: «{next}»!',
           winNextDist: 'Район «{name}» пройден! Открыт Уровень {lvl}: «{next}»!',
-          winAll: 'Поздравляем! Все 11 районов (HTML + CSS) и все 33 миссии пройдены! Ты — Легенда HTML & CSS 👑!',
-          nextMisBtn: '▶ Следующая миссия ({n}/3)',
+          winAll: 'Поздравляем! Все 11 районов (HTML + CSS) и все 34 миссии пройдены! Ты — Легенда HTML & CSS 👑!',
+          nextMisBtn: '▶ Следующая миссия ({n}/{total})',
           nextLvlBtn: '🚀 Уровень {lvl}: {next}',
           backCityBtn: '🏎️ Вернуться в 2D-город',
           goGrafBtn: '🎨 Стена граффити',
@@ -474,21 +476,23 @@
         return str;
       }
 
+
       /* ==================== 4. 11 DISTRICTS DATA (33 MISSIONS) ==================== */
       const DISTRICTS = [
         {
           id: 0, level: 1, chapter: 'html',
           islandEn: 'HTML Island', islandRu: 'Остров HTML',
           nameEn: 'Palm Beach', nameRu: 'Пальмовый Пляж',
-          topicEn: 'Basic text tags: headings, paragraphs, bold & italic',
-          topicRu: 'Базовые текстовые теги: заголовки, абзацы, жирный и курсив',
-          tags: '<h1>–<h3>, <p>, <b>, <i>',
+          topicEn: 'Headings, paragraphs, links and images',
+          topicRu: 'Заголовки, абзацы, ссылки и картинки',
+          tags: '<h1>–<h3>, <p>, <a>, <img>',
           loreEn: 'Welcome to NEON CODE CITY, future legend! Websites are built from English command words called tags. Look at the English word behind each tag to remember it effortlessly!',
           loreRu: 'Добро пожаловать в NEON CODE CITY, будущая легенда! Весь интернет построен из английских слов-команд — тегов. Узнай, от какого английского слова произошло название тега: так будет проще запомнить его назначение!',
           cards: [
             { tag: '<h1>–<h3>', origEn: 'from Heading', origRu: 'Heading — заголовок', whyEn: '<strong>Heading</strong> sets a title. 1 is largest main heading, 3 is a smaller subheading.', whyRu: '<strong>Heading</strong> означает «шапка, заголовок». Цифра задаёт уровень: 1 — самый крупный, 3 — поменьше.', ex: '<h1>NEON CITY</h1>' },
             { tag: '<p>', origEn: 'from Paragraph', origRu: 'Paragraph — абзац', whyEn: 'First letter of <strong>Paragraph</strong>. Adds automatic spacing above and below text.', whyRu: 'Первая буква слова <strong>Paragraph</strong> (абзац). Браузер сам добавляет аккуратные отступы вокруг абзаца.', ex: '<p>Welcome!</p>' },
-            { tag: '<b> & <i>', origEn: 'Bold & Italic', origRu: 'Bold (жирный) & Italic (курсив)', whyEn: '<strong>Bold</strong> makes text thick and strong; <strong>Italic</strong> slants letters.', whyRu: '<strong>Bold</strong> делает буквы толстыми и заметными, а <strong>Italic</strong> — наклонными.', ex: '<p><b>VIP</b> <i>drive</i></p>' }
+            { tag: '<a href="...">', origEn: 'Anchor + Hypertext Reference', origRu: 'Anchor — ссылка, href — адрес', whyEn: '<strong>a</strong> makes a link. <strong>href</strong> means hypertext reference: the address. <strong>=</strong> assigns the address in quotes. The link text goes before <code>&lt;/a&gt;</code>.', whyRu: '<strong>a</strong> создаёт ссылку. <strong>href</strong> (hypertext reference — адрес ссылки) указывает, куда она ведёт. Знак <strong>=</strong> присваивает адрес в кавычках. Текст ссылки пишем перед <code>&lt;/a&gt;</code>.', ex: '<span>🔗 Гараж</span>' },
+            { tag: '<img src="..." alt="...">', origEn: 'Image + Source', origRu: 'Image — картинка, src — источник', whyEn: '<strong>img</strong> inserts an image; <strong>src</strong> (source) is its address. <strong>=</strong> assigns a quoted value. <strong>alt</strong> describes the image. img has no closing tag.', whyRu: '<strong>img</strong> вставляет картинку, <strong>src</strong> (source — источник) хранит адрес файла. Знак <strong>=</strong> присваивает значение в кавычках. <strong>alt</strong> — описание картинки. Закрывающий тег для img не нужен.', ex: '<span>🖼️ car.png</span>' }
           ],
           missions: [
             {
@@ -510,13 +514,18 @@
               dist: ['<h1>', '</p>']
             },
             {
-              id: '1.3', reward: 120,
-              titleEn: 'Mission 1.3: Bold & Italic Text', titleRu: 'Миссия 1.3: Жирный шрифт и курсив',
-              descEn: 'Build the paragraph <p>Entry is <b>free</b> — have <i>fun</i>!</p>.',
-              descRu: 'Собери абзац: <p>Вход <b>свободный</b> — будет <i>весело</i>!</p>.',
-              solEn: ['<p>', 'Entry is ', '<b>', 'free', '</b>', ' — have ', '<i>', 'fun', '</i>', '!', '</p>'],
-              solRu: ['<p>', 'Вход ', '<b>', 'свободный', '</b>', ' — будет ', '<i>', 'весело', '</i>', '!', '</p>'],
-              dist: ['<h3>', '</b>']
+              id: '1.link', reward: 120, typed: true,
+              titleEn: 'Mission 1.3: Write a link', titleRu: 'Миссия 1.3: Напиши ссылку',
+              descEn: 'Type <a href="#">Garage</a>: first <a, then a space and href="#", then >, the link text and </a>.',
+              descRu: 'Напечатай <a href="#">Гараж</a>: сначала <a, пробел и href="#", затем >, текст ссылки и </a>.',
+              solEn: ['<a href="#">Garage</a>'], solRu: ['<a href="#">Гараж</a>'], dist: []
+            },
+            {
+              id: '1.image', reward: 130, typed: true,
+              titleEn: 'Mission 1.4: Write an image tag', titleRu: 'Миссия 1.4: Напиши тег картинки',
+              descEn: 'Type <img src="car.png" alt="Car">. After img add a space, src with the quoted address, then alt with the description.',
+              descRu: 'Напечатай <img src="car.png" alt="Машина">. После img поставь пробел, src и адрес в кавычках, затем пробел и alt с описанием.',
+              solEn: ['<img src="car.png" alt="Car">'], solRu: ['<img src="car.png" alt="Машина">'], dist: []
             }
           ]
         },
@@ -1061,6 +1070,7 @@
         }
       ];
 
+
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
       const BUG_TASKS = [
         { topicEn: 'Level 1 • HTML', topicRu: 'Уровень 1 • HTML', titleEn: 'Unclosed Bold Tag <b>', titleRu: 'Незакрытый жирный тег <b>', descEn: 'The whole paragraph turned bold! Fix the closing tag.', descRu: 'Весь абзац стал жирным! Исправь закрывающий тег.', before: '<p>Palm Beach — <b>super', broken: '<b>', after: ' spot!</p>', opts: ['</b>', '<b/>', '</i>'], ans: '</b>', ruleEn: 'A closing tag uses a forward slash: </b>.', ruleRu: 'Закрывающий тег пишется со слэшем: </b>.', reward: 100 },
@@ -1095,6 +1105,7 @@
         { qEn: 'Spacing between Flexbox items?', qRu: 'Зазор между элементами во Flexbox?', a: 'gap', opts: ['gap', 'margin', 'padding', 'border'] },
         { qEn: 'Neon shadow around a box?', qRu: 'Неоновая тень вокруг блока?', a: 'box-shadow', opts: ['box-shadow', 'opacity', 'font-family', 'border'] }
       ];
+
 
       /* ==================== 6. EMBEDDED SVG ASSETS & CAR RENDERER ==================== */
       const SVG_IMAGES = {
@@ -1136,6 +1147,7 @@
           '</svg>'
         );
       }
+
 
       /* ==================== 7. GAME STATE & STORAGE ==================== */
       const SAVE_KEY = 'neon_code_city_portal_v1';
@@ -1237,7 +1249,7 @@
 
       function isDistCompleted(idx) {
         const d = DISTRICTS[idx];
-        return d && d.missions.every(m => State.completedMissions.includes(m.id));
+        return d && (d.missions.every(m => State.completedMissions.includes(m.id)) || (idx === 0 && State.completedMissions.includes('1.3')));
       }
 
       function isDistUnlocked(idx) {
@@ -1267,6 +1279,7 @@
           AchievementSystem.checkAll();
         }
       }
+
 
       /* ==================== 8. AUTONOMOUS NEON FM RADIO + AUTO-MUTE ON BLUR/ADS ==================== */
       const AudioEngine = (() => {
@@ -1478,6 +1491,7 @@
         };
       })();
 
+
       /* ==================== 9. CONFETTI FX ==================== */
       const Fireworks = (() => {
         const cvs = document.getElementById('fx-canvas');
@@ -1532,6 +1546,7 @@
         return { boom };
       })();
 
+
       /* ==================== 10. 12 ACHIEVEMENTS WITH FULL-SCREEN CELEBRATION ==================== */
       const AchievementSystem = (() => {
         const DISPLAY_MS = 2700;
@@ -1553,7 +1568,7 @@
           { id: 'first_step', titleEn: 'First Step', titleRu: 'Первый шаг', descEn: 'Completed District 1 (Palm Beach)!', descRu: 'Пройден 1-й район (Пальмовый Пляж)!', reward: 250, svg: badgeSvg('#ff2a85', '#ffd166', '<text x="70" y="84" text-anchor="middle" font-size="48">🌴</text>'), check: () => isDistCompleted(0) },
           { id: 'html_master', titleEn: 'HTML Master (Stage 1)', titleRu: 'Мастер HTML (Этап 1)', descEn: 'Completed all 7 districts of HTML Island!', descRu: 'Пройдены все 7 районов Острова HTML!', reward: 500, svg: badgeSvg('#00f0ff', '#1d4ed8', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#ffd166">&lt;HTML&gt;</text>'), check: () => [0,1,2,3,4,5,6].every(i => isDistCompleted(i)) },
           { id: 'css_designer', titleEn: 'Neon-City Designer', titleRu: 'Дизайнер Неон-Сити', descEn: 'Completed District 8 (Palette District CSS)!', descRu: 'Пройден первый район CSS (Район Палитры)!', reward: 300, svg: badgeSvg('#9d4edd', '#ff2a85', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="24" fill="#00f0ff">{CSS}</text>'), check: () => isDistCompleted(7) },
-          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 11 districts and all 33 missions!', descRu: 'Пройдены все 11 районов и все 33 миссии!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
+          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 11 districts and all 34 missions!', descRu: 'Пройдены все 11 районов и все 34 миссии!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
           { id: 'millionaire', titleEn: 'Millionaire', titleRu: 'Миллионер', descEn: 'Accumulated $10,000 in game cash!', descRu: 'Накоплено $10,000 игрового кэша!', reward: 500, svg: badgeSvg('#4cd137', '#065f46', '<text x="70" y="85" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="48" fill="#ffd700">$</text>'), check: () => State.cash >= 10000 },
           { id: 'garage_king', titleEn: 'Garage King', titleRu: 'Король гаража', descEn: 'Bought all paints and neon underglows in HTML Customs!', descRu: 'Куплены все раскраски кузова и неон в HTML Customs!', reward: 500, svg: badgeSvg('#ffd166', '#ff2a85', '<text x="70" y="84" text-anchor="middle" font-size="48">🏎️</text>'), check: () => ['color:#ff2a85','color:#00f0ff','color:#4cd137','color:#9d4edd','color:#f59e0b','underglow:#00f0ff','underglow:#ff2a85','underglow:#4cd137','underglow:#ffd700'].every(t => State.garage.owned.includes(t)) },
           { id: 'five_stars', titleEn: 'Five Stars', titleRu: 'Пять звёзд', descEn: 'Reached the maximum ★★★★★ rating!', descRu: 'Получен максимальный рейтинг ★★★★★!', reward: 350, svg: badgeSvg('#1e1b4b', '#7c3aed', '<text x="70" y="84" text-anchor="middle" font-size="48">⭐</text>'), check: () => getStarsCount() >= 5 },
@@ -1629,6 +1644,7 @@
         bindClick('ach-overlay', () => { AudioEngine.click(); closeOverlay(); });
         return { LIST, checkAll };
       })();
+
 
       /* ==================== 11. OPEN 2D TOP-DOWN CITY (1100x600 + NO roundRect) ==================== */
       const OpenCityGame = (() => {
@@ -2282,6 +2298,7 @@
         };
       })();
 
+
       /* ==================== 12. MENTOR BRIEFING & MISSION BUILDER ==================== */
       function renderBillboardIframe(iframeEl, rawCode) {
         if (!iframeEl) return;
@@ -2377,8 +2394,8 @@
           used: false
         })));
 
-        document.getElementById('mis-badge').textContent = (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + d.level + (isEn ? ' • MISSION ' : ' • МИССИЯ ') + (State.misIdx + 1) + '/3';
-        document.getElementById('mis-prog').style.width = ((State.misIdx / 3) * 100) + '%';
+        document.getElementById('mis-badge').textContent = (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + d.level + (isEn ? ' • MISSION ' : ' • МИССИЯ ') + (State.misIdx + 1) + '/' + d.missions.length;
+        document.getElementById('mis-prog').style.width = ((State.misIdx / d.missions.length) * 100) + '%';
         document.getElementById('mis-earned').textContent = State.misEarned;
         document.getElementById('mis-dist-label').textContent = '📍 ' + (isEn ? d.nameEn : d.nameRu).toUpperCase();
         document.getElementById('mis-title').textContent = isEn ? m.titleEn : m.titleRu;
@@ -2394,7 +2411,24 @@
           if (b) b.disabled = false;
         });
 
-        renderTiles(null, null);
+        if (m.typed) {
+          const dz = document.getElementById('mis-dropzone');
+          dz.innerHTML = '';
+          const input = document.createElement('textarea');
+          input.id = 'mis-typed-code';
+          input.setAttribute('aria-label', isEn ? 'Type your HTML code' : 'Напиши свой HTML-код');
+          input.placeholder = isEn ? 'Type the code here...' : 'Напиши код здесь...';
+          input.spellcheck = false;
+          input.style.cssText = 'width:100%;min-height:110px;resize:vertical;background:#070914;color:#fff;border:0;padding:12px;font:1rem monospace;box-sizing:border-box';
+          dz.appendChild(input);
+          document.getElementById('mis-pool').innerHTML = '';
+          document.getElementById('mis-pool-cap').textContent = isEn ? 'Type the example above, then check your code.' : 'Напечатай пример выше и нажми «Проверить код».';
+          ['btn-mis-ad-hint','btn-mis-hint','btn-mis-undo','btn-mis-clear'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
+          renderBillboardIframe(document.getElementById('frame-live'), '');
+        } else {
+          document.getElementById('mis-pool-cap').textContent = tr('poolCap');
+          renderTiles(null, null);
+        }
       }
 
       function renderTiles(hintId, wrongIdx) {
@@ -2496,7 +2530,8 @@
         const m = d.missions[State.misIdx];
         const isEn = State.lang === 'en';
         const sol = isEn ? m.solEn : m.solRu;
-        const userCode = State.misPlaced.map(x => x.text).join('');
+        const typedInput = m.typed ? document.getElementById('mis-typed-code') : null;
+        const userCode = typedInput ? typedInput.value.trim() : State.misPlaced.map(x => x.text).join('');
 
         if (userCode === sol.join('')) {
           State.misSolved = true;
@@ -2504,15 +2539,16 @@
           if (!State.completedMissions.includes(m.id)) State.completedMissions.push(m.id);
           addCash(m.reward);
           document.getElementById('mis-earned').textContent = State.misEarned;
-          document.getElementById('mis-prog').style.width = (((State.misIdx + 1) / 3) * 100) + '%';
-          renderTiles(null, null);
+          document.getElementById('mis-prog').style.width = (((State.misIdx + 1) / d.missions.length) * 100) + '%';
+          if (typedInput) { typedInput.disabled = true; renderBillboardIframe(document.getElementById('frame-live'), sol.join('')); }
+          else renderTiles(null, null);
 
           const distName = isEn ? d.nameEn : d.nameRu;
           let sub = tr('winSub', { name: distName });
           const btns = [];
 
-          if (State.misIdx < 2) {
-            btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2 }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
+          if (State.misIdx < d.missions.length - 1) {
+            btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx < DISTRICTS.length - 1) {
             const nxt = DISTRICTS[State.distIdx + 1];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
@@ -2545,7 +2581,7 @@
             btns: btns
           });
         } else {
-          let detail = tr('errEmpty');
+          let detail = typedInput ? (isEn ? 'Compare with the example: spaces, = and quotes matter.' : 'Сравни с примером: проверь пробелы, знак = и кавычки.') : tr('errEmpty');
           if (State.misPlaced.length > 0) {
             for (let i = 0; i < Math.max(State.misPlaced.length, sol.length); i++) {
               const u = State.misPlaced[i] ? State.misPlaced[i].text : '—';
@@ -2579,6 +2615,7 @@
         AudioEngine.click();
         applyNextTileHint(false);
       }
+
 
       /* ==================== 13. BUG HACK & BUG CHASE ==================== */
       function startBugs() {
@@ -2856,6 +2893,7 @@
         return { start, render, leave };
       })();
 
+
       /* ==================== 14. GARAGE «HTML CUSTOMS» ==================== */
       const GarageCustoms = (() => {
         const ITEMS = [
@@ -3018,6 +3056,7 @@
           refresh: renderShop
         };
       })();
+
 
       /* ==================== 15. GRAFFITI WALL MODE ==================== */
       const GraffitiWall = (() => {
@@ -3438,6 +3477,7 @@
         };
       })();
 
+
       /* ==================== 16. iCode Phone (2 Clean Portal Tabs) ==================== */
       function renderPhoneTabs() {
         const tabs = document.getElementById('phone-tabs');
@@ -3644,6 +3684,7 @@
         return { open, refresh: render };
       })();
 
+
       /* ==================== 17. NAVIGATION, BANNERS & UI REFRESH ==================== */
       function showView(name) {
         State.view = name;
@@ -3755,7 +3796,7 @@
           const card = document.createElement('article');
           card.className = 'district-card' + (d.chapter === 'css' ? ' css-card' : '') + (cap ? ' captured' : '') + (!unl ? ' locked' : '');
 
-          const stTxt = cap ? tr('captured') : unl ? '⚡ ' + done + '/3' : tr('locked');
+          const stTxt = cap ? tr('captured') : unl ? '⚡ ' + done + '/' + d.missions.length : tr('locked');
           const art = State.graffiti[d.id];
           const artHtml = art
             ? '<div class="dist-art-row"><img class="dist-art-thumb" src="' + art + '" alt="Art"><span style="font-size:0.74rem;font-weight:800;color:var(--yellow);">' + tr('wallArtTag') + '</span></div>'
@@ -4021,6 +4062,7 @@
         if (!SafeStore.get(storageKey)) openTour();
       }
 
+
       /* ==================== 18. INITIALIZATION ==================== */
       function init() {
         try {
@@ -4265,4 +4307,6 @@
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
       else init();
+
     })();
+

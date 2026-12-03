@@ -98,7 +98,7 @@
 
       function isDistCompleted(idx) {
         const d = DISTRICTS[idx];
-        return d && d.missions.every(m => State.completedMissions.includes(m.id));
+        return d && (d.missions.every(m => State.completedMissions.includes(m.id)) || (idx === 0 && State.completedMissions.includes('1.3')));
       }
 
       function isDistUnlocked(idx) {
@@ -128,4 +128,6 @@
           AchievementSystem.checkAll();
         }
       }
+
+
 

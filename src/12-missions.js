@@ -93,8 +93,8 @@
           used: false
         })));
 
-        document.getElementById('mis-badge').textContent = (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + d.level + (isEn ? ' • MISSION ' : ' • МИССИЯ ') + (State.misIdx + 1) + '/3';
-        document.getElementById('mis-prog').style.width = ((State.misIdx / 3) * 100) + '%';
+        document.getElementById('mis-badge').textContent = (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + d.level + (isEn ? ' • MISSION ' : ' • МИССИЯ ') + (State.misIdx + 1) + '/' + d.missions.length;
+        document.getElementById('mis-prog').style.width = ((State.misIdx / d.missions.length) * 100) + '%';
         document.getElementById('mis-earned').textContent = State.misEarned;
         document.getElementById('mis-dist-label').textContent = '📍 ' + (isEn ? d.nameEn : d.nameRu).toUpperCase();
         document.getElementById('mis-title').textContent = isEn ? m.titleEn : m.titleRu;
@@ -110,7 +110,24 @@
           if (b) b.disabled = false;
         });
 
-        renderTiles(null, null);
+        if (m.typed) {
+          const dz = document.getElementById('mis-dropzone');
+          dz.innerHTML = '';
+          const input = document.createElement('textarea');
+          input.id = 'mis-typed-code';
+          input.setAttribute('aria-label', isEn ? 'Type your HTML code' : 'Напиши свой HTML-код');
+          input.placeholder = isEn ? 'Type the code here...' : 'Напиши код здесь...';
+          input.spellcheck = false;
+          input.style.cssText = 'width:100%;min-height:110px;resize:vertical;background:#070914;color:#fff;border:0;padding:12px;font:1rem monospace;box-sizing:border-box';
+          dz.appendChild(input);
+          document.getElementById('mis-pool').innerHTML = '';
+          document.getElementById('mis-pool-cap').textContent = isEn ? 'Type the example above, then check your code.' : 'Напечатай пример выше и нажми «Проверить код».';
+          ['btn-mis-ad-hint','btn-mis-hint','btn-mis-undo','btn-mis-clear'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
+          renderBillboardIframe(document.getElementById('frame-live'), '');
+        } else {
+          document.getElementById('mis-pool-cap').textContent = tr('poolCap');
+          renderTiles(null, null);
+        }
       }
 
       function renderTiles(hintId, wrongIdx) {
@@ -212,7 +229,8 @@
         const m = d.missions[State.misIdx];
         const isEn = State.lang === 'en';
         const sol = isEn ? m.solEn : m.solRu;
-        const userCode = State.misPlaced.map(x => x.text).join('');
+        const typedInput = m.typed ? document.getElementById('mis-typed-code') : null;
+        const userCode = typedInput ? typedInput.value.trim() : State.misPlaced.map(x => x.text).join('');
 
         if (userCode === sol.join('')) {
           State.misSolved = true;
@@ -220,15 +238,16 @@
           if (!State.completedMissions.includes(m.id)) State.completedMissions.push(m.id);
           addCash(m.reward);
           document.getElementById('mis-earned').textContent = State.misEarned;
-          document.getElementById('mis-prog').style.width = (((State.misIdx + 1) / 3) * 100) + '%';
-          renderTiles(null, null);
+          document.getElementById('mis-prog').style.width = (((State.misIdx + 1) / d.missions.length) * 100) + '%';
+          if (typedInput) { typedInput.disabled = true; renderBillboardIframe(document.getElementById('frame-live'), sol.join('')); }
+          else renderTiles(null, null);
 
           const distName = isEn ? d.nameEn : d.nameRu;
           let sub = tr('winSub', { name: distName });
           const btns = [];
 
-          if (State.misIdx < 2) {
-            btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2 }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
+          if (State.misIdx < d.missions.length - 1) {
+            btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx < DISTRICTS.length - 1) {
             const nxt = DISTRICTS[State.distIdx + 1];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
@@ -261,7 +280,7 @@
             btns: btns
           });
         } else {
-          let detail = tr('errEmpty');
+          let detail = typedInput ? (isEn ? 'Compare with the example: spaces, = and quotes matter.' : 'Сравни с примером: проверь пробелы, знак = и кавычки.') : tr('errEmpty');
           if (State.misPlaced.length > 0) {
             for (let i = 0; i < Math.max(State.misPlaced.length, sol.length); i++) {
               const u = State.misPlaced[i] ? State.misPlaced[i].text : '—';
@@ -295,4 +314,6 @@
         AudioEngine.click();
         applyNextTileHint(false);
       }
+
+
 
