@@ -42,7 +42,6 @@
         return copy;
       }
 
-
       /* ==================== 2. PORTAL AD SDK BRIDGE (CrazyGames / GamePix / Poki + QA Fallback) ==================== */
       const PortalAdSDK = (() => {
         let adRunning = false;
@@ -157,7 +156,6 @@
           gameplayStop: notifyGameplayStop
         };
       })();
-
 
       /* ==================== 3. BILINGUAL DICTIONARY (EN DEFAULT / RU) ==================== */
       const I18N = {
@@ -475,6 +473,7 @@
         }
         return str;
       }
+
 
 
       /* ==================== 4. 11 DISTRICTS DATA (33 MISSIONS) ==================== */
@@ -1071,6 +1070,7 @@
       ];
 
 
+
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
       const BUG_TASKS = [
         { topicEn: 'Level 1 • HTML', topicRu: 'Уровень 1 • HTML', titleEn: 'Unclosed Bold Tag <b>', titleRu: 'Незакрытый жирный тег <b>', descEn: 'The whole paragraph turned bold! Fix the closing tag.', descRu: 'Весь абзац стал жирным! Исправь закрывающий тег.', before: '<p>Palm Beach — <b>super', broken: '<b>', after: ' spot!</p>', opts: ['</b>', '<b/>', '</i>'], ans: '</b>', ruleEn: 'A closing tag uses a forward slash: </b>.', ruleRu: 'Закрывающий тег пишется со слэшем: </b>.', reward: 100 },
@@ -1105,7 +1105,6 @@
         { qEn: 'Spacing between Flexbox items?', qRu: 'Зазор между элементами во Flexbox?', a: 'gap', opts: ['gap', 'margin', 'padding', 'border'] },
         { qEn: 'Neon shadow around a box?', qRu: 'Неоновая тень вокруг блока?', a: 'box-shadow', opts: ['box-shadow', 'opacity', 'font-family', 'border'] }
       ];
-
 
       /* ==================== 6. EMBEDDED SVG ASSETS & CAR RENDERER ==================== */
       const SVG_IMAGES = {
@@ -1147,7 +1146,6 @@
           '</svg>'
         );
       }
-
 
       /* ==================== 7. GAME STATE & STORAGE ==================== */
       const SAVE_KEY = 'neon_code_city_portal_v1';
@@ -1279,6 +1277,7 @@
           AchievementSystem.checkAll();
         }
       }
+
 
 
       /* ==================== 8. AUTONOMOUS NEON FM RADIO + AUTO-MUTE ON BLUR/ADS ==================== */
@@ -1491,7 +1490,6 @@
         };
       })();
 
-
       /* ==================== 9. CONFETTI FX ==================== */
       const Fireworks = (() => {
         const cvs = document.getElementById('fx-canvas');
@@ -1545,7 +1543,6 @@
 
         return { boom };
       })();
-
 
       /* ==================== 10. 12 ACHIEVEMENTS WITH FULL-SCREEN CELEBRATION ==================== */
       const AchievementSystem = (() => {
@@ -1644,6 +1641,7 @@
         bindClick('ach-overlay', () => { AudioEngine.click(); closeOverlay(); });
         return { LIST, checkAll };
       })();
+
 
 
       /* ==================== 11. OPEN 2D TOP-DOWN CITY (1100x600 + NO roundRect) ==================== */
@@ -2298,7 +2296,6 @@
         };
       })();
 
-
       /* ==================== 12. MENTOR BRIEFING & MISSION BUILDER ==================== */
       function renderBillboardIframe(iframeEl, rawCode) {
         if (!iframeEl) return;
@@ -2617,6 +2614,7 @@
       }
 
 
+
       /* ==================== 13. BUG HACK & BUG CHASE ==================== */
       function startBugs() {
         State.bugIdx = 0;
@@ -2893,7 +2891,6 @@
         return { start, render, leave };
       })();
 
-
       /* ==================== 14. GARAGE «HTML CUSTOMS» ==================== */
       const GarageCustoms = (() => {
         const ITEMS = [
@@ -3056,7 +3053,6 @@
           refresh: renderShop
         };
       })();
-
 
       /* ==================== 15. GRAFFITI WALL MODE ==================== */
       const GraffitiWall = (() => {
@@ -3477,7 +3473,6 @@
         };
       })();
 
-
       /* ==================== 16. iCode Phone (2 Clean Portal Tabs) ==================== */
       function renderPhoneTabs() {
         const tabs = document.getElementById('phone-tabs');
@@ -3683,7 +3678,6 @@
         editor.addEventListener('input', () => { if (!finished) render(); });
         return { open, refresh: render };
       })();
-
 
       /* ==================== 17. NAVIGATION, BANNERS & UI REFRESH ==================== */
       function showView(name) {
@@ -4063,6 +4057,7 @@
       }
 
 
+
       /* ==================== 18. INITIALIZATION ==================== */
       function init() {
         try {
@@ -4307,6 +4302,4 @@
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
       else init();
-
     })();
-
