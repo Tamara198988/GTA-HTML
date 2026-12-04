@@ -102,6 +102,7 @@
         const isEn = State.lang === 'en';
 
         DISTRICTS.forEach((d, idx) => {
+          if (idx === 6) return; // Reserved for a future chapter; preserve old save IDs.
           const unl = isDistUnlocked(idx);
           const cap = isDistCompleted(idx);
           const done = d.missions.filter(m => State.completedMissions.includes(m.id)).length;
@@ -128,7 +129,7 @@
               '<div class="dist-tags">' + d.tags.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
               artHtml +
               '<button type="button" class="arc-btn btn-sm ' + (cap ? 'btn-green' : unl ? (d.chapter === 'css' ? 'btn-cyan' : '') : 'btn-dark') + '" style="width:100%;" ' + (!unl ? 'disabled' : '') + '>' +
-                (!unl ? tr('passPrev') + (d.level - 1) : cap ? tr('replay') : tr('takeMissions')) +
+                (!unl ? tr('passPrev') + (idx === 7 ? 6 : d.level - 1) : cap ? tr('replay') : tr('takeMissions')) +
               '</button>' +
             '</div>';
 

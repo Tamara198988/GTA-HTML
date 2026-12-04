@@ -42,6 +42,7 @@
         return copy;
       }
 
+
       /* ==================== 2. PORTAL AD SDK BRIDGE (CrazyGames / GamePix / Poki + QA Fallback) ==================== */
       const PortalAdSDK = (() => {
         let adRunning = false;
@@ -157,6 +158,7 @@
         };
       })();
 
+
       /* ==================== 3. BILINGUAL DICTIONARY (EN DEFAULT / RU) ==================== */
       const I18N = {
         en: {
@@ -196,10 +198,10 @@
           m3Btn: '▶ Bug Chase',
           mapHeading: '🗺️ 11 Districts Map — NEON CODE CITY (Progressive)',
           wheelPill: 'Radio Wheel: R',
-          ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE & TAGS (LEVELS 1–7)',
-          ch1Pill: '27 missions',
+          ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE & TAGS (LEVELS 1–6)',
+          ch1Pill: '24 missions',
           ch2Title: '🌉 NEON-CITY CSS — CHAPTER 2: STYLES, FLEXBOX & ANIMATIONS (LEVELS 8–11)',
-          ch2Pill: '12 missions • Unlocks after Level 7',
+          ch2Pill: '12 missions • Unlocks after Level 6',
           resetBtn: '🗑️ Reset Progress',
           resetSure: '⚠️ Are you sure? Click again',
           resetDone: 'Progress cleared — ready for a fresh start!',
@@ -223,7 +225,7 @@
           padGas: 'GAS ▲',
           cityLeg1: '🟡/🟢 <b>District Markers</b> (HTML & CSS) • 🟣 <b>Graffiti Walls</b> • 🔵 <b>HTML Customs Garage</b>',
           cityLeg2: '🌉 Two eastbound bridges lead to <b>Neon-City CSS</b> (Levels 8–11)',
-          gateClosed: '🚧 Bridge to Neon-City CSS is closed! Complete Level 7 (Star Island) first.',
+          gateClosed: '🚧 Bridge to Neon-City CSS is closed! Complete Level 6 first.',
           enterMissionBtn: '🚀 ENTER MISSION (ENTER)',
           enterGraffitiBtn: '🎨 SPRAY WALL (ENTER)',
           enterGarageBtn: '🔧 ENTER GARAGE (ENTER)',
@@ -247,7 +249,7 @@
           btnClear: '🧹 Clear',
           winTitle: 'STAGE CLEARED!',
           winSub: 'Awesome coding in «{name}»!',
-          winIsland: 'HTML Island cleared! Bridges to Neon-City CSS are open — next up Level 8: «{next}»!',
+          winIsland: 'HTML Island cleared! The bridge is open. Visit the optional Code Post on the bridge to learn about GitHub, or keep driving.',
           winNextDist: 'District «{name}» cleared! Unlocked Level {lvl}: «{next}»!',
           winAll: 'Congratulations! All 11 districts are complete! You are an HTML & CSS Legend 👑!',
           nextMisBtn: '▶ Next Mission ({n}/{total})',
@@ -347,10 +349,10 @@
           m3Btn: '▶ Погоня от багов',
           mapHeading: '🗺️ Карта 11 районов NEON CODE CITY (по нарастающей)',
           wheelPill: 'Колесо Радио: R',
-          ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: СТРУКТУРА И ТЕГИ (УРОВНИ 1–7)',
-          ch1Pill: '27 миссий',
+          ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: СТРУКТУРА И ТЕГИ (УРОВНИ 1–6)',
+          ch1Pill: '24 миссии',
           ch2Title: '🌉 НЕОН-СИТИ CSS — ГЛАВА 2: СТИЛИ, FLEXBOX И АНИМАЦИИ (УРОВНИ 8–11)',
-          ch2Pill: '12 миссий • Открывается после Уровня 7',
+          ch2Pill: '12 миссий • Открывается после Уровня 6',
           resetBtn: '🗑️ Сбросить прогресс',
           resetSure: '⚠️ Точно сбросить? Нажми ещё раз',
           resetDone: 'Прогресс сброшен — можно начинать заново!',
@@ -374,7 +376,7 @@
           padGas: 'ГАЗ ▲',
           cityLeg1: '🟡/🟢 <b>Маркеры районов</b> (HTML и CSS) • 🟣 <b>Стены граффити</b> • 🔵 <b>Гараж HTML Customs</b>',
           cityLeg2: '🌉 Два моста на восток ведут в <b>Неон-Сити CSS</b> (Уровни 8–11)',
-          gateClosed: '🚧 Мост в Неон-Сити CSS закрыт! Сначала пройди Уровень 7 (Остров Звёзд).',
+          gateClosed: '🚧 Мост в Неон-Сити CSS закрыт! Сначала пройди уровень 6.',
           enterMissionBtn: '🚀 ВОЙТИ В МИССИЮ (ENTER)',
           enterGraffitiBtn: '🎨 РИСОВАТЬ (ENTER)',
           enterGarageBtn: '🔧 В ГАРАЖ (ENTER)',
@@ -398,7 +400,7 @@
           btnClear: '🧹 Очистить',
           winTitle: 'РАЙОН ПРОЙДЕН!',
           winSub: 'Отличная работа в районе «{name}»!',
-          winIsland: 'Остров HTML пройден! Мосты в Неон-Сити CSS открыты — впереди Уровень 8: «{next}»!',
+          winIsland: 'Остров HTML пройден! Мост открыт. Загляни на необязательную код-почту на мосту, чтобы узнать о GitHub, или продолжай путь.',
           winNextDist: 'Район «{name}» пройден! Открыт Уровень {lvl}: «{next}»!',
           winAll: 'Поздравляем! Все 11 районов пройдены! Ты — Легенда HTML & CSS 👑!',
           nextMisBtn: '▶ Следующая миссия ({n}/{total})',
@@ -1142,7 +1144,7 @@
         cards: [
           { tag: 'text-align', origEn: 'Text alignment', origRu: 'Выравнивание текста',
             whyEn: 'Aligns inline content inside a block: <strong>left</strong> is left, <strong>center</strong> is center, and <strong>right</strong> is right. The default depends on the writing direction.', 
-            whyRu: 'Выравнивает строчное содержимое внутри блока: <strong>left</strong> — слева, <strong>center</strong> — по центру, <strong>right</strong> — справа. Выравнивание по умолчанию зависит от направления письма.', ex: '<div style="text-align:center">Centered text</div>' },
+            whyRu: 'Выравнивает строчное содержимое внутри блока: <strong>left</strong> — слева, <strong>center</strong> — по центру, <strong>right</strong> — справа. Выравнивание по умолчанию зависит от направления письма.', ex: '<p style="text-align:center">Centered text</p>' },
           { tag: 'font-size', origEn: 'Font size', origRu: 'Размер шрифта',
             whyEn: 'Sets the font size. <strong>px</strong> means CSS pixels: a larger number produces larger text. CSS also supports units such as em and rem.',
             whyRu: 'Задаёт размер шрифта. <strong>px</strong> означает CSS-пиксели: чем больше число, тем крупнее текст. Бывают и другие единицы, например em и rem.', ex: '<span style="font-size:20px">Neon text</span>' },
@@ -1224,7 +1226,7 @@
             descEn:'Inside the body, add a header with “NEON CITY” as an h2, main content with “Hello!” as a paragraph, and a footer with “See you!” as a paragraph.',
             descRu:'В теле страницы создай верхнюю часть с заголовком h2 «NEON CITY», главное содержимое с абзацем «Привет!» и нижнюю часть с абзацем «До встречи!».',
             solEn:['<body>', '<header>', '<h2>', 'NEON CITY', '</h2>', '</header>', '<main>', '<p>', 'Hello!', '</p>', '</main>', '<footer>', '<p>', 'See you!', '</p>', '</footer>', '</body>'],
-            solRu:['<body>', '<header>', '<h2>', 'NEON CITY', '</h2>', '</header>', '<main>', '<p>', 'Привет!', '</p>', '</main>', '<footer>', '<p>', 'До встречи!', '</p>', '</footer>', '</body>'], dist:['<title>','</div>'] }
+            solRu:['<body>', '<header>', '<h2>', 'NEON CITY', '</h2>', '</header>', '<main>', '<p>', 'Привет!', '</p>', '</main>', '<footer>', '<p>', 'До встречи!', '</p>', '</footer>', '</body>'], dist:['<title>','</head>'] }
         ]
       };
 
@@ -1335,6 +1337,7 @@
           '</svg>'
         );
       }
+
 
       /* ==================== 7. GAME STATE & STORAGE ==================== */
       const SAVE_KEY = 'neon_code_city_portal_v1';
@@ -1462,6 +1465,7 @@
 
       function isDistUnlocked(idx) {
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
+        if (idx === 7) return isDistCompleted(5);
         return isDistCompleted(idx - 1);
       }
 
@@ -1699,6 +1703,7 @@
         };
       })();
 
+
       /* ==================== 9. CONFETTI FX ==================== */
       const Fireworks = (() => {
         const cvs = document.getElementById('fx-canvas');
@@ -1752,6 +1757,7 @@
 
         return { boom };
       })();
+
 
       /* ==================== 10. 12 ACHIEVEMENTS WITH FULL-SCREEN CELEBRATION ==================== */
       const AchievementSystem = (() => {
@@ -1959,7 +1965,8 @@
           { kind: 'dist', idx: 3, x: 960, y: 760, r: 44 },
           { kind: 'dist', idx: 4, x: 420, y: 1180, r: 44 },
           { kind: 'dist', idx: 5, x: 960, y: 1180, r: 44 },
-          { kind: 'dist', idx: 6, x: 690, y: 1520, r: 46 },
+          { kind: 'github', x: 1320, y: 420, r: 38 },
+          { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },
           { kind: 'dist', idx: 8, x: 2420, y: 420, r: 46 },
           { kind: 'dist', idx: 9, x: 1840, y: 1260, r: 46 },
@@ -2206,6 +2213,10 @@
             lbl.textContent = (unl ? '📍 ' : '🔒 ') + name + ' (' + (isEn ? 'Lv.' : 'Ур.') + d.level + ')';
             btn.textContent = unl ? tr('enterMissionBtn') : tr('locked');
             btn.disabled = !unl;
+          } else if (activeMarker.kind === 'github') {
+            lbl.textContent = isEn ? '📦 Code Post — optional GitHub stop' : '📦 Код-почта — бонус про GitHub';
+            btn.textContent = isEn ? '📦 Visit Code Post' : '📦 Зайти на код-почту';
+            btn.disabled = false;
           } else if (activeMarker.kind === 'burger') {
             lbl.textContent = isEn ? '🍔 Code Burger — learn HTML' : '🍔 Код-Бургер — узнай про теги';
             btn.textContent = isEn ? '🍔 Enter burger shop' : '🍔 Зайти в бургерную';
@@ -2234,6 +2245,9 @@
             saveState();
             AchievementSystem.checkAll();
             openBriefing(activeMarker.idx, false);
+          } else if (activeMarker.kind === 'github') {
+            AudioEngine.ok();
+            openGithubLesson();
           } else if (activeMarker.kind === 'burger') {
             AudioEngine.ok();
             openBurgerLesson();
@@ -2247,6 +2261,25 @@
             AudioEngine.ok();
             GarageCustoms.open();
           }
+        }
+
+        function openGithubLesson() {
+          const en = State.lang === 'en';
+          car.vx = 0; car.vy = 0;
+          OpenCityGame.pause();
+          document.getElementById('github-title').textContent = en ? '📦 Code Post: send your project to GitHub' : '📦 Код-почта: отправляем проект на GitHub';
+          document.getElementById('github-content').innerHTML = en
+            ? '<p>Welcome to Code Post! <strong>GitHub</strong> is a place where you can store your code online and share projects.</p><p>📦 A <strong>repository</strong> is like a labeled parcel for one project. It holds its files and their change history: HTML, CSS and images can travel together.</p><p>📝 Name the main page exactly <strong>index.html</strong> (lowercase, with the dot and no extra .txt). GitHub Pages looks for this entry page by default.</p><ol><li>Sign in to GitHub and create a new repository with a project name.</li><li>Open it and choose <strong>Add file → Upload files</strong>. Upload index.html and any CSS and images, keeping their folders and paths.</li><li>Choose <strong>Commit changes</strong> to save the files in the repository.</li><li>To publish, open <strong>Settings → Pages</strong>, select <strong>Deploy from a branch</strong>, choose the branch with your files (usually main) and / (root), then save. Wait for the site link.</li></ol><p>🔓 A public repository and its published site can be viewed by everyone. Never upload passwords or secret keys. Ask an adult for help creating an account.</p><p>🚗 This stop is optional: you can close it and continue across the bridge.</p>'
+            : '<p>Добро пожаловать на код-почту! <strong>GitHub</strong> — это место, где можно хранить код в интернете и делиться проектами.</p><p>📦 <strong>Репозиторий</strong> — как подписанная посылка для одного проекта. Внутри лежат файлы и история их изменений: HTML, CSS и картинки можно хранить вместе.</p><p>📝 Главную страницу назови точно <strong>index.html</strong>: маленькими буквами, с точкой и без лишнего .txt. GitHub Pages обычно ищет такую стартовую страницу.</p><ol><li>Войди на GitHub и создай новый репозиторий с названием проекта.</li><li>Открой его и выбери <strong>Add file → Upload files</strong>. Загрузи index.html и нужные CSS и картинки, сохраняя папки и пути к файлам.</li><li>Нажми <strong>Commit changes</strong>, чтобы сохранить файлы в репозитории.</li><li>Чтобы сайт открылся по ссылке, зайди в <strong>Settings → Pages</strong>, выбери <strong>Deploy from a branch</strong>, ветку с файлами (обычно main) и папку / (root), затем сохрани. Подожди, пока появится ссылка.</li></ol><p>🔓 Публичный репозиторий и опубликованный сайт доступны всем. Никогда не загружай пароли и секретные ключи. Попроси взрослого помочь с созданием аккаунта.</p><p>🚗 Остановка необязательная: можно закрыть её и продолжить путь по мосту.</p>';
+          document.getElementById('btn-github-close').textContent = en ? '🚗 Continue driving' : '🚗 Продолжить путь';
+          document.getElementById('github-modal').classList.remove('hidden');
+          document.getElementById('btn-github-close').focus();
+        }
+        function closeGithubLesson() {
+          const modal = document.getElementById('github-modal');
+          if (modal.classList.contains('hidden')) return;
+          modal.classList.add('hidden');
+          if (State.view === 'city') { OpenCityGame.resume(); document.getElementById('btn-city-enter').focus(); }
         }
 
         function openBurgerLesson() {
@@ -2354,6 +2387,9 @@
                 const cap = isDistCompleted(m.idx);
                 col = cap ? '#4cd137' : unl ? '#ffd166' : '#64748b';
                 lbl = (isEn ? 'Lv.' : 'Ур.') + d.level + ': ' + (isEn ? d.nameEn : d.nameRu);
+              } else if (m.kind === 'github') {
+                col = '#b88cff';
+                lbl = isEn ? '📦 Code Post (optional)' : '📦 Код-почта (бонус)';
               } else if (m.kind === 'burger') {
                 col = '#ff9f43';
                 lbl = isEn ? '🍔 Code Burger' : '🍔 Код-Бургер';
@@ -2487,6 +2523,7 @@
         bindPad('pad-right', 'right');
         bindClick('pad-horn', () => AudioEngine.horn());
         bindClick('btn-city-enter', enterMarker);
+        bindClick('btn-github-close', closeGithubLesson);
         bindClick('btn-burger-close', closeBurgerLesson);
         bindClick('btn-burger-lesson', () => {
           document.getElementById('burger-modal').classList.add('hidden');
@@ -2495,6 +2532,7 @@
         bindClick('btn-city-home', () => { AudioEngine.click(); showView('menu'); });
 
         document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !document.getElementById('github-modal').classList.contains('hidden')) { e.preventDefault(); closeGithubLesson(); return; }
           if (e.key === 'Escape' && !document.getElementById('burger-modal').classList.contains('hidden')) { e.preventDefault(); closeBurgerLesson(); return; }
           if (!running || PortalAdSDK.isAdActive()) return;
           const tag = document.activeElement ? document.activeElement.tagName : '';
@@ -2926,17 +2964,18 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx < DISTRICTS.length - 1) {
-            const nxt = DISTRICTS[State.distIdx + 1];
+            const nextIdx = State.distIdx === 5 ? 7 : State.distIdx + 1;
+            const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
-            const triggerMidgame = (d.level === 3 || d.level === 7);
-            sub = d.level === 7
+            const triggerMidgame = (d.level === 3 || d.level === 6);
+            sub = d.level === 6
               ? tr('winIsland', { next: nxtName })
               : tr('winNextDist', { name: distName, lvl: d.level + 1, next: nxtName });
             btns.push({
-              label: tr('nextLvlBtn', { lvl: d.level + 1, next: nxtName }),
+              label: tr('nextLvlBtn', { lvl: nxt.level, next: nxtName }),
               cls: 'btn-green',
               fn: () => {
-                const goNext = () => openBriefing(State.distIdx + 1, false);
+                const goNext = () => openBriefing(nextIdx, false);
                 if (triggerMidgame) PortalAdSDK.showMidgame(goNext);
                 else goNext();
               }
@@ -3453,6 +3492,7 @@
         };
       })();
 
+
       /* ==================== 15. GRAFFITI WALL MODE ==================== */
       const GraffitiWall = (() => {
         const PALETTE = ['#000000', '#ffffff', '#ff2a85', '#00f0ff', '#4cd137', '#ffd166', '#ff7b00', '#9d4edd', '#ff4757', '#38bdf8', '#ffd700'];
@@ -3872,6 +3912,7 @@
         };
       })();
 
+
       /* ==================== 16. iCode Phone (2 Clean Portal Tabs) ==================== */
       function renderPhoneTabs() {
         const tabs = document.getElementById('phone-tabs');
@@ -4183,6 +4224,7 @@
         const isEn = State.lang === 'en';
 
         DISTRICTS.forEach((d, idx) => {
+          if (idx === 6) return; // Reserved for a future chapter; preserve old save IDs.
           const unl = isDistUnlocked(idx);
           const cap = isDistCompleted(idx);
           const done = d.missions.filter(m => State.completedMissions.includes(m.id)).length;
@@ -4209,7 +4251,7 @@
               '<div class="dist-tags">' + d.tags.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
               artHtml +
               '<button type="button" class="arc-btn btn-sm ' + (cap ? 'btn-green' : unl ? (d.chapter === 'css' ? 'btn-cyan' : '') : 'btn-dark') + '" style="width:100%;" ' + (!unl ? 'disabled' : '') + '>' +
-                (!unl ? tr('passPrev') + (d.level - 1) : cap ? tr('replay') : tr('takeMissions')) +
+                (!unl ? tr('passPrev') + (idx === 7 ? 6 : d.level - 1) : cap ? tr('replay') : tr('takeMissions')) +
               '</button>' +
             '</div>';
 

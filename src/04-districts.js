@@ -665,7 +665,7 @@
         cards: [
           { tag: 'text-align', origEn: 'Text alignment', origRu: 'Выравнивание текста',
             whyEn: 'Aligns inline content inside a block: <strong>left</strong> is left, <strong>center</strong> is center, and <strong>right</strong> is right. The default depends on the writing direction.', 
-            whyRu: 'Выравнивает строчное содержимое внутри блока: <strong>left</strong> — слева, <strong>center</strong> — по центру, <strong>right</strong> — справа. Выравнивание по умолчанию зависит от направления письма.', ex: '<div style="text-align:center">Centered text</div>' },
+            whyRu: 'Выравнивает строчное содержимое внутри блока: <strong>left</strong> — слева, <strong>center</strong> — по центру, <strong>right</strong> — справа. Выравнивание по умолчанию зависит от направления письма.', ex: '<p style="text-align:center">Centered text</p>' },
           { tag: 'font-size', origEn: 'Font size', origRu: 'Размер шрифта',
             whyEn: 'Sets the font size. <strong>px</strong> means CSS pixels: a larger number produces larger text. CSS also supports units such as em and rem.',
             whyRu: 'Задаёт размер шрифта. <strong>px</strong> означает CSS-пиксели: чем больше число, тем крупнее текст. Бывают и другие единицы, например em и rem.', ex: '<span style="font-size:20px">Neon text</span>' },
@@ -747,7 +747,7 @@
             descEn:'Inside the body, add a header with “NEON CITY” as an h2, main content with “Hello!” as a paragraph, and a footer with “See you!” as a paragraph.',
             descRu:'В теле страницы создай верхнюю часть с заголовком h2 «NEON CITY», главное содержимое с абзацем «Привет!» и нижнюю часть с абзацем «До встречи!».',
             solEn:['<body>', '<header>', '<h2>', 'NEON CITY', '</h2>', '</header>', '<main>', '<p>', 'Hello!', '</p>', '</main>', '<footer>', '<p>', 'See you!', '</p>', '</footer>', '</body>'],
-            solRu:['<body>', '<header>', '<h2>', 'NEON CITY', '</h2>', '</header>', '<main>', '<p>', 'Привет!', '</p>', '</main>', '<footer>', '<p>', 'До встречи!', '</p>', '</footer>', '</body>'], dist:['<title>','</div>'] }
+            solRu:['<body>', '<header>', '<h2>', 'NEON CITY', '</h2>', '</header>', '<main>', '<p>', 'Привет!', '</p>', '</main>', '<footer>', '<p>', 'До встречи!', '</p>', '</footer>', '</body>'], dist:['<title>','</head>'] }
         ]
       };
 

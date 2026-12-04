@@ -124,6 +124,7 @@
 
       function isDistUnlocked(idx) {
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
+        if (idx === 7) return isDistCompleted(5);
         return isDistCompleted(idx - 1);
       }
 

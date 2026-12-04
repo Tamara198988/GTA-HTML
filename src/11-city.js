@@ -105,7 +105,8 @@
           { kind: 'dist', idx: 3, x: 960, y: 760, r: 44 },
           { kind: 'dist', idx: 4, x: 420, y: 1180, r: 44 },
           { kind: 'dist', idx: 5, x: 960, y: 1180, r: 44 },
-          { kind: 'dist', idx: 6, x: 690, y: 1520, r: 46 },
+          { kind: 'github', x: 1320, y: 420, r: 38 },
+          { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },
           { kind: 'dist', idx: 8, x: 2420, y: 420, r: 46 },
           { kind: 'dist', idx: 9, x: 1840, y: 1260, r: 46 },
@@ -352,6 +353,10 @@
             lbl.textContent = (unl ? '📍 ' : '🔒 ') + name + ' (' + (isEn ? 'Lv.' : 'Ур.') + d.level + ')';
             btn.textContent = unl ? tr('enterMissionBtn') : tr('locked');
             btn.disabled = !unl;
+          } else if (activeMarker.kind === 'github') {
+            lbl.textContent = isEn ? '📦 Code Post — optional GitHub stop' : '📦 Код-почта — бонус про GitHub';
+            btn.textContent = isEn ? '📦 Visit Code Post' : '📦 Зайти на код-почту';
+            btn.disabled = false;
           } else if (activeMarker.kind === 'burger') {
             lbl.textContent = isEn ? '🍔 Code Burger — learn HTML' : '🍔 Код-Бургер — узнай про теги';
             btn.textContent = isEn ? '🍔 Enter burger shop' : '🍔 Зайти в бургерную';
@@ -380,6 +385,9 @@
             saveState();
             AchievementSystem.checkAll();
             openBriefing(activeMarker.idx, false);
+          } else if (activeMarker.kind === 'github') {
+            AudioEngine.ok();
+            openGithubLesson();
           } else if (activeMarker.kind === 'burger') {
             AudioEngine.ok();
             openBurgerLesson();
@@ -393,6 +401,25 @@
             AudioEngine.ok();
             GarageCustoms.open();
           }
+        }
+
+        function openGithubLesson() {
+          const en = State.lang === 'en';
+          car.vx = 0; car.vy = 0;
+          OpenCityGame.pause();
+          document.getElementById('github-title').textContent = en ? '📦 Code Post: send your project to GitHub' : '📦 Код-почта: отправляем проект на GitHub';
+          document.getElementById('github-content').innerHTML = en
+            ? '<p>Welcome to Code Post! <strong>GitHub</strong> is a place where you can store your code online and share projects.</p><p>📦 A <strong>repository</strong> is like a labeled parcel for one project. It holds its files and their change history: HTML, CSS and images can travel together.</p><p>📝 Name the main page exactly <strong>index.html</strong> (lowercase, with the dot and no extra .txt). GitHub Pages looks for this entry page by default.</p><ol><li>Sign in to GitHub and create a new repository with a project name.</li><li>Open it and choose <strong>Add file → Upload files</strong>. Upload index.html and any CSS and images, keeping their folders and paths.</li><li>Choose <strong>Commit changes</strong> to save the files in the repository.</li><li>To publish, open <strong>Settings → Pages</strong>, select <strong>Deploy from a branch</strong>, choose the branch with your files (usually main) and / (root), then save. Wait for the site link.</li></ol><p>🔓 A public repository and its published site can be viewed by everyone. Never upload passwords or secret keys. Ask an adult for help creating an account.</p><p>🚗 This stop is optional: you can close it and continue across the bridge.</p>'
+            : '<p>Добро пожаловать на код-почту! <strong>GitHub</strong> — это место, где можно хранить код в интернете и делиться проектами.</p><p>📦 <strong>Репозиторий</strong> — как подписанная посылка для одного проекта. Внутри лежат файлы и история их изменений: HTML, CSS и картинки можно хранить вместе.</p><p>📝 Главную страницу назови точно <strong>index.html</strong>: маленькими буквами, с точкой и без лишнего .txt. GitHub Pages обычно ищет такую стартовую страницу.</p><ol><li>Войди на GitHub и создай новый репозиторий с названием проекта.</li><li>Открой его и выбери <strong>Add file → Upload files</strong>. Загрузи index.html и нужные CSS и картинки, сохраняя папки и пути к файлам.</li><li>Нажми <strong>Commit changes</strong>, чтобы сохранить файлы в репозитории.</li><li>Чтобы сайт открылся по ссылке, зайди в <strong>Settings → Pages</strong>, выбери <strong>Deploy from a branch</strong>, ветку с файлами (обычно main) и папку / (root), затем сохрани. Подожди, пока появится ссылка.</li></ol><p>🔓 Публичный репозиторий и опубликованный сайт доступны всем. Никогда не загружай пароли и секретные ключи. Попроси взрослого помочь с созданием аккаунта.</p><p>🚗 Остановка необязательная: можно закрыть её и продолжить путь по мосту.</p>';
+          document.getElementById('btn-github-close').textContent = en ? '🚗 Continue driving' : '🚗 Продолжить путь';
+          document.getElementById('github-modal').classList.remove('hidden');
+          document.getElementById('btn-github-close').focus();
+        }
+        function closeGithubLesson() {
+          const modal = document.getElementById('github-modal');
+          if (modal.classList.contains('hidden')) return;
+          modal.classList.add('hidden');
+          if (State.view === 'city') { OpenCityGame.resume(); document.getElementById('btn-city-enter').focus(); }
         }
 
         function openBurgerLesson() {
@@ -500,6 +527,9 @@
                 const cap = isDistCompleted(m.idx);
                 col = cap ? '#4cd137' : unl ? '#ffd166' : '#64748b';
                 lbl = (isEn ? 'Lv.' : 'Ур.') + d.level + ': ' + (isEn ? d.nameEn : d.nameRu);
+              } else if (m.kind === 'github') {
+                col = '#b88cff';
+                lbl = isEn ? '📦 Code Post (optional)' : '📦 Код-почта (бонус)';
               } else if (m.kind === 'burger') {
                 col = '#ff9f43';
                 lbl = isEn ? '🍔 Code Burger' : '🍔 Код-Бургер';
@@ -633,6 +663,7 @@
         bindPad('pad-right', 'right');
         bindClick('pad-horn', () => AudioEngine.horn());
         bindClick('btn-city-enter', enterMarker);
+        bindClick('btn-github-close', closeGithubLesson);
         bindClick('btn-burger-close', closeBurgerLesson);
         bindClick('btn-burger-lesson', () => {
           document.getElementById('burger-modal').classList.add('hidden');
@@ -641,6 +672,7 @@
         bindClick('btn-city-home', () => { AudioEngine.click(); showView('menu'); });
 
         document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !document.getElementById('github-modal').classList.contains('hidden')) { e.preventDefault(); closeGithubLesson(); return; }
           if (e.key === 'Escape' && !document.getElementById('burger-modal').classList.contains('hidden')) { e.preventDefault(); closeBurgerLesson(); return; }
           if (!running || PortalAdSDK.isAdActive()) return;
           const tag = document.activeElement ? document.activeElement.tagName : '';

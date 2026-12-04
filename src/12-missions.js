@@ -377,17 +377,18 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx < DISTRICTS.length - 1) {
-            const nxt = DISTRICTS[State.distIdx + 1];
+            const nextIdx = State.distIdx === 5 ? 7 : State.distIdx + 1;
+            const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
-            const triggerMidgame = (d.level === 3 || d.level === 7);
-            sub = d.level === 7
+            const triggerMidgame = (d.level === 3 || d.level === 6);
+            sub = d.level === 6
               ? tr('winIsland', { next: nxtName })
               : tr('winNextDist', { name: distName, lvl: d.level + 1, next: nxtName });
             btns.push({
-              label: tr('nextLvlBtn', { lvl: d.level + 1, next: nxtName }),
+              label: tr('nextLvlBtn', { lvl: nxt.level, next: nxtName }),
               cls: 'btn-green',
               fn: () => {
-                const goNext = () => openBriefing(State.distIdx + 1, false);
+                const goNext = () => openBriefing(nextIdx, false);
                 if (triggerMidgame) PortalAdSDK.showMidgame(goNext);
                 else goNext();
               }
