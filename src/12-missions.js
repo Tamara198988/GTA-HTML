@@ -20,6 +20,7 @@
           'th{border:2px solid #ffd166;padding:6px 8px;background:#1e1b4b;color:#ffd166;}' +
           'td{border:2px solid #00f0ff;padding:6px 8px;text-align:center;min-width:44px;min-height:28px;}' +
           'td:empty{background:rgba(255,42,133,0.16);}' +
+          (State.distIdx === 17 || State.distIdx === 18 ? 'div>span{background:#754b88;padding:4px;}' : '') +
           '<\/style><\/head><body>' + html + '<\/body><\/html>';
         iframeEl.onload = () => {
           const preview = iframeEl.contentDocument;
@@ -50,7 +51,7 @@
         const d = DISTRICTS[distIdx];
         const isEn = State.lang === 'en';
 
-        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : distIdx === 14 ? 4 : distIdx === 15 ? 5 : 0;
+        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : distIdx === 14 ? 4 : distIdx === 15 ? 5 : distIdx === 16 ? 6 : distIdx === 17 ? 7 : distIdx === 18 ? 8 : 0;
         document.getElementById('brief-pill').textContent = chapter2Level ? (isEn ? 'CHAPTER 2 • LEVEL ' : 'ГЛАВА 2 • УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
         document.getElementById('brief-title').textContent = (chapter2Level ? (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
         document.getElementById('brief-sub').textContent = (isEn ? d.islandEn : d.islandRu) + ' • ' + (isEn ? d.topicEn : d.topicRu);
@@ -382,7 +383,7 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx !== 10) {
-            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 14 : State.distIdx === 14 ? 15 : State.distIdx === 15 ? 7 : State.distIdx + 1;
+            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 14 : State.distIdx === 14 ? 15 : State.distIdx === 15 ? 16 : State.distIdx === 16 ? 17 : State.distIdx === 17 ? 18 : State.distIdx === 18 ? 7 : State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);

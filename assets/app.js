@@ -182,7 +182,7 @@
           btnCity: '🏎️ Drive in City',
           btnGraffiti: 'Graffiti Wall',
           btnGarage: '🔧 HTML Customs Garage',
-          m1Pill: '16 DISTRICTS • 73 MISSIONS',
+          m1Pill: '19 DISTRICTS • 86 MISSIONS',
           m1Title: '🗺️ HTML & CSS Chapters',
           m1Desc: 'Build real code from tiles step by step: 7 HTML districts + 4 CSS districts (colors, box model, Flexbox & animations)!',
           m1Btn: '▶ Continue Missions',
@@ -196,7 +196,7 @@
           m3Desc: 'High-speed HTML & CSS quiz! Outrun the Bug Patrol, keep your streak alive, and boost combo up to x4!',
           m3Rec: 'Record:',
           m3Btn: '▶ Bug Chase',
-          mapHeading: '🗺️ 16 Districts Map — NEON CODE CITY (Progressive)',
+          mapHeading: '🗺️ 19 Districts Map — NEON CODE CITY (Progressive)',
           wheelPill: 'Radio Wheel: R',
           ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE, TAGS & CASCADE',
           ch1Pill: '32 missions',
@@ -251,7 +251,7 @@
           winSub: 'Awesome coding in «{name}»!',
           winIsland: 'HTML Island cleared! The bridge is open. Visit the optional Code Post on the bridge to learn about GitHub, or keep driving.',
           winNextDist: 'District «{name}» cleared! Unlocked Level {lvl}: «{next}»!',
-          winAll: 'Congratulations! All 16 districts are complete! You are an HTML & CSS Legend 👑!',
+          winAll: 'Congratulations! All 19 districts are complete! You are an HTML & CSS Legend 👑!',
           nextMisBtn: '▶ Next Mission ({n}/{total})',
           nextLvlBtn: '🚀 Level {lvl}: {next}',
           backCityBtn: '🏎️ Back to 2D City',
@@ -333,7 +333,7 @@
           btnCity: '🏎️ Выехать в город',
           btnGraffiti: 'Стена граффити',
           btnGarage: '🔧 Гараж HTML Customs',
-          m1Pill: '16 РАЙОНОВ • 73 МИССИИ',
+          m1Pill: '19 РАЙОНОВ • 86 МИССИЙ',
           m1Title: '🗺️ Главы HTML & CSS',
           m1Desc: 'Собирай код из плиток по нарастающей: 7 районов HTML + 4 района CSS (цвета, рамки, Flexbox и анимации)!',
           m1Btn: '▶ Продолжить миссии',
@@ -347,7 +347,7 @@
           m3Desc: 'Блиц-квиз на скорость по HTML и CSS! Отрывайся от Баг-Патруля, держи серию и разгоняй комбо до x4!',
           m3Rec: 'Рекорд:',
           m3Btn: '▶ Погоня от багов',
-          mapHeading: '🗺️ Карта 16 районов NEON CODE CITY',
+          mapHeading: '🗺️ Карта 19 районов NEON CODE CITY',
           wheelPill: 'Колесо Радио: R',
           ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: ТЕГИ, СТРУКТУРА И КАСКАД',
           ch1Pill: '32 миссии',
@@ -402,7 +402,7 @@
           winSub: 'Отличная работа в районе «{name}»!',
           winIsland: 'Остров HTML пройден! Мост открыт. Загляни на необязательную код-почту на мосту, чтобы узнать о GitHub, или продолжай путь.',
           winNextDist: 'Район «{name}» пройден! Открыт Уровень {lvl}: «{next}»!',
-          winAll: 'Поздравляем! Все 16 районов пройдены! Ты — Легенда HTML & CSS 👑!',
+          winAll: 'Поздравляем! Все 19 районов пройдены! Ты — Легенда HTML & CSS 👑!',
           nextMisBtn: '▶ Следующая миссия ({n}/{total})',
           nextLvlBtn: '🚀 Уровень {lvl}: {next}',
           backCityBtn: '🏎️ Вернуться в 2D-город',
@@ -1456,6 +1456,91 @@
         solRu:['<div ','style="float: left;"','>','Груз','</div>','<p>','Причал','</p>'],
         dist:['style="float: right;"','</span>']
       });
+      DISTRICTS.push({
+        id:16, level:6, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
+        nameEn:'Cargo Sorting Pier', nameRu:'Причал смысловых контейнеров',
+        topicEn:'Meaningful page sections: section, article, aside and span',
+        topicRu:'Смысловые контейнеры: section, article, aside и span',
+        tags:'<section>, <article>, <aside>, <span>',
+        loreEn:'At the sorting pier, labels tell us what each cargo container carries. HTML elements can also tell the browser what kind of content they contain.',
+        loreRu:'На сортировочном причале у контейнеров есть понятные назначения. Так и смысловые теги помогают браузеру и человеку понять, что находится внутри.',
+        cards:[
+          {tag:'<section>',origEn:'Thematic section',origRu:'Раздел по одной теме',whyEn:'Like a large area sorting related cargo, section groups content on one theme, usually with a heading. It can contain articles and other elements; it is not required to be physically larger.',whyRu:'Как большой отсек для груза одной темы, section объединяет связанное содержимое — обычно с заголовком. Внутри могут быть статьи и другие элементы; размер на экране не обязан быть большим.',ex:'<section style="border:2px solid cyan;padding:6px"><b>📦 Раздел: новости порта</b><p>Статьи об одном событии</p></section>'},
+          {tag:'<article>',origEn:'Independent content',origRu:'Самостоятельный материал',whyEn:'Like a container that can travel on its own, article holds a self-contained item: a news story, blog post or product review. It may be inside a section or stand alone.',whyRu:'Как контейнер, который можно отправить отдельно, article содержит самостоятельный материал: новость, запись блога или отзыв. Он может находиться внутри section или отдельно.',ex:'<article style="border:2px solid #ffd166;padding:6px">🚢 Новость порта: корабль прибыл</article>'},
+          {tag:'<aside>',origEn:'Related extra information',origRu:'Дополнительная информация',whyEn:'Like a small side container, aside holds related supplementary content, such as a tip, sidebar or relevant advertisement. Its appearance and size are set with CSS.',whyRu:'Как отдельный контейнер сбоку, aside хранит дополнительную информацию по теме: подсказку, боковой блок или подходящую рекламу. Размер и положение задаются через CSS.',ex:'<aside style="border:2px solid #ff2a85;padding:6px">📌 Совет: проверь маршрут</aside>'},
+          {tag:'<div>',origEn:'General container',origRu:'Обычный контейнер',whyEn:'Use div to group content when no more meaningful structural element fits. Semantic elements express purpose, not importance to every visitor.',whyRu:'div пригодится для группировки, когда подходящего смыслового тега нет. Выбор смыслового тега зависит от назначения содержимого, а не от того, нужно ли оно каждому посетителю.',ex:'<div>📦 Обычный контейнер</div>'},
+          {tag:'<span>',origEn:'Inline label',origRu:'Строчная метка',whyEn:'span wraps a fragment inside text without starting a new block. It has no special meaning by itself; use it to style part of a sentence.',whyRu:'span похож на маленькую наклейку: оборачивает часть текста внутри строки, не создавая новый блок. Сам по себе не добавляет смысла; его удобно использовать для оформления отдельных слов.',ex:'<p>Груз: <span style="color:#ffd166">срочный</span> рейс</p>'}
+        ],
+        missions:[
+          {id:'ch2.semantic.section',reward:380,titleEn:'Chapter 2, level 6: A section',titleRu:'Глава 2, уровень 6: Раздел порта',descEn:'Create a thematic section with an h2 heading “Port news”.',descRu:'Создай тематический раздел с заголовком h2 «Новости порта».',
+           solEn:['<section>','<h2>','Port news','</h2>','</section>'],solRu:['<section>','<h2>','Новости порта','</h2>','</section>'],dist:['<aside>','</article>']},
+          {id:'ch2.semantic.article',reward:390,titleEn:'Chapter 2, level 6: A news story',titleRu:'Глава 2, уровень 6: Самостоятельная новость',descEn:'Create an independent article with an h2 heading “Ship arrived” and a paragraph “Cargo is here”.',descRu:'Создай самостоятельную новость с заголовком h2 «Корабль прибыл» и абзацем «Груз на месте».',
+           solEn:['<article>','<h2>','Ship arrived','</h2>','<p>','Cargo is here','</p>','</article>'],solRu:['<article>','<h2>','Корабль прибыл','</h2>','<p>','Груз на месте','</p>','</article>'],dist:['<section>','</aside>']},
+          {id:'ch2.semantic.aside',reward:400,titleEn:'Chapter 2, level 6: A side note',titleRu:'Глава 2, уровень 6: Подсказка сбоку',descEn:'Create a supplementary note containing the paragraph “Check the route”.',descRu:'Создай блок с дополнительной подсказкой и абзацем «Проверь маршрут».',
+           solEn:['<aside>','<p>','Check the route','</p>','</aside>'],solRu:['<aside>','<p>','Проверь маршрут','</p>','</aside>'],dist:['<article>','</section>']},
+          {id:'ch2.semantic.span',reward:410,titleEn:'Chapter 2, level 6: A label in a line',titleRu:'Глава 2, уровень 6: Наклейка в строке',descEn:'Create a paragraph “Cargo: urgent” and wrap only “urgent” in span.',descRu:'Создай абзац «Груз: срочный» и оберни только слово «срочный» в span.',
+           solEn:['<p>','Cargo: ','<span>','urgent','</span>','</p>'],solRu:['<p>','Груз: ','<span>','срочный','</span>','</p>'],dist:['<div>','</div>']},
+          {id:'ch2.semantic.span.color',reward:420,titleEn:'Chapter 2, level 6: Color the label',titleRu:'Глава 2, уровень 6: Цветная наклейка',descEn:'Create the paragraph “Cargo: urgent” and use span to make only “urgent” yellow.',descRu:'Создай абзац «Груз: срочный» и с помощью span сделай только слово «срочный» жёлтым.',
+           solEn:['<p>','Cargo: ','<span ','style="color: yellow;"','>','urgent','</span>','</p>'],solRu:['<p>','Груз: ','<span ','style="color: yellow;"','>','срочный','</span>','</p>'],dist:['style="background-color: yellow;"','</div>']},
+          {id:'ch2.semantic.nested',reward:430,titleEn:'Chapter 2, level 6: Sort cargo',titleRu:'Глава 2, уровень 6: Раздел и статья',descEn:'Create a thematic section with an h2 “News” and an independent article containing the paragraph “Ship arrived”.',descRu:'Создай тематический раздел с заголовком h2 «Новости» и самостоятельной статьёй с абзацем «Корабль прибыл».',
+           solEn:['<section>','<h2>','News','</h2>','<article>','<p>','Ship arrived','</p>','</article>','</section>'],solRu:['<section>','<h2>','Новости','</h2>','<article>','<p>','Корабль прибыл','</p>','</article>','</section>'],dist:['<aside>','</div>']}
+        ]
+      });
+      const flexPractice = [
+        ['start','к началу главной оси','at the start of the main axis','flex-start'],
+        ['center','по центру главной оси','at the center of the main axis','center'],
+        ['end','к концу главной оси','at the end of the main axis','flex-end']
+      ];
+      DISTRICTS.push({
+        id:17, level:7, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
+        nameEn:'Flex Loading Deck', nameRu:'Палуба Flex-контейнеров',
+        topicEn:'Flex containers and main-axis alignment', topicRu:'Flex-контейнеры и выравнивание по главной оси',
+        tags:'display: flex, justify-content, flex-start, center, flex-end',
+        loreEn:'On the loading deck, line cargo up in a row and move the group to the start, center or end of the main axis.',
+        loreRu:'На погрузочной палубе выстроим грузы в ряд и передвинем группу к началу, центру или концу главной оси.',
+        cards:[
+          {tag:'display: flex',origEn:'Flex container',origRu:'Flex-контейнер',whyEn:'Set display: flex on the parent container. Its direct children become flex items; by default they are arranged in a row along the main axis.',whyRu:'Задай display: flex родительскому контейнеру. Его непосредственные дочерние элементы станут flex-элементами и по умолчанию выстроятся в ряд вдоль главной оси.',ex:'<div style="display:flex;gap:5px"><span style="background:#a44177;padding:6px">📦 1</span><span style="background:#386a96;padding:6px">📦 2</span></div>'},
+          {tag:'justify-content',origEn:'Main-axis alignment',origRu:'Выравнивание по главной оси',whyEn:'justify-content distributes free space along the main axis. Its direction depends on flex-direction and the writing direction: the start is not always the left edge.',whyRu:'justify-content распределяет свободное место вдоль главной оси. Направление оси зависит от flex-direction и направления письма: начало не всегда слева.',ex:'<span>начало ← главная ось → конец</span>'},
+          {tag:'flex-start',origEn:'Start',origRu:'В начале оси',whyEn:'Items are packed at the start of the main axis. The default value is normal, which usually behaves like start in flex layout.',whyRu:'Элементы прижимаются к началу главной оси. Значение по умолчанию normal в обычной flex-разметке обычно ведёт себя как начало оси.',ex:'<div style="display:flex;justify-content:flex-start;background:#1d2b45"><span>📦 📦</span></div>'},
+          {tag:'center',origEn:'Center',origRu:'По центру',whyEn:'Items are packed at the center of the main axis.',whyRu:'Элементы собираются по центру главной оси.',ex:'<div style="display:flex;justify-content:center;background:#1d2b45"><span>📦 📦</span></div>'},
+          {tag:'flex-end',origEn:'End',origRu:'В конце оси',whyEn:'Items are packed at the end of the main axis.',whyRu:'Элементы прижимаются к концу главной оси.',ex:'<div style="display:flex;justify-content:flex-end;background:#1d2b45"><span>📦 📦</span></div>'}
+        ],
+        missions:[
+          {id:'ch2.flex.display',reward:440,titleEn:'Chapter 2, level 7: Line up cargo',titleRu:'Глава 2, уровень 7: Грузы в ряд',descEn:'Create a div containing two span elements “A” and “B”. Make the parent a flex container.',descRu:'Создай div с двумя span «А» и «Б». Сделай родительский div flex-контейнером.',
+           solEn:['<div ','style="display: flex;"','>','<span>','A','</span>','<span>','B','</span>','</div>'],solRu:['<div ','style="display: flex;"','>','<span>','А','</span>','<span>','Б','</span>','</div>'],dist:['style="display: block;"','</p>']},
+          ...flexPractice.map(([id,ru,en,value],i)=>({
+            id:'ch2.flex.'+id,reward:450+i*10,
+            titleEn:'Chapter 2, level 7: '+en,titleRu:'Глава 2, уровень 7: '+ru,
+            descEn:'Create a flex div containing two span elements “A” and “B”. Align the items '+en+'.',
+            descRu:'Создай flex-контейнер div с двумя span «А» и «Б». Выровняй элементы '+ru+'.',
+            solEn:['<div ','style="display: flex; justify-content: '+value+';"','>','<span>','A','</span>','<span>','B','</span>','</div>'],
+            solRu:['<div ','style="display: flex; justify-content: '+value+';"','>','<span>','А','</span>','<span>','Б','</span>','</div>'],
+            dist:['style="display: block;"','</p>']
+          }))
+        ]
+      });
+      DISTRICTS.push({
+        id:18, level:8, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
+        nameEn:'Flex Cargo Yard', nameRu:'Склад гибкой погрузки',
+        topicEn:'Flex wrapping and space distribution', topicRu:'Перенос flex-элементов и распределение промежутков',
+        tags:'flex-wrap: wrap, justify-content: space-between, space-around',
+        loreEn:'When cargo does not fit on one row, allow it onto another. Then try two ways to distribute spare space.',
+        loreRu:'Если грузы не помещаются в один ряд, разрешим перенос на следующий. Затем распределим свободное место двумя способами.',
+        cards:[
+          {tag:'flex-wrap: wrap',origEn:'Wrap items',origRu:'Перенос элементов',whyEn:'On a flex container, wrap allows items to form another line when they do not fit. The default nowrap keeps a single flex line; items may shrink or overflow.',whyRu:'У flex-контейнера wrap разрешает перенос элементов на новую строку, если они не помещаются. По умолчанию nowrap оставляет одну flex-строку: элементы могут сжиматься или выходить за край.',ex:'<div style="display:flex;flex-wrap:wrap;width:120px;gap:4px"><span style="background:#a44177;padding:5px">Груз 1</span><span style="background:#386a96;padding:5px">Груз 2</span><span style="background:#638549;padding:5px">Груз 3</span></div>'},
+          {tag:'space-between',origEn:'Space between',origRu:'Промежутки между элементами',whyEn:'Distributes available free space evenly between items. With multiple items, the first and last sit at the axis edges when there is free space.',whyRu:'Распределяет свободное место равными промежутками между элементами. Если элементов несколько и есть свободное место, первый и последний стоят у краёв оси.',ex:'<div style="display:flex;justify-content:space-between;background:#1d2b45"><span>📦</span><span>📦</span><span>📦</span></div>'},
+          {tag:'space-around',origEn:'Space around',origRu:'Промежутки вокруг элементов',whyEn:'Distributes free space around items. For equal-sized surrounding spaces, gaps between neighboring items are twice the edge spaces.',whyRu:'Распределяет свободное место вокруг элементов: промежуток между соседями получается вдвое больше отступа у каждого края.',ex:'<div style="display:flex;justify-content:space-around;background:#1d2b45"><span>📦</span><span>📦</span><span>📦</span></div>'},
+          {tag:'Свободное место',origEn:'Free space',origRu:'Почему иногда разницы не видно',whyEn:'Space distribution is visible only when the container has free space on the main axis. Each wrapped flex line is distributed separately.',whyRu:'Распределение заметно, когда вдоль главной оси осталось свободное место. Если элементов несколько строк, свободное место распределяется в каждой строке отдельно.',ex:'<span>📦 ← свободное место → 📦</span>'}
+        ],
+        missions:[
+          {id:'ch2.wrap.wrap',reward:480,titleEn:'Chapter 2, level 8: Wrap cargo',titleRu:'Глава 2, уровень 8: Перенос грузов',descEn:'Create a 120px-wide flex div with three spans: “Cargo 1”, “Cargo 2” and “Cargo 3”. Allow the items to wrap.',descRu:'Создай flex-контейнер div шириной 120px с тремя span: «Груз 1», «Груз 2», «Груз 3». Разреши перенос элементов.',
+           solEn:['<div ','style="display: flex; width: 120px; flex-wrap: wrap;"','>','<span>','Cargo 1','</span>','<span>','Cargo 2','</span>','<span>','Cargo 3','</span>','</div>'],solRu:['<div ','style="display: flex; width: 120px; flex-wrap: wrap;"','>','<span>','Груз 1','</span>','<span>','Груз 2','</span>','<span>','Груз 3','</span>','</div>'],dist:['style="display: flex; flex-wrap: nowrap;"','</p>']},
+          {id:'ch2.wrap.between',reward:490,titleEn:'Chapter 2, level 8: Between cargo',titleRu:'Глава 2, уровень 8: Между грузами',descEn:'Create a 180px-wide flex div with spans “A”, “B”, “C”. Distribute free space equally between them.',descRu:'Создай flex-контейнер div шириной 180px со span «А», «Б», «В». Равномерно распредели свободное место между ними.',
+           solEn:['<div ','style="display: flex; width: 180px; justify-content: space-between;"','>','<span>','A','</span>','<span>','B','</span>','<span>','C','</span>','</div>'],solRu:['<div ','style="display: flex; width: 180px; justify-content: space-between;"','>','<span>','А','</span>','<span>','Б','</span>','<span>','В','</span>','</div>'],dist:['style="justify-content: space-around;"','</p>']},
+          {id:'ch2.wrap.around',reward:500,titleEn:'Chapter 2, level 8: Around cargo',titleRu:'Глава 2, уровень 8: Вокруг грузов',descEn:'Create a 180px-wide flex div with spans “A”, “B”, “C”. Distribute free space around the items.',descRu:'Создай flex-контейнер div шириной 180px со span «А», «Б», «В». Распредели свободное место вокруг элементов.',
+           solEn:['<div ','style="display: flex; width: 180px; justify-content: space-around;"','>','<span>','A','</span>','<span>','B','</span>','<span>','C','</span>','</div>'],solRu:['<div ','style="display: flex; width: 180px; justify-content: space-around;"','>','<span>','А','</span>','<span>','Б','</span>','<span>','В','</span>','</div>'],dist:['style="justify-content: space-between;"','</p>']}
+        ]
+      });
 
 
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
@@ -1687,8 +1772,11 @@
         if (idx === 12) return firstChapterWrittenComplete() && isDistCompleted(11);
         if (idx === 14) return firstChapterWrittenComplete() && isDistCompleted(12);
         if (idx === 15) return firstChapterWrittenComplete() && isDistCompleted(14);
+        if (idx === 16) return firstChapterWrittenComplete() && isDistCompleted(15);
+        if (idx === 17) return firstChapterWrittenComplete() && isDistCompleted(16);
+        if (idx === 18) return firstChapterWrittenComplete() && isDistCompleted(17);
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
-        if (idx === 7) return isDistCompleted(15);
+        if (idx === 7) return isDistCompleted(18);
         return isDistCompleted(idx - 1);
       }
 
@@ -2007,7 +2095,7 @@
           { id: 'first_step', titleEn: 'First Step', titleRu: 'Первый шаг', descEn: 'Completed District 1 (Palm Beach)!', descRu: 'Пройден 1-й район (Пальмовый Пляж)!', reward: 250, svg: badgeSvg('#ff2a85', '#ffd166', '<text x="70" y="84" text-anchor="middle" font-size="48">🌴</text>'), check: () => isDistCompleted(0) },
           { id: 'html_master', titleEn: 'HTML Master (Stage 1)', titleRu: 'Мастер HTML (Этап 1)', descEn: 'Completed all 7 districts of HTML Island!', descRu: 'Пройдены все 7 районов Острова HTML!', reward: 500, svg: badgeSvg('#00f0ff', '#1d4ed8', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#ffd166">&lt;HTML&gt;</text>'), check: () => [0,1,2,3,4,5,6].every(i => isDistCompleted(i)) },
           { id: 'css_designer', titleEn: 'Neon-City Designer', titleRu: 'Дизайнер Неон-Сити', descEn: 'Completed District 8 (Palette District CSS)!', descRu: 'Пройден первый район CSS (Район Палитры)!', reward: 300, svg: badgeSvg('#9d4edd', '#ff2a85', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="24" fill="#00f0ff">{CSS}</text>'), check: () => isDistCompleted(7) },
-          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 16 districts!', descRu: 'Пройдены все 16 районов!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
+          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 19 districts!', descRu: 'Пройдены все 19 районов!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
           { id: 'millionaire', titleEn: 'Millionaire', titleRu: 'Миллионер', descEn: 'Accumulated $10,000 in game cash!', descRu: 'Накоплено $10,000 игрового кэша!', reward: 500, svg: badgeSvg('#4cd137', '#065f46', '<text x="70" y="85" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="48" fill="#ffd700">$</text>'), check: () => State.cash >= 10000 },
           { id: 'garage_king', titleEn: 'Garage King', titleRu: 'Король гаража', descEn: 'Bought all paints and neon underglows in HTML Customs!', descRu: 'Куплены все раскраски кузова и неон в HTML Customs!', reward: 500, svg: badgeSvg('#ffd166', '#ff2a85', '<text x="70" y="84" text-anchor="middle" font-size="48">🏎️</text>'), check: () => ['color:#ff2a85','color:#00f0ff','color:#4cd137','color:#9d4edd','color:#f59e0b','underglow:#00f0ff','underglow:#ff2a85','underglow:#4cd137','underglow:#ffd700'].every(t => State.garage.owned.includes(t)) },
           { id: 'five_stars', titleEn: 'Five Stars', titleRu: 'Пять звёзд', descEn: 'Reached the maximum ★★★★★ rating!', descRu: 'Получен максимальный рейтинг ★★★★★!', reward: 350, svg: badgeSvg('#1e1b4b', '#7c3aed', '<text x="70" y="84" text-anchor="middle" font-size="48">⭐</text>'), check: () => getStarsCount() >= 5 },
@@ -2198,6 +2286,9 @@
           { kind: 'dist', idx: 12, x: 2130, y: 1260, r: 42 },
           { kind: 'dist', idx: 14, x: 2420, y: 840, r: 42 },
           { kind: 'dist', idx: 15, x: 2420, y: 1030, r: 42 },
+          { kind: 'dist', idx: 16, x: 1840, y: 1180, r: 42 },
+          { kind: 'dist', idx: 17, x: 2130, y: 1180, r: 42 },
+          { kind: 'dist', idx: 18, x: 2130, y: 550, r: 42 },
           { kind: 'github', x: 1320, y: 420, r: 38 },
           { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },
@@ -2849,6 +2940,7 @@
           'th{border:2px solid #ffd166;padding:6px 8px;background:#1e1b4b;color:#ffd166;}' +
           'td{border:2px solid #00f0ff;padding:6px 8px;text-align:center;min-width:44px;min-height:28px;}' +
           'td:empty{background:rgba(255,42,133,0.16);}' +
+          (State.distIdx === 17 || State.distIdx === 18 ? 'div>span{background:#754b88;padding:4px;}' : '') +
           '<\/style><\/head><body>' + html + '<\/body><\/html>';
         iframeEl.onload = () => {
           const preview = iframeEl.contentDocument;
@@ -2879,7 +2971,7 @@
         const d = DISTRICTS[distIdx];
         const isEn = State.lang === 'en';
 
-        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : distIdx === 14 ? 4 : distIdx === 15 ? 5 : 0;
+        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : distIdx === 14 ? 4 : distIdx === 15 ? 5 : distIdx === 16 ? 6 : distIdx === 17 ? 7 : distIdx === 18 ? 8 : 0;
         document.getElementById('brief-pill').textContent = chapter2Level ? (isEn ? 'CHAPTER 2 • LEVEL ' : 'ГЛАВА 2 • УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
         document.getElementById('brief-title').textContent = (chapter2Level ? (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
         document.getElementById('brief-sub').textContent = (isEn ? d.islandEn : d.islandRu) + ' • ' + (isEn ? d.topicEn : d.topicRu);
@@ -3211,7 +3303,7 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx !== 10) {
-            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 14 : State.distIdx === 14 ? 15 : State.distIdx === 15 ? 7 : State.distIdx + 1;
+            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 14 : State.distIdx === 14 ? 15 : State.distIdx === 15 ? 16 : State.distIdx === 16 ? 17 : State.distIdx === 17 ? 18 : State.distIdx === 18 ? 7 : State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);
@@ -4504,7 +4596,7 @@
               '<div class="dist-tags">' + d.tags.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
               artHtml +
               '<button type="button" class="arc-btn btn-sm ' + (cap ? 'btn-green' : unl ? (d.chapter === 'css' ? 'btn-cyan' : '') : 'btn-dark') + '" style="width:100%;" ' + (!unl ? 'disabled' : '') + '>' +
-                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : (idx === 11 || idx === 12 || idx === 14 || idx === 15 || idx === 7) ? (isEn ? '🔒 COMPLETE THE PREVIOUS LEVEL' : '🔒 ПРОЙДИ ПРЕДЫДУЩИЙ УРОВЕНЬ') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
+                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : (d.chapter === 'borders' || idx === 7) ? (isEn ? '🔒 COMPLETE THE PREVIOUS LEVEL' : '🔒 ПРОЙДИ ПРЕДЫДУЩИЙ УРОВЕНЬ') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
               '</button>' +
             '</div>';
 
@@ -4803,7 +4895,7 @@
 
           bindClick('btn-mode-missions', () => {
             AudioEngine.click();
-            let idx = [0,1,2,3,4,5,13,6,11,12,14,15,7,8,9,10].find(i => isDistUnlocked(i) && !isDistCompleted(i));
+            let idx = [0,1,2,3,4,5,13,6,11,12,14,15,16,17,18,7,8,9,10].find(i => isDistUnlocked(i) && !isDistCompleted(i));
             if (idx === undefined) idx = -1;
             if (idx < 0) idx = 0;
             openBriefing(idx, false);

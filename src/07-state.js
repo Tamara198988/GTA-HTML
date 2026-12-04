@@ -132,8 +132,11 @@
         if (idx === 12) return firstChapterWrittenComplete() && isDistCompleted(11);
         if (idx === 14) return firstChapterWrittenComplete() && isDistCompleted(12);
         if (idx === 15) return firstChapterWrittenComplete() && isDistCompleted(14);
+        if (idx === 16) return firstChapterWrittenComplete() && isDistCompleted(15);
+        if (idx === 17) return firstChapterWrittenComplete() && isDistCompleted(16);
+        if (idx === 18) return firstChapterWrittenComplete() && isDistCompleted(17);
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
-        if (idx === 7) return isDistCompleted(15);
+        if (idx === 7) return isDistCompleted(18);
         return isDistCompleted(idx - 1);
       }
 
