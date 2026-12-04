@@ -55,6 +55,20 @@
           bindClick('btn-mode-chase', () => { AudioEngine.click(); startChase(); });
 
           bindClick('btn-brief-map', () => { AudioEngine.click(); showView('menu'); });
+          bindClick('btn-css-intro', () => {
+            const en = State.lang === 'en';
+            document.getElementById('css-intro-title').textContent = en ? 'What is CSS?' : 'Что такое CSS?';
+            document.getElementById('css-intro-content').innerHTML = en
+              ? '<p><strong>CSS</strong> means Cascading Style Sheets. HTML creates the content; CSS dresses it up with colors, sizes and borders.</p><p>A style rule has a selector such as <code>h2</code>, then curly braces <code>{ }</code>. Inside, a property and value are separated by <code>:</code>, and declarations by <code>;</code>.</p><p>In this lesson CSS goes inside the HTML <code>&lt;style&gt;</code> tag. A rule can style all headings matching its selector. CSS can also live in a separate .css file.</p>'
+              : '<p><strong>CSS</strong> (Cascading Style Sheets) — каскадные таблицы стилей. HTML создаёт содержимое страницы, а CSS помогает оформить его: выбрать цвета, размеры и рамки.</p><p>У CSS-правила есть селектор, например <code>h2</code>: он выбирает заголовки. Затем идут фигурные скобки <code>{ }</code>. Внутри двоеточие <code>:</code> отделяет свойство от значения, а точка с запятой <code>;</code> разделяет правила.</p><p>В этом уроке CSS находится внутри HTML-тега <code>&lt;style&gt;</code>. Одно правило может оформить все подходящие заголовки. CSS также можно хранить в отдельном файле .css.</p>';
+            document.getElementById('btn-css-intro-close').textContent = en ? 'Got it!' : 'Понятно!';
+            document.getElementById('css-intro-modal').classList.remove('hidden');
+            document.getElementById('btn-css-intro-close').focus();
+          });
+          bindClick('btn-css-intro-close', () => {
+            document.getElementById('css-intro-modal').classList.add('hidden');
+            document.getElementById('btn-css-intro').focus();
+          });
           bindClick('btn-brief-city', () => { AudioEngine.click(); OpenCityGame.open(State.distIdx); });
           bindClick('btn-brief-start', () => {
             AudioEngine.click();

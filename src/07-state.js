@@ -17,6 +17,7 @@
         cash: 0,
         completedMissions: [],
         legacyUnlockedThrough: 0,
+        manualCompletedMissions: [],
         completedBugs: [],
         chaseBest: 0,
         unlockedAchievements: [],
@@ -64,6 +65,7 @@
           if (d.lang === 'en' || d.lang === 'ru') State.lang = d.lang;
           if (typeof d.cash === 'number') State.cash = d.cash;
           if (Array.isArray(d.completedMissions)) State.completedMissions = d.completedMissions;
+          if (Array.isArray(d.manualCompletedMissions)) State.manualCompletedMissions = d.manualCompletedMissions.filter(id => typeof id === 'string');
           if (d.districtOrderVersion === 2) {
             State.legacyUnlockedThrough = Math.max(0, Math.min(10, Number(d.legacyUnlockedThrough) || 0));
           } else {
@@ -96,6 +98,7 @@
             lang: State.lang,
             cash: State.cash,
             completedMissions: State.completedMissions,
+            manualCompletedMissions: State.manualCompletedMissions,
             districtOrderVersion: 2,
             legacyUnlockedThrough: State.legacyUnlockedThrough,
             completedBugs: State.completedBugs,
@@ -123,9 +126,14 @@
       }
 
       function isDistUnlocked(idx) {
+        if (idx === 6) return firstChapterWrittenComplete();
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
-        if (idx === 7) return isDistCompleted(5);
+        if (idx === 7) return isDistCompleted(6);
         return isDistCompleted(idx - 1);
+      }
+
+      function firstChapterWrittenComplete() {
+        return DISTRICTS.slice(0, 6).every(d => d.missions.every(m => State.manualCompletedMissions.includes(m.id)));
       }
 
       function getCapturedCount() {

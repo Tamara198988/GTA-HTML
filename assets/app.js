@@ -182,7 +182,7 @@
           btnCity: '🏎️ Drive in City',
           btnGraffiti: 'Graffiti Wall',
           btnGarage: '🔧 HTML Customs Garage',
-          m1Pill: '11 DISTRICTS • 39 MISSIONS',
+          m1Pill: '11 DISTRICTS • 46 MISSIONS',
           m1Title: '🗺️ HTML & CSS Chapters',
           m1Desc: 'Build real code from tiles step by step: 7 HTML districts + 4 CSS districts (colors, box model, Flexbox & animations)!',
           m1Btn: '▶ Continue Missions',
@@ -200,8 +200,8 @@
           wheelPill: 'Radio Wheel: R',
           ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE & TAGS (LEVELS 1–6)',
           ch1Pill: '24 missions',
-          ch2Title: '🌉 NEON-CITY CSS — CHAPTER 2: STYLES, FLEXBOX & ANIMATIONS (LEVELS 8–11)',
-          ch2Pill: '12 missions • Unlocks after Level 6',
+          ch2Title: '🌉 NEON-CITY CSS — CHAPTER 3: STYLES, FLEXBOX & ANIMATIONS (LEVELS 8–11)',
+          ch2Pill: '12 missions • Unlocks after the border workshop',
           resetBtn: '🗑️ Reset Progress',
           resetSure: '⚠️ Are you sure? Click again',
           resetDone: 'Progress cleared — ready for a fresh start!',
@@ -225,7 +225,7 @@
           padGas: 'GAS ▲',
           cityLeg1: '🟡/🟢 <b>District Markers</b> (HTML & CSS) • 🟣 <b>Graffiti Walls</b> • 🔵 <b>HTML Customs Garage</b>',
           cityLeg2: '🌉 Two eastbound bridges lead to <b>Neon-City CSS</b> (Levels 8–11)',
-          gateClosed: '🚧 Bridge to Neon-City CSS is closed! Complete Level 6 first.',
+          gateClosed: '🚧 Complete every Chapter 1 mission in writing mode to open the bridge.',
           enterMissionBtn: '🚀 ENTER MISSION (ENTER)',
           enterGraffitiBtn: '🎨 SPRAY WALL (ENTER)',
           enterGarageBtn: '🔧 ENTER GARAGE (ENTER)',
@@ -333,7 +333,7 @@
           btnCity: '🏎️ Выехать в город',
           btnGraffiti: 'Стена граффити',
           btnGarage: '🔧 Гараж HTML Customs',
-          m1Pill: '11 РАЙОНОВ • 39 МИССИЙ',
+          m1Pill: '11 РАЙОНОВ • 46 МИССИЙ',
           m1Title: '🗺️ Главы HTML & CSS',
           m1Desc: 'Собирай код из плиток по нарастающей: 7 районов HTML + 4 района CSS (цвета, рамки, Flexbox и анимации)!',
           m1Btn: '▶ Продолжить миссии',
@@ -351,8 +351,8 @@
           wheelPill: 'Колесо Радио: R',
           ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: СТРУКТУРА И ТЕГИ (УРОВНИ 1–6)',
           ch1Pill: '24 миссии',
-          ch2Title: '🌉 НЕОН-СИТИ CSS — ГЛАВА 2: СТИЛИ, FLEXBOX И АНИМАЦИИ (УРОВНИ 8–11)',
-          ch2Pill: '12 миссий • Открывается после Уровня 6',
+          ch2Title: '🌉 НЕОН-СИТИ CSS — ГЛАВА 3: СТИЛИ, FLEXBOX И АНИМАЦИИ (УРОВНИ 8–11)',
+          ch2Pill: '12 миссий • Открывается после мастерской рамок',
           resetBtn: '🗑️ Сбросить прогресс',
           resetSure: '⚠️ Точно сбросить? Нажми ещё раз',
           resetDone: 'Прогресс сброшен — можно начинать заново!',
@@ -376,7 +376,7 @@
           padGas: 'ГАЗ ▲',
           cityLeg1: '🟡/🟢 <b>Маркеры районов</b> (HTML и CSS) • 🟣 <b>Стены граффити</b> • 🔵 <b>Гараж HTML Customs</b>',
           cityLeg2: '🌉 Два моста на восток ведут в <b>Неон-Сити CSS</b> (Уровни 8–11)',
-          gateClosed: '🚧 Мост в Неон-Сити CSS закрыт! Сначала пройди уровень 6.',
+          gateClosed: '🚧 Мост откроется, когда все задания главы 1 будут выполнены ручным вводом.',
           enterMissionBtn: '🚀 ВОЙТИ В МИССИЮ (ENTER)',
           enterGraffitiBtn: '🎨 РИСОВАТЬ (ENTER)',
           enterGarageBtn: '🔧 В ГАРАЖ (ENTER)',
@@ -1244,6 +1244,51 @@
         ex: '<p>Star: <span style="color:#ffd166">LEGEND</span></p>'
       });
 
+      // Chapter 2 starts with border design; the former level remains above for later reuse.
+      const borderPractice = [
+        ['top', 'верхнюю', 'top', 'solid'], ['right', 'правую', 'right', 'solid'],
+        ['bottom', 'нижнюю', 'bottom', 'solid'], ['left', 'левую', 'left', 'solid'],
+        ['solid', 'сплошную', '', 'solid'], ['dashed', 'пунктирную', '', 'dashed'],
+        ['dotted', 'точечную', '', 'dotted'], ['double', 'двойную', '', 'double'],
+        ['groove', 'объёмную с канавкой', '', 'groove'], ['inset', 'вдавленную', '', 'inset']
+      ];
+      DISTRICTS[6] = {
+        id: 6, level: 7, chapter: 'borders',
+        islandEn: 'Chapter 2', islandRu: 'Глава 2',
+        nameEn: 'Border Workshop', nameRu: 'Мастерская рамок',
+        topicEn: 'CSS borders: four sides and six line styles',
+        topicRu: 'CSS: четыре стороны рамки и шесть видов линий',
+        tags: 'border-top, border-right, border-bottom, border-left',
+        loreEn: 'Welcome to the border workshop! First open “What is CSS?”, then practise designing each side and line style.',
+        loreRu: 'Добро пожаловать в мастерскую рамок! Сначала открой окно «Что такое CSS?», затем потренируйся оформлять стороны и виды линий.',
+        cards: [
+          {tag:'border-top · right · bottom · left', origEn:'Four sides', origRu:'Четыре стороны',
+           whyEn:'Top is above, right is on the right, bottom is below and left is on the left. Each side can have its own border.',
+           whyRu:'Top — сверху, right — справа, bottom — снизу, left — слева. Каждой стороне можно задать свою рамку.',
+           ex:'<span style="display:inline-block;padding:12px;border-top:3px solid #4cd137;border-right:3px solid #9d4edd;border-bottom:3px solid #ff2a85;border-left:3px solid #00f0ff">TOP / RIGHT / BOTTOM / LEFT</span>'},
+          {tag:'3px solid blue', origEn:'Width, style, color', origRu:'Толщина, вид и цвет',
+           whyEn:'3px is the width, solid is the line style, blue is the color. A colon separates a property from its value; a semicolon ends the declaration.',
+           whyRu:'3px — толщина, solid — вид линии, blue — цвет. Двоеточие отделяет свойство от значения, точка с запятой завершает правило.',
+           ex:'<span style="border:3px solid blue;padding:4px">3px solid blue</span>'},
+          ...[['solid','сплошная'],['dashed','пунктирная'],['dotted','точечная'],['double','двойная'],['groove','канавка'],['inset','вдавленная']].map(([style, ru]) => ({
+            tag:style, origEn:style, origRu:ru, whyEn:'Border line style: ' + style + '.', whyRu:'Вид линии рамки: ' + ru + '.',
+            ex:'<span style="display:inline-block;padding:8px;border:5px ' + style + ' #ff74b2">' + style + '</span>'
+          }))
+        ],
+        missions: borderPractice.map(([key, ru, side, style], i) => {
+          const property = side ? 'border-' + side : 'border';
+          return { id:'ch2.border.' + key, reward:180 + i * 10,
+            titleEn:'Chapter 2, task ' + (i + 1) + ': ' + key + ' border',
+            titleRu:'Глава 2, задание ' + (i + 1) + ': ' + ru + ' граница',
+            descEn:'Create an h2 heading “NEON” and add a 4px blue ' + (side || style) + ' border using a style rule.',
+            descRu:'Создай заголовок h2 «NEON» и задай ему ' + ru + ' границу: толщина 4px, цвет blue' + (side ? ', линия сплошная' : '') + '. Используй правило в style.',
+            solEn:['<style>', 'h2', ' { ', property, ': ', '4px ', style, ' blue', '; ', '}', '</style>', '<h2>', 'NEON', '</h2>'],
+            solRu:['<style>', 'h2', ' { ', property, ': ', '4px ', style, ' blue', '; ', '}', '</style>', '<h2>', 'NEON', '</h2>'],
+            dist:[side ? 'border-' + (side === 'left' ? 'right' : 'left') : 'border-top', style === 'dashed' ? 'solid' : 'dashed']
+          };
+        })
+      };
+
 
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
       const BUG_TASKS = [
@@ -1358,6 +1403,7 @@
         cash: 0,
         completedMissions: [],
         legacyUnlockedThrough: 0,
+        manualCompletedMissions: [],
         completedBugs: [],
         chaseBest: 0,
         unlockedAchievements: [],
@@ -1405,6 +1451,7 @@
           if (d.lang === 'en' || d.lang === 'ru') State.lang = d.lang;
           if (typeof d.cash === 'number') State.cash = d.cash;
           if (Array.isArray(d.completedMissions)) State.completedMissions = d.completedMissions;
+          if (Array.isArray(d.manualCompletedMissions)) State.manualCompletedMissions = d.manualCompletedMissions.filter(id => typeof id === 'string');
           if (d.districtOrderVersion === 2) {
             State.legacyUnlockedThrough = Math.max(0, Math.min(10, Number(d.legacyUnlockedThrough) || 0));
           } else {
@@ -1437,6 +1484,7 @@
             lang: State.lang,
             cash: State.cash,
             completedMissions: State.completedMissions,
+            manualCompletedMissions: State.manualCompletedMissions,
             districtOrderVersion: 2,
             legacyUnlockedThrough: State.legacyUnlockedThrough,
             completedBugs: State.completedBugs,
@@ -1464,9 +1512,14 @@
       }
 
       function isDistUnlocked(idx) {
+        if (idx === 6) return firstChapterWrittenComplete();
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
-        if (idx === 7) return isDistCompleted(5);
+        if (idx === 7) return isDistCompleted(6);
         return isDistCompleted(idx - 1);
+      }
+
+      function firstChapterWrittenComplete() {
+        return DISTRICTS.slice(0, 6).every(d => d.missions.every(m => State.manualCompletedMissions.includes(m.id)));
       }
 
       function getCapturedCount() {
@@ -1965,6 +2018,7 @@
           { kind: 'dist', idx: 3, x: 960, y: 760, r: 44 },
           { kind: 'dist', idx: 4, x: 420, y: 1180, r: 44 },
           { kind: 'dist', idx: 5, x: 960, y: 1180, r: 44 },
+          { kind: 'dist', idx: 6, x: 1630, y: 420, r: 42 },
           { kind: 'github', x: 1320, y: 420, r: 38 },
           { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },
@@ -2161,7 +2215,7 @@
           let nx = car.x + car.vx * dt;
           let ny = car.y + car.vy * dt;
 
-          if (!isDistUnlocked(7) && nx > 1365 && car.x <= 1365) {
+          if (!firstChapterWrittenComplete() && nx > 1365 && car.x <= 1365) {
             nx = 1365;
             car.vx = -Math.abs(car.vx) * 0.4;
             AudioEngine.error();
@@ -2186,7 +2240,7 @@
         function updateHud() {
           const isEn = State.lang === 'en';
           document.getElementById('city-hud-island').textContent = car.x > 1400
-            ? (isEn ? '🌉 Neon-City CSS (Chapter 2)' : '🌉 Неон-Сити CSS (Глава 2)')
+            ? (isEn ? '🌉 CSS City (Chapters 2–3)' : '🌉 Город CSS (Главы 2–3)')
             : (isEn ? '🏝️ HTML Island (Chapter 1)' : '🏝️ Остров HTML (Глава 1)');
 
           let near = DISTRICTS[0];
@@ -2340,7 +2394,7 @@
               ctx.strokeStyle = '#ff2a85';
               ctx.lineWidth = 4;
               ctx.strokeRect(1245, by, 310, 90);
-              if (!isDistUnlocked(7)) {
+              if (!firstChapterWrittenComplete()) {
                 ctx.fillStyle = '#ff4757';
                 ctx.fillRect(1375, by + 4, 16, 82);
               }
@@ -2637,10 +2691,13 @@
         const d = DISTRICTS[distIdx];
         const isEn = State.lang === 'en';
 
-        document.getElementById('brief-pill').textContent = (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
-        document.getElementById('brief-title').textContent = (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
+        document.getElementById('brief-pill').textContent = distIdx === 6 ? (isEn ? 'CHAPTER 2 • LEVEL 1' : 'ГЛАВА 2 • УРОВЕНЬ 1') : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
+        document.getElementById('brief-title').textContent = (distIdx === 6 ? (isEn ? 'LEVEL 1' : 'УРОВЕНЬ 1') : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
         document.getElementById('brief-sub').textContent = (isEn ? d.islandEn : d.islandRu) + ' • ' + (isEn ? d.topicEn : d.topicRu);
         document.getElementById('brief-lore').textContent = isEn ? d.loreEn : d.loreRu;
+        const cssIntroButton = document.getElementById('btn-css-intro');
+        cssIntroButton.classList.toggle('hidden', distIdx !== 6);
+        cssIntroButton.textContent = isEn ? '🎨 What is CSS?' : '🎨 Что такое CSS?';
         document.getElementById('brief-decoder-cap').textContent = tr('briefDecoderCap');
 
         const grid = document.getElementById('brief-cards');
@@ -2950,6 +3007,7 @@
           State.misSolved = true;
           State.misEarned += m.reward;
           if (!State.completedMissions.includes(m.id)) State.completedMissions.push(m.id);
+          if (typedInput && !State.manualCompletedMissions.includes(m.id)) State.manualCompletedMissions.push(m.id);
           addCash(m.reward);
           document.getElementById('mis-earned').textContent = State.misEarned;
           document.getElementById('mis-prog').style.width = (((State.misIdx + 1) / d.missions.length) * 100) + '%';
@@ -2964,14 +3022,14 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx < DISTRICTS.length - 1) {
-            const nextIdx = State.distIdx === 5 ? 7 : State.distIdx + 1;
+            const nextIdx = State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);
             sub = d.level === 6
               ? tr('winIsland', { next: nxtName })
               : tr('winNextDist', { name: distName, lvl: d.level + 1, next: nxtName });
-            btns.push({
+            if (isDistUnlocked(nextIdx)) btns.push({
               label: tr('nextLvlBtn', { lvl: nxt.level, next: nxtName }),
               cls: 'btn-green',
               fn: () => {
@@ -2980,6 +3038,7 @@
                 else goNext();
               }
             });
+            else if (State.distIdx === 5) sub = isEn ? 'Complete every Chapter 1 mission in writing mode to open the bridge.' : 'Чтобы открыть мост, пройди все задания главы 1 в режиме самостоятельного написания кода.';
           } else {
             sub = tr('winAll');
           }
@@ -4218,13 +4277,18 @@
       function renderDistrictCards() {
         const gHtml = document.getElementById('grid-html');
         const gCss = document.getElementById('grid-css');
-        if (!gHtml || !gCss) return;
+        const gBorders = document.getElementById('grid-borders');
+        if (!gHtml || !gCss || !gBorders) return;
         gHtml.innerHTML = '';
         gCss.innerHTML = '';
+        gBorders.innerHTML = '';
         const isEn = State.lang === 'en';
+        const chapterOne = DISTRICTS.slice(0, 6).flatMap(d => d.missions);
+        const written = chapterOne.filter(m => State.manualCompletedMissions.includes(m.id)).length;
+        document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDER WORKSHOP' : '🌉 ГЛАВА 2 — МАСТЕРСКАЯ РАМОК';
+        document.getElementById('ch2-new-status').textContent = isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;
 
         DISTRICTS.forEach((d, idx) => {
-          if (idx === 6) return; // Reserved for a future chapter; preserve old save IDs.
           const unl = isDistUnlocked(idx);
           const cap = isDistCompleted(idx);
           const done = d.missions.filter(m => State.completedMissions.includes(m.id)).length;
@@ -4241,7 +4305,7 @@
           card.innerHTML =
             '<div>' +
               '<div class="dist-top">' +
-                '<span class="dist-badge">' + (d.chapter === 'css' ? 'CSS • ' : 'HTML • ') + (isEn ? 'LVL ' : 'УР. ') + d.level + '</span>' +
+                '<span class="dist-badge">' + (d.chapter === 'css' || d.chapter === 'borders' ? 'CSS • ' : 'HTML • ') + (isEn ? 'LVL ' : 'УР. ') + (idx === 6 ? 1 : d.level) + '</span>' +
                 '<span style="font-weight:800;font-size:0.8rem;color:' + (cap ? 'var(--green)' : 'var(--yellow)') + ';">' + stTxt + '</span>' +
               '</div>' +
               '<div class="dist-name">' + (isEn ? d.nameEn : d.nameRu) + '</div>' +
@@ -4251,13 +4315,14 @@
               '<div class="dist-tags">' + d.tags.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
               artHtml +
               '<button type="button" class="arc-btn btn-sm ' + (cap ? 'btn-green' : unl ? (d.chapter === 'css' ? 'btn-cyan' : '') : 'btn-dark') + '" style="width:100%;" ' + (!unl ? 'disabled' : '') + '>' +
-                (!unl ? tr('passPrev') + (idx === 7 ? 6 : d.level - 1) : cap ? tr('replay') : tr('takeMissions')) +
+                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
               '</button>' +
             '</div>';
 
           const btn = card.querySelector('button');
           if (btn && unl) btn.addEventListener('click', () => { AudioEngine.click(); openBriefing(idx, false); });
-          if (d.chapter === 'css') gCss.appendChild(card);
+          if (d.chapter === 'borders') gBorders.appendChild(card);
+          else if (d.chapter === 'css') gCss.appendChild(card);
           else gHtml.appendChild(card);
         });
       }
@@ -4560,6 +4625,20 @@
           bindClick('btn-mode-chase', () => { AudioEngine.click(); startChase(); });
 
           bindClick('btn-brief-map', () => { AudioEngine.click(); showView('menu'); });
+          bindClick('btn-css-intro', () => {
+            const en = State.lang === 'en';
+            document.getElementById('css-intro-title').textContent = en ? 'What is CSS?' : 'Что такое CSS?';
+            document.getElementById('css-intro-content').innerHTML = en
+              ? '<p><strong>CSS</strong> means Cascading Style Sheets. HTML creates the content; CSS dresses it up with colors, sizes and borders.</p><p>A style rule has a selector such as <code>h2</code>, then curly braces <code>{ }</code>. Inside, a property and value are separated by <code>:</code>, and declarations by <code>;</code>.</p><p>In this lesson CSS goes inside the HTML <code>&lt;style&gt;</code> tag. A rule can style all headings matching its selector. CSS can also live in a separate .css file.</p>'
+              : '<p><strong>CSS</strong> (Cascading Style Sheets) — каскадные таблицы стилей. HTML создаёт содержимое страницы, а CSS помогает оформить его: выбрать цвета, размеры и рамки.</p><p>У CSS-правила есть селектор, например <code>h2</code>: он выбирает заголовки. Затем идут фигурные скобки <code>{ }</code>. Внутри двоеточие <code>:</code> отделяет свойство от значения, а точка с запятой <code>;</code> разделяет правила.</p><p>В этом уроке CSS находится внутри HTML-тега <code>&lt;style&gt;</code>. Одно правило может оформить все подходящие заголовки. CSS также можно хранить в отдельном файле .css.</p>';
+            document.getElementById('btn-css-intro-close').textContent = en ? 'Got it!' : 'Понятно!';
+            document.getElementById('css-intro-modal').classList.remove('hidden');
+            document.getElementById('btn-css-intro-close').focus();
+          });
+          bindClick('btn-css-intro-close', () => {
+            document.getElementById('css-intro-modal').classList.add('hidden');
+            document.getElementById('btn-css-intro').focus();
+          });
           bindClick('btn-brief-city', () => { AudioEngine.click(); OpenCityGame.open(State.distIdx); });
           bindClick('btn-brief-start', () => {
             AudioEngine.click();

@@ -765,4 +765,49 @@
         ex: '<p>Star: <span style="color:#ffd166">LEGEND</span></p>'
       });
 
+      // Chapter 2 starts with border design; the former level remains above for later reuse.
+      const borderPractice = [
+        ['top', 'верхнюю', 'top', 'solid'], ['right', 'правую', 'right', 'solid'],
+        ['bottom', 'нижнюю', 'bottom', 'solid'], ['left', 'левую', 'left', 'solid'],
+        ['solid', 'сплошную', '', 'solid'], ['dashed', 'пунктирную', '', 'dashed'],
+        ['dotted', 'точечную', '', 'dotted'], ['double', 'двойную', '', 'double'],
+        ['groove', 'объёмную с канавкой', '', 'groove'], ['inset', 'вдавленную', '', 'inset']
+      ];
+      DISTRICTS[6] = {
+        id: 6, level: 7, chapter: 'borders',
+        islandEn: 'Chapter 2', islandRu: 'Глава 2',
+        nameEn: 'Border Workshop', nameRu: 'Мастерская рамок',
+        topicEn: 'CSS borders: four sides and six line styles',
+        topicRu: 'CSS: четыре стороны рамки и шесть видов линий',
+        tags: 'border-top, border-right, border-bottom, border-left',
+        loreEn: 'Welcome to the border workshop! First open “What is CSS?”, then practise designing each side and line style.',
+        loreRu: 'Добро пожаловать в мастерскую рамок! Сначала открой окно «Что такое CSS?», затем потренируйся оформлять стороны и виды линий.',
+        cards: [
+          {tag:'border-top · right · bottom · left', origEn:'Four sides', origRu:'Четыре стороны',
+           whyEn:'Top is above, right is on the right, bottom is below and left is on the left. Each side can have its own border.',
+           whyRu:'Top — сверху, right — справа, bottom — снизу, left — слева. Каждой стороне можно задать свою рамку.',
+           ex:'<span style="display:inline-block;padding:12px;border-top:3px solid #4cd137;border-right:3px solid #9d4edd;border-bottom:3px solid #ff2a85;border-left:3px solid #00f0ff">TOP / RIGHT / BOTTOM / LEFT</span>'},
+          {tag:'3px solid blue', origEn:'Width, style, color', origRu:'Толщина, вид и цвет',
+           whyEn:'3px is the width, solid is the line style, blue is the color. A colon separates a property from its value; a semicolon ends the declaration.',
+           whyRu:'3px — толщина, solid — вид линии, blue — цвет. Двоеточие отделяет свойство от значения, точка с запятой завершает правило.',
+           ex:'<span style="border:3px solid blue;padding:4px">3px solid blue</span>'},
+          ...[['solid','сплошная'],['dashed','пунктирная'],['dotted','точечная'],['double','двойная'],['groove','канавка'],['inset','вдавленная']].map(([style, ru]) => ({
+            tag:style, origEn:style, origRu:ru, whyEn:'Border line style: ' + style + '.', whyRu:'Вид линии рамки: ' + ru + '.',
+            ex:'<span style="display:inline-block;padding:8px;border:5px ' + style + ' #ff74b2">' + style + '</span>'
+          }))
+        ],
+        missions: borderPractice.map(([key, ru, side, style], i) => {
+          const property = side ? 'border-' + side : 'border';
+          return { id:'ch2.border.' + key, reward:180 + i * 10,
+            titleEn:'Chapter 2, task ' + (i + 1) + ': ' + key + ' border',
+            titleRu:'Глава 2, задание ' + (i + 1) + ': ' + ru + ' граница',
+            descEn:'Create an h2 heading “NEON” and add a 4px blue ' + (side || style) + ' border using a style rule.',
+            descRu:'Создай заголовок h2 «NEON» и задай ему ' + ru + ' границу: толщина 4px, цвет blue' + (side ? ', линия сплошная' : '') + '. Используй правило в style.',
+            solEn:['<style>', 'h2', ' { ', property, ': ', '4px ', style, ' blue', '; ', '}', '</style>', '<h2>', 'NEON', '</h2>'],
+            solRu:['<style>', 'h2', ' { ', property, ': ', '4px ', style, ' blue', '; ', '}', '</style>', '<h2>', 'NEON', '</h2>'],
+            dist:[side ? 'border-' + (side === 'left' ? 'right' : 'left') : 'border-top', style === 'dashed' ? 'solid' : 'dashed']
+          };
+        })
+      };
+
 

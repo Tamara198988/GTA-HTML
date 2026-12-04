@@ -96,13 +96,18 @@
       function renderDistrictCards() {
         const gHtml = document.getElementById('grid-html');
         const gCss = document.getElementById('grid-css');
-        if (!gHtml || !gCss) return;
+        const gBorders = document.getElementById('grid-borders');
+        if (!gHtml || !gCss || !gBorders) return;
         gHtml.innerHTML = '';
         gCss.innerHTML = '';
+        gBorders.innerHTML = '';
         const isEn = State.lang === 'en';
+        const chapterOne = DISTRICTS.slice(0, 6).flatMap(d => d.missions);
+        const written = chapterOne.filter(m => State.manualCompletedMissions.includes(m.id)).length;
+        document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDER WORKSHOP' : '🌉 ГЛАВА 2 — МАСТЕРСКАЯ РАМОК';
+        document.getElementById('ch2-new-status').textContent = isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;
 
         DISTRICTS.forEach((d, idx) => {
-          if (idx === 6) return; // Reserved for a future chapter; preserve old save IDs.
           const unl = isDistUnlocked(idx);
           const cap = isDistCompleted(idx);
           const done = d.missions.filter(m => State.completedMissions.includes(m.id)).length;
@@ -119,7 +124,7 @@
           card.innerHTML =
             '<div>' +
               '<div class="dist-top">' +
-                '<span class="dist-badge">' + (d.chapter === 'css' ? 'CSS • ' : 'HTML • ') + (isEn ? 'LVL ' : 'УР. ') + d.level + '</span>' +
+                '<span class="dist-badge">' + (d.chapter === 'css' || d.chapter === 'borders' ? 'CSS • ' : 'HTML • ') + (isEn ? 'LVL ' : 'УР. ') + (idx === 6 ? 1 : d.level) + '</span>' +
                 '<span style="font-weight:800;font-size:0.8rem;color:' + (cap ? 'var(--green)' : 'var(--yellow)') + ';">' + stTxt + '</span>' +
               '</div>' +
               '<div class="dist-name">' + (isEn ? d.nameEn : d.nameRu) + '</div>' +
@@ -129,13 +134,14 @@
               '<div class="dist-tags">' + d.tags.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
               artHtml +
               '<button type="button" class="arc-btn btn-sm ' + (cap ? 'btn-green' : unl ? (d.chapter === 'css' ? 'btn-cyan' : '') : 'btn-dark') + '" style="width:100%;" ' + (!unl ? 'disabled' : '') + '>' +
-                (!unl ? tr('passPrev') + (idx === 7 ? 6 : d.level - 1) : cap ? tr('replay') : tr('takeMissions')) +
+                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
               '</button>' +
             '</div>';
 
           const btn = card.querySelector('button');
           if (btn && unl) btn.addEventListener('click', () => { AudioEngine.click(); openBriefing(idx, false); });
-          if (d.chapter === 'css') gCss.appendChild(card);
+          if (d.chapter === 'borders') gBorders.appendChild(card);
+          else if (d.chapter === 'css') gCss.appendChild(card);
           else gHtml.appendChild(card);
         });
       }

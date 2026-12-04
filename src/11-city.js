@@ -105,6 +105,7 @@
           { kind: 'dist', idx: 3, x: 960, y: 760, r: 44 },
           { kind: 'dist', idx: 4, x: 420, y: 1180, r: 44 },
           { kind: 'dist', idx: 5, x: 960, y: 1180, r: 44 },
+          { kind: 'dist', idx: 6, x: 1630, y: 420, r: 42 },
           { kind: 'github', x: 1320, y: 420, r: 38 },
           { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },
@@ -301,7 +302,7 @@
           let nx = car.x + car.vx * dt;
           let ny = car.y + car.vy * dt;
 
-          if (!isDistUnlocked(7) && nx > 1365 && car.x <= 1365) {
+          if (!firstChapterWrittenComplete() && nx > 1365 && car.x <= 1365) {
             nx = 1365;
             car.vx = -Math.abs(car.vx) * 0.4;
             AudioEngine.error();
@@ -326,7 +327,7 @@
         function updateHud() {
           const isEn = State.lang === 'en';
           document.getElementById('city-hud-island').textContent = car.x > 1400
-            ? (isEn ? '🌉 Neon-City CSS (Chapter 2)' : '🌉 Неон-Сити CSS (Глава 2)')
+            ? (isEn ? '🌉 CSS City (Chapters 2–3)' : '🌉 Город CSS (Главы 2–3)')
             : (isEn ? '🏝️ HTML Island (Chapter 1)' : '🏝️ Остров HTML (Глава 1)');
 
           let near = DISTRICTS[0];
@@ -480,7 +481,7 @@
               ctx.strokeStyle = '#ff2a85';
               ctx.lineWidth = 4;
               ctx.strokeRect(1245, by, 310, 90);
-              if (!isDistUnlocked(7)) {
+              if (!firstChapterWrittenComplete()) {
                 ctx.fillStyle = '#ff4757';
                 ctx.fillRect(1375, by + 4, 16, 82);
               }

@@ -199,6 +199,11 @@
         <div class="districts-grid" id="grid-html"></div>
 
         <div class="chapter-bar css-ch">
+          <span id="ch2-new-title" style="font-weight:900;color:var(--cyan)"></span>
+          <span class="arc-pill" id="ch2-new-status"></span>
+        </div>
+        <div class="districts-grid" id="grid-borders"></div>
+        <div class="chapter-bar css-ch">
           <span id="ch2-title" style="font-weight: 900; color: var(--cyan); font-size: 0.94rem;">🌉 NEON-CITY CSS — CHAPTER 2: STYLES, FLEXBOX &amp; ANIMATIONS (LEVELS 8–11)</span>
           <span class="arc-pill" id="ch2-pill" style="background: var(--purple); color: #fff;">12 missions • Unlocks after Level 7</span>
         </div>
@@ -328,6 +333,7 @@
         </div>
 
         <div class="mentor-lore" id="brief-lore"></div>
+        <button type="button" class="arc-btn btn-cyan hidden" id="btn-css-intro"></button>
         <div class="caption" id="brief-decoder-cap">🔍 CODE DECODER — WHERE THESE ENGLISH KEYWORDS COME FROM:</div>
         <div class="decoder-grid" id="brief-cards"></div>
 
@@ -581,6 +587,14 @@
   </div>
 
   <!-- ==================== VICTORY / ERROR BANNER ==================== -->
+  <div class="overlay-backdrop hidden" id="css-intro-modal" role="dialog" aria-modal="true" aria-labelledby="css-intro-title">
+    <div class="modal-card burger-card">
+      <div class="burger-kicker">🎨 CSS</div>
+      <h2 id="css-intro-title"></h2>
+      <div id="css-intro-content" class="burger-explanation"></div>
+      <button type="button" class="arc-btn btn-green" id="btn-css-intro-close"></button>
+    </div>
+  </div>
   <div class="overlay-backdrop hidden" id="github-modal" role="dialog" aria-modal="true" aria-labelledby="github-title">
     <div class="modal-card burger-card">
       <div class="burger-kicker" id="github-kicker">📦 CODE POST</div>

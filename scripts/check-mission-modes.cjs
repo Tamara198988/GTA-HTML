@@ -7,7 +7,7 @@ function node(id) { return nodes[id] ||= {id,style:{},className:'',textContent:'
   appendChild(child){if(child.id)nodes[child.id]=child;},setAttribute(){},addEventListener(){}}; }
 const ctx = {document:{getElementById:node,createElement:()=>node('element'+(++created))},console,shuffle:a=>a,
  tr:(key,vars)=>key==='nextMisBtn'?String(vars.total):key, AudioEngine:{},SVG_IMAGES:{},
- State:{distIdx:0,misIdx:0,lang:'ru',misEarned:0,completedMissions:[],misWriteMode:false},
+ State:{distIdx:0,misIdx:0,lang:'ru',misEarned:0,completedMissions:[],manualCompletedMissions:[],misWriteMode:false},isDistUnlocked:()=>true,
  addCash:()=>{},openBanner:()=>{},OpenCityGame:{},GraffitiWall:{},showView:()=>{}};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('src/04-districts.js','utf8')+'\n'+fs.readFileSync('src/12-missions.js','utf8')+
@@ -19,7 +19,7 @@ assert.match(ctx.DISTRICTS[3].topicRu,/Оформление/);
 assert.match(ctx.DISTRICTS[2].topicRu,/Перенос строки, жирный текст и курсив/);
 assert.match(ctx.DISTRICTS[4].topicRu,/Выравнивание текста/);
 assert.match(ctx.DISTRICTS[5].topicRu,/Структура страницы/);
-assert.equal(ctx.DISTRICTS.reduce((sum,d)=>sum+d.missions.length,0),39);
+assert.equal(ctx.DISTRICTS.reduce((sum,d)=>sum+d.missions.length,0),46);
 assert.equal(ctx.normaliseWrittenCode("<img alt='Car' src='car.png' />"),ctx.normaliseWrittenCode('<img src="car.png" alt="Car">'));
 assert.equal(ctx.normaliseWrittenCode('<p style="color: red; text-align: center">x</p>'),ctx.normaliseWrittenCode('<p style="text-align:center;color:red;">x</p>'));
 Object.assign(ctx.State,{distIdx:0,misIdx:0,lang:'ru',misWriteMode:true,misEarned:0,completedMissions:[]});

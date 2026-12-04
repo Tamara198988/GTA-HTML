@@ -50,10 +50,13 @@
         const d = DISTRICTS[distIdx];
         const isEn = State.lang === 'en';
 
-        document.getElementById('brief-pill').textContent = (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
-        document.getElementById('brief-title').textContent = (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
+        document.getElementById('brief-pill').textContent = distIdx === 6 ? (isEn ? 'CHAPTER 2 • LEVEL 1' : 'ГЛАВА 2 • УРОВЕНЬ 1') : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
+        document.getElementById('brief-title').textContent = (distIdx === 6 ? (isEn ? 'LEVEL 1' : 'УРОВЕНЬ 1') : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
         document.getElementById('brief-sub').textContent = (isEn ? d.islandEn : d.islandRu) + ' • ' + (isEn ? d.topicEn : d.topicRu);
         document.getElementById('brief-lore').textContent = isEn ? d.loreEn : d.loreRu;
+        const cssIntroButton = document.getElementById('btn-css-intro');
+        cssIntroButton.classList.toggle('hidden', distIdx !== 6);
+        cssIntroButton.textContent = isEn ? '🎨 What is CSS?' : '🎨 Что такое CSS?';
         document.getElementById('brief-decoder-cap').textContent = tr('briefDecoderCap');
 
         const grid = document.getElementById('brief-cards');
@@ -363,6 +366,7 @@
           State.misSolved = true;
           State.misEarned += m.reward;
           if (!State.completedMissions.includes(m.id)) State.completedMissions.push(m.id);
+          if (typedInput && !State.manualCompletedMissions.includes(m.id)) State.manualCompletedMissions.push(m.id);
           addCash(m.reward);
           document.getElementById('mis-earned').textContent = State.misEarned;
           document.getElementById('mis-prog').style.width = (((State.misIdx + 1) / d.missions.length) * 100) + '%';
@@ -377,14 +381,14 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx < DISTRICTS.length - 1) {
-            const nextIdx = State.distIdx === 5 ? 7 : State.distIdx + 1;
+            const nextIdx = State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);
             sub = d.level === 6
               ? tr('winIsland', { next: nxtName })
               : tr('winNextDist', { name: distName, lvl: d.level + 1, next: nxtName });
-            btns.push({
+            if (isDistUnlocked(nextIdx)) btns.push({
               label: tr('nextLvlBtn', { lvl: nxt.level, next: nxtName }),
               cls: 'btn-green',
               fn: () => {
@@ -393,6 +397,7 @@
                 else goNext();
               }
             });
+            else if (State.distIdx === 5) sub = isEn ? 'Complete every Chapter 1 mission in writing mode to open the bridge.' : 'Чтобы открыть мост, пройди все задания главы 1 в режиме самостоятельного написания кода.';
           } else {
             sub = tr('winAll');
           }
