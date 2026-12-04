@@ -11,6 +11,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <title>NEON CODE CITY: HTML &amp; CSS ARCADE</title>
+  <!-- Yandex Advertising Network: loader shared by the existing banner and future ad units. -->
+  <script>window.yaContextCb = window.yaContextCb || [];</script>
+  <script src="https://yandex.ru/ads/system/context.js" async></script>
   <link rel="stylesheet" href="./assets/styles.css?v=6">
 </head>
 <body>
@@ -208,6 +211,16 @@
           <span class="arc-pill" id="ch2-pill" style="background: var(--purple); color: #fff;">12 missions • Unlocks after Level 7</span>
         </div>
         <div class="districts-grid" id="grid-css"></div>
+        <!-- Existing Yandex banner; it displays only when the site and block are approved and an ad is available. -->
+        <div id="yandex_rtb_R-A-20538270-1"></div>
+        <script>
+          window.yaContextCb.push(function () {
+            Ya.Context.AdvManager.render({
+              blockId: 'R-A-20538270-1',
+              renderTo: 'yandex_rtb_R-A-20538270-1'
+            });
+          });
+        </script>
       </section>
 
       <div style="display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 14px;">

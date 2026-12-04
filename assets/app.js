@@ -56,13 +56,14 @@
           if (yandexLoading) return yandexLoading;
           yandexLoading = new Promise((resolve, reject) => {
             window.yaContextCb = window.yaContextCb || [];
-            const script = document.createElement('script');
+            const existingScript = document.querySelector('script[src="https://yandex.ru/ads/system/context.js"]');
+            const script = existingScript || document.createElement('script');
             let settled = false;
             const finishLoad = (error) => {
               if (settled) return;
               settled = true;
               clearTimeout(timer);
-              if (error) { script.remove(); reject(error); }
+              if (error) { if (!existingScript) script.remove(); reject(error); }
               else resolve(window.Ya.Context.AdvManager);
             };
             const timer = setTimeout(() => finishLoad(new Error('Ad loader timed out')), 12000);
@@ -70,10 +71,12 @@
               if (window.Ya && window.Ya.Context && window.Ya.Context.AdvManager) finishLoad(null);
               else finishLoad(new Error('Ad manager unavailable'));
             });
-            script.async = true;
-            script.src = 'https://yandex.ru/ads/system/context.js';
-            script.onerror = () => finishLoad(new Error('Ad loader unavailable'));
-            document.head.appendChild(script);
+            script.addEventListener('error', () => finishLoad(new Error('Ad loader unavailable')), { once: true });
+            if (!existingScript) {
+              script.async = true;
+              script.src = 'https://yandex.ru/ads/system/context.js';
+              document.head.appendChild(script);
+            }
           }).catch(error => { yandexLoading = null; throw error; });
           return yandexLoading;
         }
