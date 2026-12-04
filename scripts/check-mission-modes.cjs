@@ -19,7 +19,7 @@ assert.match(ctx.DISTRICTS[3].topicRu,/Оформление/);
 assert.match(ctx.DISTRICTS[2].topicRu,/Перенос строки, жирный текст и курсив/);
 assert.match(ctx.DISTRICTS[4].topicRu,/Выравнивание текста/);
 assert.match(ctx.DISTRICTS[5].topicRu,/Структура страницы/);
-assert.equal(ctx.DISTRICTS.reduce((sum,d)=>sum+d.missions.length,0),54);
+assert.equal(ctx.DISTRICTS.reduce((sum,d)=>sum+d.missions.length,0),60);
 assert.equal(ctx.normaliseWrittenCode("<img alt='Car' src='car.png' />"),ctx.normaliseWrittenCode('<img src="car.png" alt="Car">'));
 assert.equal(ctx.normaliseWrittenCode('<p style="color: red; text-align: center">x</p>'),ctx.normaliseWrittenCode('<p style="text-align:center;color:red;">x</p>'));
 Object.assign(ctx.State,{distIdx:0,misIdx:0,lang:'ru',misWriteMode:true,misEarned:0,completedMissions:[]});

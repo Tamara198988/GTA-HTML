@@ -6,7 +6,7 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('src/04-districts.js','utf8') + '\n' +
   fs.readFileSync('src/07-state.js','utf8') +
   '\nthis.state=State; this.districts=DISTRICTS; this.unlocked=isDistUnlocked; this.gate=firstChapterWrittenComplete;', ctx);
-const ids = ctx.districts.slice(0,6).flatMap(d=>d.missions.map(m=>m.id));
+const ids = [...ctx.districts.slice(0,6), ctx.districts[13]].flatMap(d=>d.missions.map(m=>m.id));
 ctx.state.completedMissions = [...ids];
 ctx.state.legacyUnlockedThrough = 10;
 assert.equal(ctx.gate(), false, 'tile completions and legacy unlocks must not open bridge');

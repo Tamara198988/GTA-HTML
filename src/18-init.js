@@ -44,7 +44,7 @@
 
           bindClick('btn-mode-missions', () => {
             AudioEngine.click();
-            let idx = [0,1,2,3,4,5,6,11,12,7,8,9,10].find(i => isDistUnlocked(i) && !isDistCompleted(i));
+            let idx = [0,1,2,3,4,5,13,6,11,12,7,8,9,10].find(i => isDistUnlocked(i) && !isDistCompleted(i));
             if (idx === undefined) idx = -1;
             if (idx < 0) idx = 0;
             openBriefing(idx, false);

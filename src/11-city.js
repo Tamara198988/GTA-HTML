@@ -105,6 +105,7 @@
           { kind: 'dist', idx: 3, x: 960, y: 760, r: 44 },
           { kind: 'dist', idx: 4, x: 420, y: 1180, r: 44 },
           { kind: 'dist', idx: 5, x: 960, y: 1180, r: 44 },
+          { kind: 'dist', idx: 13, x: 690, y: 1520, r: 44 },
           { kind: 'dist', idx: 6, x: 1630, y: 420, r: 42 },
           { kind: 'dist', idx: 11, x: 2130, y: 420, r: 42 },
           { kind: 'dist', idx: 12, x: 2130, y: 1260, r: 42 },

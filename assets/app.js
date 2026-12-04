@@ -182,7 +182,7 @@
           btnCity: '🏎️ Drive in City',
           btnGraffiti: 'Graffiti Wall',
           btnGarage: '🔧 HTML Customs Garage',
-          m1Pill: '13 DISTRICTS • 54 MISSIONS',
+          m1Pill: '14 DISTRICTS • 60 MISSIONS',
           m1Title: '🗺️ HTML & CSS Chapters',
           m1Desc: 'Build real code from tiles step by step: 7 HTML districts + 4 CSS districts (colors, box model, Flexbox & animations)!',
           m1Btn: '▶ Continue Missions',
@@ -196,10 +196,10 @@
           m3Desc: 'High-speed HTML & CSS quiz! Outrun the Bug Patrol, keep your streak alive, and boost combo up to x4!',
           m3Rec: 'Record:',
           m3Btn: '▶ Bug Chase',
-          mapHeading: '🗺️ 13 Districts Map — NEON CODE CITY (Progressive)',
+          mapHeading: '🗺️ 14 Districts Map — NEON CODE CITY (Progressive)',
           wheelPill: 'Radio Wheel: R',
-          ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE & TAGS (LEVELS 1–6)',
-          ch1Pill: '24 missions',
+          ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE, TAGS & CASCADE',
+          ch1Pill: '30 missions',
           ch2Title: '🌉 NEON-CITY CSS — CHAPTER 3: STYLES, FLEXBOX & ANIMATIONS (LEVELS 8–11)',
           ch2Pill: '12 missions • Unlocks after Chapter 2',
           resetBtn: '🗑️ Reset Progress',
@@ -251,7 +251,7 @@
           winSub: 'Awesome coding in «{name}»!',
           winIsland: 'HTML Island cleared! The bridge is open. Visit the optional Code Post on the bridge to learn about GitHub, or keep driving.',
           winNextDist: 'District «{name}» cleared! Unlocked Level {lvl}: «{next}»!',
-          winAll: 'Congratulations! All 13 districts are complete! You are an HTML & CSS Legend 👑!',
+          winAll: 'Congratulations! All 14 districts are complete! You are an HTML & CSS Legend 👑!',
           nextMisBtn: '▶ Next Mission ({n}/{total})',
           nextLvlBtn: '🚀 Level {lvl}: {next}',
           backCityBtn: '🏎️ Back to 2D City',
@@ -333,7 +333,7 @@
           btnCity: '🏎️ Выехать в город',
           btnGraffiti: 'Стена граффити',
           btnGarage: '🔧 Гараж HTML Customs',
-          m1Pill: '13 РАЙОНОВ • 54 МИССИИ',
+          m1Pill: '14 РАЙОНОВ • 60 МИССИЙ',
           m1Title: '🗺️ Главы HTML & CSS',
           m1Desc: 'Собирай код из плиток по нарастающей: 7 районов HTML + 4 района CSS (цвета, рамки, Flexbox и анимации)!',
           m1Btn: '▶ Продолжить миссии',
@@ -347,10 +347,10 @@
           m3Desc: 'Блиц-квиз на скорость по HTML и CSS! Отрывайся от Баг-Патруля, держи серию и разгоняй комбо до x4!',
           m3Rec: 'Рекорд:',
           m3Btn: '▶ Погоня от багов',
-          mapHeading: '🗺️ Карта 13 районов NEON CODE CITY',
+          mapHeading: '🗺️ Карта 14 районов NEON CODE CITY',
           wheelPill: 'Колесо Радио: R',
-          ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: СТРУКТУРА И ТЕГИ (УРОВНИ 1–6)',
-          ch1Pill: '24 миссии',
+          ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: ТЕГИ, СТРУКТУРА И КАСКАД',
+          ch1Pill: '30 миссий',
           ch2Title: '🌉 НЕОН-СИТИ CSS — ГЛАВА 3: СТИЛИ, FLEXBOX И АНИМАЦИИ (УРОВНИ 8–11)',
           ch2Pill: '12 миссий • Открывается после главы 2',
           resetBtn: '🗑️ Сбросить прогресс',
@@ -402,7 +402,7 @@
           winSub: 'Отличная работа в районе «{name}»!',
           winIsland: 'Остров HTML пройден! Мост открыт. Загляни на необязательную код-почту на мосту, чтобы узнать о GitHub, или продолжай путь.',
           winNextDist: 'Район «{name}» пройден! Открыт Уровень {lvl}: «{next}»!',
-          winAll: 'Поздравляем! Все 13 районов пройдены! Ты — Легенда HTML & CSS 👑!',
+          winAll: 'Поздравляем! Все 14 районов пройдены! Ты — Легенда HTML & CSS 👑!',
           nextMisBtn: '▶ Следующая миссия ({n}/{total})',
           nextLvlBtn: '🚀 Уровень {lvl}: {next}',
           backCityBtn: '🏎️ Вернуться в 2D-город',
@@ -1338,6 +1338,38 @@
         }))
       });
 
+      DISTRICTS.push({
+        id:13, level:7, chapter:'html', islandEn:'HTML Island', islandRu:'Остров HTML',
+        nameEn:'Cascade Station', nameRu:'Станция каскада',
+        topicEn:'CSS cascade, selectors and inheritance', topicRu:'Каскад CSS, селекторы и наследование',
+        tags:'селектор по тегу, контекстный селектор, наследование',
+        loreEn:'At Cascade Station, discover how a browser chooses a style when rules meet. Then practise the rules.',
+        loreRu:'На станции каскада разберёмся, как браузер выбирает оформление, если подходят несколько правил. Затем проверим это на практике.',
+        cards:[
+          {tag:'CSS',origEn:'Cascading Style Sheets',origRu:'Каскадные таблицы стилей',whyEn:'HTML describes page content. CSS describes its appearance. A selector chooses elements; declarations inside braces assign properties and values.',whyRu:'HTML описывает содержимое страницы, CSS — его оформление. Селектор выбирает элементы, а правила в фигурных скобках задают свойства и значения.',ex:'<span>🎨 селектор → свойство: значение</span>'},
+          {tag:'p',origEn:'Type selector',origRu:'Селектор по тегу',whyEn:'The selector p targets every paragraph on the page.',whyRu:'Селектор p выбирает все абзацы на странице. Правило применяется ко всем подходящим тегам.',ex:'<p>Абзац 1</p><p>Абзац 2</p>'},
+          {tag:'main p',origEn:'Descendant selector',origRu:'Контекстный селектор',whyEn:'A space means “inside”: main p selects paragraphs at any depth inside main, not paragraphs outside it.',whyRu:'Пробел означает «внутри»: main p выбирает абзацы на любой глубине внутри main. Абзацы снаружи не подходят.',ex:'<main><p>Внутри main ✓</p></main><p>Снаружи</p>'},
+          {tag:'color',origEn:'Inheritance',origRu:'Наследование',whyEn:'Some properties such as color inherit from a parent if the child has no value of its own. A value directly specified for a child takes precedence over an inherited value.',whyRu:'Некоторые свойства, например color, наследуются от родителя, если у потомка нет своего значения. Свойство, заданное самому потомку, имеет преимущество перед унаследованным.',ex:'<span style="color:lime">Родитель <span>→ потомок</span></span>'},
+          {tag:'border · padding',origEn:'Not inherited by default',origRu:'Обычно не наследуются',whyEn:'Borders and padding do not normally inherit: a child needs its own border or padding. Some properties can be explicitly set to inherit.',whyRu:'Рамка border и внутренний отступ padding обычно не наследуются: для потомка их задают отдельно. При необходимости наследование можно указать явно.',ex:'<span style="display:inline-block;border:2px solid cyan;padding:5px">Родитель <span>потомок</span></span>'},
+          {tag:'каскад',origEn:'How rules compete',origRu:'Как выбирается правило',whyEn:'The browser considers origin and importance first, then cascade layers, specificity, scoping proximity when relevant, and source order. With equal priority and specificity, the later rule wins.',whyRu:'Браузер сначала учитывает происхождение и важность правила, затем слои каскада, специфичность, близость области действия при её наличии и порядок записи. Если приоритет и специфичность равны, побеждает последнее правило.',ex:'<span>при равных условиях: первое → последнее ✓</span>'},
+          {tag:'p и main p',origEn:'Specificity',origRu:'Специфичность',whyEn:'With the same origin, importance and layer, main p is more specific than p because it contains two type selectors. The order matters only when specificity is equal.',whyRu:'При одинаковых происхождении, важности и слое main p специфичнее, чем p: в нём два селектора по тегу. Порядок записи решает при равной специфичности.',ex:'<span>p → main p ✓</span>'}
+        ],
+        missions:[
+          {id:'ch1.cascade.tag',reward:250,titleEn:'Cascade 1: Select paragraphs',titleRu:'Каскад 1: Селектор по тегу',descEn:'Create a paragraph saying “Neon” and use a tag selector to make its text yellow.',descRu:'Создай абзац «Неон» и с помощью селектора по тегу сделай его текст жёлтым.',
+           solEn:['<style>','p',' { ','color: yellow;',' }','</style>','<p>','Neon','</p>'],solRu:['<style>','p',' { ','color: yellow;',' }','</style>','<p>','Неон','</p>'],dist:['h2','background-color: yellow;']},
+          {id:'ch1.cascade.descendant',reward:260,titleEn:'Cascade 2: Inside main',titleRu:'Каскад 2: Абзац внутри main',descEn:'Create main with paragraph “Inside” and a paragraph “Outside” after it. Color only the inside paragraph cyan using a descendant selector.',descRu:'Создай main с абзацем «Внутри» и абзац «Снаружи» после него. Контекстным селектором сделай голубым только текст внутри main.',
+           solEn:['<style>','main p',' { ','color: cyan;',' }','</style>','<main>','<p>','Inside','</p>','</main>','<p>','Outside','</p>'],solRu:['<style>','main p',' { ','color: cyan;',' }','</style>','<main>','<p>','Внутри','</p>','</main>','<p>','Снаружи','</p>'],dist:['p','main']},
+          {id:'ch1.cascade.inherit',reward:270,titleEn:'Cascade 3: Inherit color',titleRu:'Каскад 3: Наследуем цвет',descEn:'Put the paragraph “Hello” inside main. Color main lime so the paragraph inherits it.',descRu:'Помести абзац «Привет» внутрь main. Задай main цвет lime, чтобы абзац его унаследовал.',
+           solEn:['<style>','main',' { ','color: lime;',' }','</style>','<main>','<p>','Hello','</p>','</main>'],solRu:['<style>','main',' { ','color: lime;',' }','</style>','<main>','<p>','Привет','</p>','</main>'],dist:['p','background-color: lime;']},
+          {id:'ch1.cascade.child',reward:280,titleEn:'Cascade 4: Child color',titleRu:'Каскад 4: Собственный цвет потомка',descEn:'Make main lime, but set its paragraph “Hello” to yellow with its own rule.',descRu:'Задай main цвет lime, а его абзацу «Привет» — собственный жёлтый цвет.',
+           solEn:['<style>','main',' { ','color: lime;',' } ','p',' { ','color: yellow;',' }','</style>','<main>','<p>','Hello','</p>','</main>'],solRu:['<style>','main',' { ','color: lime;',' } ','p',' { ','color: yellow;',' }','</style>','<main>','<p>','Привет','</p>','</main>'],dist:['color: cyan;']},
+          {id:'ch1.cascade.specific',reward:290,titleEn:'Cascade 5: Specificity',titleRu:'Каскад 5: Более точный селектор',descEn:'Color all paragraphs yellow, then color paragraphs inside main cyan. Add a paragraph “Inside” in main and “Outside” after it.',descRu:'Сделай все абзацы жёлтыми, а абзацы внутри main — голубыми. Добавь «Внутри» в main и «Снаружи» после него.',
+           solEn:['<style>','p',' { ','color: yellow;',' } ','main p',' { ','color: cyan;',' }','</style>','<main>','<p>','Inside','</p>','</main>','<p>','Outside','</p>'],solRu:['<style>','p',' { ','color: yellow;',' } ','main p',' { ','color: cyan;',' }','</style>','<main>','<p>','Внутри','</p>','</main>','<p>','Снаружи','</p>'],dist:['main','color: lime;']},
+          {id:'ch1.cascade.order',reward:300,titleEn:'Cascade 6: Last rule',titleRu:'Каскад 6: Последнее правило',descEn:'Create two rules for p: first yellow, then cyan. Add a paragraph “Neon” and observe which color wins.',descRu:'Создай два правила для p: сначала жёлтый цвет, затем голубой. Добавь абзац «Неон» и посмотри, какой цвет победит.',
+           solEn:['<style>','p',' { ','color: yellow;',' } ','p',' { ','color: cyan;',' }','</style>','<p>','Neon','</p>'],solRu:['<style>','p',' { ','color: yellow;',' } ','p',' { ','color: cyan;',' }','</style>','<p>','Неон','</p>'],dist:['main','color: lime;']}
+        ]
+      });
+
 
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
       const BUG_TASKS = [
@@ -1563,6 +1595,7 @@
 
       function isDistUnlocked(idx) {
         if (idx === 6) return firstChapterWrittenComplete();
+        if (idx === 13) return isDistCompleted(5) || State.legacyUnlockedThrough >= 6;
         if (idx === 11) return firstChapterWrittenComplete() && isDistCompleted(6);
         if (idx === 12) return firstChapterWrittenComplete() && isDistCompleted(11);
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
@@ -1571,7 +1604,7 @@
       }
 
       function firstChapterWrittenComplete() {
-        return DISTRICTS.slice(0, 6).every(d => d.missions.every(m => State.manualCompletedMissions.includes(m.id)));
+        return [...DISTRICTS.slice(0, 6), DISTRICTS[13]].every(d => d.missions.every(m => State.manualCompletedMissions.includes(m.id)));
       }
 
       function getCapturedCount() {
@@ -1885,7 +1918,7 @@
           { id: 'first_step', titleEn: 'First Step', titleRu: 'Первый шаг', descEn: 'Completed District 1 (Palm Beach)!', descRu: 'Пройден 1-й район (Пальмовый Пляж)!', reward: 250, svg: badgeSvg('#ff2a85', '#ffd166', '<text x="70" y="84" text-anchor="middle" font-size="48">🌴</text>'), check: () => isDistCompleted(0) },
           { id: 'html_master', titleEn: 'HTML Master (Stage 1)', titleRu: 'Мастер HTML (Этап 1)', descEn: 'Completed all 7 districts of HTML Island!', descRu: 'Пройдены все 7 районов Острова HTML!', reward: 500, svg: badgeSvg('#00f0ff', '#1d4ed8', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#ffd166">&lt;HTML&gt;</text>'), check: () => [0,1,2,3,4,5,6].every(i => isDistCompleted(i)) },
           { id: 'css_designer', titleEn: 'Neon-City Designer', titleRu: 'Дизайнер Неон-Сити', descEn: 'Completed District 8 (Palette District CSS)!', descRu: 'Пройден первый район CSS (Район Палитры)!', reward: 300, svg: badgeSvg('#9d4edd', '#ff2a85', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="24" fill="#00f0ff">{CSS}</text>'), check: () => isDistCompleted(7) },
-          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 13 districts!', descRu: 'Пройдены все 13 районов!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
+          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 14 districts!', descRu: 'Пройдены все 14 районов!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
           { id: 'millionaire', titleEn: 'Millionaire', titleRu: 'Миллионер', descEn: 'Accumulated $10,000 in game cash!', descRu: 'Накоплено $10,000 игрового кэша!', reward: 500, svg: badgeSvg('#4cd137', '#065f46', '<text x="70" y="85" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="48" fill="#ffd700">$</text>'), check: () => State.cash >= 10000 },
           { id: 'garage_king', titleEn: 'Garage King', titleRu: 'Король гаража', descEn: 'Bought all paints and neon underglows in HTML Customs!', descRu: 'Куплены все раскраски кузова и неон в HTML Customs!', reward: 500, svg: badgeSvg('#ffd166', '#ff2a85', '<text x="70" y="84" text-anchor="middle" font-size="48">🏎️</text>'), check: () => ['color:#ff2a85','color:#00f0ff','color:#4cd137','color:#9d4edd','color:#f59e0b','underglow:#00f0ff','underglow:#ff2a85','underglow:#4cd137','underglow:#ffd700'].every(t => State.garage.owned.includes(t)) },
           { id: 'five_stars', titleEn: 'Five Stars', titleRu: 'Пять звёзд', descEn: 'Reached the maximum ★★★★★ rating!', descRu: 'Получен максимальный рейтинг ★★★★★!', reward: 350, svg: badgeSvg('#1e1b4b', '#7c3aed', '<text x="70" y="84" text-anchor="middle" font-size="48">⭐</text>'), check: () => getStarsCount() >= 5 },
@@ -2070,6 +2103,7 @@
           { kind: 'dist', idx: 3, x: 960, y: 760, r: 44 },
           { kind: 'dist', idx: 4, x: 420, y: 1180, r: 44 },
           { kind: 'dist', idx: 5, x: 960, y: 1180, r: 44 },
+          { kind: 'dist', idx: 13, x: 690, y: 1520, r: 44 },
           { kind: 'dist', idx: 6, x: 1630, y: 420, r: 42 },
           { kind: 'dist', idx: 11, x: 2130, y: 420, r: 42 },
           { kind: 'dist', idx: 12, x: 2130, y: 1260, r: 42 },
@@ -3077,11 +3111,11 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx !== 10) {
-            const nextIdx = State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 7 : State.distIdx + 1;
+            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 7 : State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);
-            sub = d.level === 6
+            sub = State.distIdx === 13
               ? tr('winIsland', { next: nxtName })
               : tr('winNextDist', { name: distName, lvl: nxt.level, next: nxtName });
             if (isDistUnlocked(nextIdx)) btns.push({
@@ -3093,7 +3127,7 @@
                 else goNext();
               }
             });
-            else if (State.distIdx === 5) sub = isEn ? 'Complete every Chapter 1 mission in writing mode to open the bridge.' : 'Чтобы открыть мост, пройди все задания главы 1 в режиме самостоятельного написания кода.';
+            else if (State.distIdx === 13) sub = isEn ? 'Complete every Chapter 1 mission in writing mode to open the bridge.' : 'Чтобы открыть мост, пройди все задания главы 1 в режиме самостоятельного написания кода.';
           } else {
             sub = tr('winAll');
           }
@@ -4338,7 +4372,7 @@
         gCss.innerHTML = '';
         gBorders.innerHTML = '';
         const isEn = State.lang === 'en';
-        const chapterOne = DISTRICTS.slice(0, 6).flatMap(d => d.missions);
+        const chapterOne = [...DISTRICTS.slice(0, 6), DISTRICTS[13]].flatMap(d => d.missions);
         const written = chapterOne.filter(m => State.manualCompletedMissions.includes(m.id)).length;
         document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDERS AND LISTS' : '🌉 ГЛАВА 2 — РАМКИ И СПИСКИ';
         document.getElementById('ch2-new-status').textContent = isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;
@@ -4669,7 +4703,7 @@
 
           bindClick('btn-mode-missions', () => {
             AudioEngine.click();
-            let idx = [0,1,2,3,4,5,6,11,12,7,8,9,10].find(i => isDistUnlocked(i) && !isDistCompleted(i));
+            let idx = [0,1,2,3,4,5,13,6,11,12,7,8,9,10].find(i => isDistUnlocked(i) && !isDistCompleted(i));
             if (idx === undefined) idx = -1;
             if (idx < 0) idx = 0;
             openBriefing(idx, false);

@@ -127,6 +127,7 @@
 
       function isDistUnlocked(idx) {
         if (idx === 6) return firstChapterWrittenComplete();
+        if (idx === 13) return isDistCompleted(5) || State.legacyUnlockedThrough >= 6;
         if (idx === 11) return firstChapterWrittenComplete() && isDistCompleted(6);
         if (idx === 12) return firstChapterWrittenComplete() && isDistCompleted(11);
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
@@ -135,7 +136,7 @@
       }
 
       function firstChapterWrittenComplete() {
-        return DISTRICTS.slice(0, 6).every(d => d.missions.every(m => State.manualCompletedMissions.includes(m.id)));
+        return [...DISTRICTS.slice(0, 6), DISTRICTS[13]].every(d => d.missions.every(m => State.manualCompletedMissions.includes(m.id)));
       }
 
       function getCapturedCount() {

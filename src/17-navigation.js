@@ -102,7 +102,7 @@
         gCss.innerHTML = '';
         gBorders.innerHTML = '';
         const isEn = State.lang === 'en';
-        const chapterOne = DISTRICTS.slice(0, 6).flatMap(d => d.missions);
+        const chapterOne = [...DISTRICTS.slice(0, 6), DISTRICTS[13]].flatMap(d => d.missions);
         const written = chapterOne.filter(m => State.manualCompletedMissions.includes(m.id)).length;
         document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDERS AND LISTS' : '🌉 ГЛАВА 2 — РАМКИ И СПИСКИ';
         document.getElementById('ch2-new-status').textContent = isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;

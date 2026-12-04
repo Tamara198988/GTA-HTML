@@ -382,11 +382,11 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx !== 10) {
-            const nextIdx = State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 7 : State.distIdx + 1;
+            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 7 : State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);
-            sub = d.level === 6
+            sub = State.distIdx === 13
               ? tr('winIsland', { next: nxtName })
               : tr('winNextDist', { name: distName, lvl: nxt.level, next: nxtName });
             if (isDistUnlocked(nextIdx)) btns.push({
@@ -398,7 +398,7 @@
                 else goNext();
               }
             });
-            else if (State.distIdx === 5) sub = isEn ? 'Complete every Chapter 1 mission in writing mode to open the bridge.' : 'Чтобы открыть мост, пройди все задания главы 1 в режиме самостоятельного написания кода.';
+            else if (State.distIdx === 13) sub = isEn ? 'Complete every Chapter 1 mission in writing mode to open the bridge.' : 'Чтобы открыть мост, пройди все задания главы 1 в режиме самостоятельного написания кода.';
           } else {
             sub = tr('winAll');
           }
