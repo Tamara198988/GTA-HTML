@@ -1,5 +1,6 @@
       /* ==================== 6. EMBEDDED SVG ASSETS & CAR RENDERER ==================== */
       const SVG_IMAGES = {
+        'marker.svg': 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#4cd137"/><path d="M3.5 7l2.2 2.2L10.5 4.5" stroke="white" stroke-width="1.5" fill="none"/></svg>'),
         'car.png': 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 95"><rect width="160" height="95" rx="10" fill="#1a0d2e"/><line x1="0" y1="78" x2="160" y2="78" stroke="#00f0ff" stroke-width="3"/><path d="M18,65 L36,44 L76,36 L116,44 L142,54 L145,68 L16,68 Z" fill="#ffd700" stroke="#050508" stroke-width="3.5"/><polygon points="46,46 74,40 100,46 100,53 42,53" fill="#00f0ff"/><circle cx="46" cy="68" r="12" fill="#18181b" stroke="#fff" stroke-width="3"/><circle cx="118" cy="68" r="12" fill="#18181b" stroke="#fff" stroke-width="3"/></svg>'),
         'cat.png': 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 95"><rect width="120" height="95" rx="10" fill="#120d24"/><polygon points="28,40 34,12 52,30" fill="#ff2a85"/><polygon points="92,40 86,12 68,30" fill="#ff2a85"/><circle cx="60" cy="54" r="28" fill="#ffd700"/><rect x="38" y="44" width="44" height="13" rx="4" fill="#050508"/><rect x="41" y="47" width="17" height="7" rx="2" fill="#00f0ff"/><rect x="62" y="47" width="17" height="7" rx="2" fill="#00f0ff"/></svg>'),
         'palm.png': 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 95"><rect width="120" height="95" rx="10" fill="#ff2a85"/><circle cx="60" cy="48" r="26" fill="#fff59d"/><path d="M56,82 Q60,55 66,34" stroke="#090710" stroke-width="7" fill="none"/><path d="M66,34 Q42,20 26,34 Q48,32 66,34 Z" fill="#090710"/><path d="M66,34 Q88,12 104,24 Q82,28 66,34 Z" fill="#090710"/></svg>'),
@@ -38,4 +39,5 @@
           '</svg>'
         );
       }
+
 

@@ -104,7 +104,7 @@
         const isEn = State.lang === 'en';
         const chapterOne = DISTRICTS.slice(0, 6).flatMap(d => d.missions);
         const written = chapterOne.filter(m => State.manualCompletedMissions.includes(m.id)).length;
-        document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDER WORKSHOP' : '🌉 ГЛАВА 2 — МАСТЕРСКАЯ РАМОК';
+        document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDERS AND LISTS' : '🌉 ГЛАВА 2 — РАМКИ И СПИСКИ';
         document.getElementById('ch2-new-status').textContent = isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;
 
         DISTRICTS.forEach((d, idx) => {
@@ -134,7 +134,7 @@
               '<div class="dist-tags">' + d.tags.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
               artHtml +
               '<button type="button" class="arc-btn btn-sm ' + (cap ? 'btn-green' : unl ? (d.chapter === 'css' ? 'btn-cyan' : '') : 'btn-dark') + '" style="width:100%;" ' + (!unl ? 'disabled' : '') + '>' +
-                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
+                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : (idx === 11 || idx === 12 || idx === 7) ? (isEn ? '🔒 COMPLETE THE PREVIOUS LEVEL' : '🔒 ПРОЙДИ ПРЕДЫДУЩИЙ УРОВЕНЬ') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
               '</button>' +
             '</div>';
 

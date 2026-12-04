@@ -127,8 +127,10 @@
 
       function isDistUnlocked(idx) {
         if (idx === 6) return firstChapterWrittenComplete();
+        if (idx === 11) return firstChapterWrittenComplete() && isDistCompleted(6);
+        if (idx === 12) return firstChapterWrittenComplete() && isDistCompleted(11);
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
-        if (idx === 7) return isDistCompleted(6);
+        if (idx === 7) return isDistCompleted(12);
         return isDistCompleted(idx - 1);
       }
 

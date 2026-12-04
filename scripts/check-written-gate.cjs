@@ -16,4 +16,14 @@ assert.equal(ctx.gate(), false, 'one missing written mission must keep the bridg
 ctx.state.manualCompletedMissions.push(ids.at(-1));
 assert.equal(ctx.gate(), true);
 assert.equal(ctx.unlocked(6), true);
+ctx.state.legacyUnlockedThrough = 0;
+assert.equal(ctx.unlocked(11), false);
+ctx.state.completedMissions.push(...ctx.districts[6].missions.map(m=>m.id));
+assert.equal(ctx.unlocked(11), true);
+assert.equal(ctx.unlocked(12), false);
+ctx.state.completedMissions.push(...ctx.districts[11].missions.map(m=>m.id));
+assert.equal(ctx.unlocked(12), true);
+assert.equal(ctx.unlocked(7), false);
+ctx.state.completedMissions.push(...ctx.districts[12].missions.map(m=>m.id));
+assert.equal(ctx.unlocked(7), true);
 console.log('Chapter 2 gate requires every first chapter mission in writing mode.');

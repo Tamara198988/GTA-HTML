@@ -50,8 +50,9 @@
         const d = DISTRICTS[distIdx];
         const isEn = State.lang === 'en';
 
-        document.getElementById('brief-pill').textContent = distIdx === 6 ? (isEn ? 'CHAPTER 2 • LEVEL 1' : 'ГЛАВА 2 • УРОВЕНЬ 1') : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
-        document.getElementById('brief-title').textContent = (distIdx === 6 ? (isEn ? 'LEVEL 1' : 'УРОВЕНЬ 1') : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
+        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : 0;
+        document.getElementById('brief-pill').textContent = chapter2Level ? (isEn ? 'CHAPTER 2 • LEVEL ' : 'ГЛАВА 2 • УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
+        document.getElementById('brief-title').textContent = (chapter2Level ? (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
         document.getElementById('brief-sub').textContent = (isEn ? d.islandEn : d.islandRu) + ' • ' + (isEn ? d.topicEn : d.topicRu);
         document.getElementById('brief-lore').textContent = isEn ? d.loreEn : d.loreRu;
         const cssIntroButton = document.getElementById('btn-css-intro');
@@ -380,14 +381,14 @@
 
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
-          } else if (State.distIdx < DISTRICTS.length - 1) {
-            const nextIdx = State.distIdx + 1;
+          } else if (State.distIdx !== 10) {
+            const nextIdx = State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 7 : State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);
             sub = d.level === 6
               ? tr('winIsland', { next: nxtName })
-              : tr('winNextDist', { name: distName, lvl: d.level + 1, next: nxtName });
+              : tr('winNextDist', { name: distName, lvl: nxt.level, next: nxtName });
             if (isDistUnlocked(nextIdx)) btns.push({
               label: tr('nextLvlBtn', { lvl: nxt.level, next: nxtName }),
               cls: 'btn-green',

@@ -106,6 +106,8 @@
           { kind: 'dist', idx: 4, x: 420, y: 1180, r: 44 },
           { kind: 'dist', idx: 5, x: 960, y: 1180, r: 44 },
           { kind: 'dist', idx: 6, x: 1630, y: 420, r: 42 },
+          { kind: 'dist', idx: 11, x: 2130, y: 420, r: 42 },
+          { kind: 'dist', idx: 12, x: 2130, y: 1260, r: 42 },
           { kind: 'github', x: 1320, y: 420, r: 38 },
           { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },

@@ -810,4 +810,53 @@
         })
       };
 
+      // Appended to preserve IDs and saved progress in the earlier chapters.
+      DISTRICTS.push({
+        id:11, level:2, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
+        nameEn:'List Market', nameRu:'Рынок списков', topicEn:'Unordered and ordered lists', topicRu:'Маркированные и нумерованные списки',
+        tags:'<ul>, <ol>, <li>',
+        loreEn:'Make a shopping list and a route plan. One list uses markers; the other shows steps in order.',
+        loreRu:'Соберём список покупок и маршрут. В одном списке пункты отмечены маркерами, в другом — идут по порядку.',
+        cards:[
+          {tag:'<ul>', origEn:'Unordered list', origRu:'Unordered list — список без порядка', whyEn:'Wraps a list whose order is not important. Browsers normally show bullets.', whyRu:'Обрамляет список, в котором порядок пунктов не важен. Обычно браузер показывает точки-маркеры.', ex:'<ul><li>Яблоко</li><li>Груша</li></ul>'},
+          {tag:'<ol>', origEn:'Ordered list', origRu:'Ordered list — упорядоченный список', whyEn:'Wraps a list of steps in order. Browsers normally number the items.', whyRu:'Обрамляет список, где важна последовательность: например, шаги рецепта. Обычно пункты нумеруются.', ex:'<ol><li>Первый шаг</li><li>Второй шаг</li></ol>'},
+          {tag:'<li>', origEn:'List item', origRu:'List item — пункт списка', whyEn:'Each item is placed inside ul or ol and has an opening and closing tag.', whyRu:'Каждый отдельный пункт находится внутри ul или ol. У него есть открывающий и закрывающий теги.', ex:'<ul><li>Один пункт</li></ul>'}
+        ],
+        missions:[
+          {id:'ch2.list.ul',reward:230,titleEn:'Chapter 2, level 2: Shopping list',titleRu:'Глава 2, уровень 2: Список покупок',descEn:'Create an unordered list with two items: Apple and Pear.',descRu:'Создай маркированный список из двух пунктов: «Яблоко» и «Груша».',
+           solEn:['<ul>','<li>','Apple','</li>','<li>','Pear','</li>','</ul>'],solRu:['<ul>','<li>','Яблоко','</li>','<li>','Груша','</li>','</ul>'],dist:['<ol>','</ol>']},
+          {id:'ch2.list.ol',reward:240,titleEn:'Chapter 2, level 2: Route steps',titleRu:'Глава 2, уровень 2: Порядок маршрута',descEn:'Create a numbered list with the steps Start and Finish.',descRu:'Создай нумерованный список с шагами «Старт» и «Финиш».',
+           solEn:['<ol>','<li>','Start','</li>','<li>','Finish','</li>','</ol>'],solRu:['<ol>','<li>','Старт','</li>','<li>','Финиш','</li>','</ol>'],dist:['<ul>','</ul>']},
+          {id:'ch2.list.three',reward:250,titleEn:'Chapter 2, level 2: Three items',titleRu:'Глава 2, уровень 2: Три пункта',descEn:'Create an unordered list: Map, Water, Flashlight.',descRu:'Создай маркированный список: «Карта», «Вода», «Фонарик».',
+           solEn:['<ul>','<li>','Map','</li>','<li>','Water','</li>','<li>','Flashlight','</li>','</ul>'],solRu:['<ul>','<li>','Карта','</li>','<li>','Вода','</li>','<li>','Фонарик','</li>','</ul>'],dist:['<ol>','</ol>']}
+        ]
+      });
+      const listStyleTasks = [
+        ['disc','disc — закрашенный кружок','filled circle','list-style-type', 'disc'],
+        ['circle','circle — пустой кружок','hollow circle','list-style-type','circle'],
+        ['square','square — квадрат','square','list-style-type','square'],
+        ['none','none — без маркера','no marker','list-style-type','none'],
+        ['image','картинку marker.svg','the marker.svg image','list-style-image','url("marker.svg")']
+      ];
+      DISTRICTS.push({
+        id:12, level:3, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
+        nameEn:'Marker Studio', nameRu:'Студия маркеров', topicEn:'Change list markers and use an image', topicRu:'Меняем маркеры списка и добавляем картинку',
+        tags:'list-style-type, list-style-image, url()',
+        loreEn:'Personalize the market signs: choose a marker or use a small image.',
+        loreRu:'Украсим вывески рынка: выберем форму маркера или заменим его маленькой картинкой.',
+        cards:[
+          {tag:'list-style-type',origEn:'Marker shape',origRu:'Форма маркера',whyEn:'Set disc (filled circle), circle (hollow circle), square, or none. CSS is the modern way to style markers.',whyRu:'Задаёт форму: disc — закрашенный кружок, circle — пустой кружок, square — квадрат, none — без маркера. Для оформления списков используем CSS.',ex:'<ul style="list-style-type:square"><li>Квадрат</li></ul>'},
+          {tag:'list-style-image',origEn:'Image marker',origRu:'Маркер-картинка',whyEn:'Uses an image for the marker. Put its file path inside url(...). Keep the image small and provide a list-style-type fallback.',whyRu:'Подставляет картинку вместо маркера. Внутри url(...) укажи путь к файлу. Картинку лучше сделать небольшой; list-style-type пригодится как запасной вариант.',ex:'<span>🖼️ marker.svg → ✓ пункт</span>'},
+          {tag:'url("marker.svg")',origEn:'Image file path',origRu:'Путь к файлу',whyEn:'url means the address of a resource. The filename must match a real file. A relative path starts from the HTML page for a style tag, or from the CSS file for a separate stylesheet.',whyRu:'url указывает адрес ресурса. Имя должно совпадать с настоящим файлом. Для тега style относительный путь считается от HTML-страницы, а для отдельного CSS-файла — от него самого.',ex:'<span>📁 проект / marker.svg</span>'}
+        ],
+        missions:listStyleTasks.map(([key,ru,en,property,value],i)=>({
+          id:'ch2.marker.'+key,reward:260+i*10,titleEn:'Chapter 2, level 3: '+en,titleRu:'Глава 2, уровень 3: '+ru,
+          descEn:'Create an unordered list with one item “Map”. Set its marker to '+en+' using a CSS rule.',
+          descRu:'Создай маркированный список с одним пунктом «Карта». Выбери '+ru+' с помощью CSS-правила.',
+          solEn:['<style>','ul',' { ',property,': ',value,'; ','}','</style>','<ul>','<li>','Map','</li>','</ul>'],
+          solRu:['<style>','ul',' { ',property,': ',value,'; ','}','</style>','<ul>','<li>','Карта','</li>','</ul>'],
+          dist:[property==='list-style-image'?'list-style-type':'list-style-image',key==='square'?'circle':'square']
+        }))
+      });
+
 

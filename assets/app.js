@@ -182,7 +182,7 @@
           btnCity: '🏎️ Drive in City',
           btnGraffiti: 'Graffiti Wall',
           btnGarage: '🔧 HTML Customs Garage',
-          m1Pill: '11 DISTRICTS • 46 MISSIONS',
+          m1Pill: '13 DISTRICTS • 54 MISSIONS',
           m1Title: '🗺️ HTML & CSS Chapters',
           m1Desc: 'Build real code from tiles step by step: 7 HTML districts + 4 CSS districts (colors, box model, Flexbox & animations)!',
           m1Btn: '▶ Continue Missions',
@@ -196,12 +196,12 @@
           m3Desc: 'High-speed HTML & CSS quiz! Outrun the Bug Patrol, keep your streak alive, and boost combo up to x4!',
           m3Rec: 'Record:',
           m3Btn: '▶ Bug Chase',
-          mapHeading: '🗺️ 11 Districts Map — NEON CODE CITY (Progressive)',
+          mapHeading: '🗺️ 13 Districts Map — NEON CODE CITY (Progressive)',
           wheelPill: 'Radio Wheel: R',
           ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE & TAGS (LEVELS 1–6)',
           ch1Pill: '24 missions',
           ch2Title: '🌉 NEON-CITY CSS — CHAPTER 3: STYLES, FLEXBOX & ANIMATIONS (LEVELS 8–11)',
-          ch2Pill: '12 missions • Unlocks after the border workshop',
+          ch2Pill: '12 missions • Unlocks after Chapter 2',
           resetBtn: '🗑️ Reset Progress',
           resetSure: '⚠️ Are you sure? Click again',
           resetDone: 'Progress cleared — ready for a fresh start!',
@@ -251,7 +251,7 @@
           winSub: 'Awesome coding in «{name}»!',
           winIsland: 'HTML Island cleared! The bridge is open. Visit the optional Code Post on the bridge to learn about GitHub, or keep driving.',
           winNextDist: 'District «{name}» cleared! Unlocked Level {lvl}: «{next}»!',
-          winAll: 'Congratulations! All 11 districts are complete! You are an HTML & CSS Legend 👑!',
+          winAll: 'Congratulations! All 13 districts are complete! You are an HTML & CSS Legend 👑!',
           nextMisBtn: '▶ Next Mission ({n}/{total})',
           nextLvlBtn: '🚀 Level {lvl}: {next}',
           backCityBtn: '🏎️ Back to 2D City',
@@ -333,7 +333,7 @@
           btnCity: '🏎️ Выехать в город',
           btnGraffiti: 'Стена граффити',
           btnGarage: '🔧 Гараж HTML Customs',
-          m1Pill: '11 РАЙОНОВ • 46 МИССИЙ',
+          m1Pill: '13 РАЙОНОВ • 54 МИССИИ',
           m1Title: '🗺️ Главы HTML & CSS',
           m1Desc: 'Собирай код из плиток по нарастающей: 7 районов HTML + 4 района CSS (цвета, рамки, Flexbox и анимации)!',
           m1Btn: '▶ Продолжить миссии',
@@ -347,12 +347,12 @@
           m3Desc: 'Блиц-квиз на скорость по HTML и CSS! Отрывайся от Баг-Патруля, держи серию и разгоняй комбо до x4!',
           m3Rec: 'Рекорд:',
           m3Btn: '▶ Погоня от багов',
-          mapHeading: '🗺️ Карта 11 районов NEON CODE CITY (по нарастающей)',
+          mapHeading: '🗺️ Карта 13 районов NEON CODE CITY',
           wheelPill: 'Колесо Радио: R',
           ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: СТРУКТУРА И ТЕГИ (УРОВНИ 1–6)',
           ch1Pill: '24 миссии',
           ch2Title: '🌉 НЕОН-СИТИ CSS — ГЛАВА 3: СТИЛИ, FLEXBOX И АНИМАЦИИ (УРОВНИ 8–11)',
-          ch2Pill: '12 миссий • Открывается после мастерской рамок',
+          ch2Pill: '12 миссий • Открывается после главы 2',
           resetBtn: '🗑️ Сбросить прогресс',
           resetSure: '⚠️ Точно сбросить? Нажми ещё раз',
           resetDone: 'Прогресс сброшен — можно начинать заново!',
@@ -402,7 +402,7 @@
           winSub: 'Отличная работа в районе «{name}»!',
           winIsland: 'Остров HTML пройден! Мост открыт. Загляни на необязательную код-почту на мосту, чтобы узнать о GitHub, или продолжай путь.',
           winNextDist: 'Район «{name}» пройден! Открыт Уровень {lvl}: «{next}»!',
-          winAll: 'Поздравляем! Все 11 районов пройдены! Ты — Легенда HTML & CSS 👑!',
+          winAll: 'Поздравляем! Все 13 районов пройдены! Ты — Легенда HTML & CSS 👑!',
           nextMisBtn: '▶ Следующая миссия ({n}/{total})',
           nextLvlBtn: '🚀 Уровень {lvl}: {next}',
           backCityBtn: '🏎️ Вернуться в 2D-город',
@@ -1289,6 +1289,55 @@
         })
       };
 
+      // Appended to preserve IDs and saved progress in the earlier chapters.
+      DISTRICTS.push({
+        id:11, level:2, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
+        nameEn:'List Market', nameRu:'Рынок списков', topicEn:'Unordered and ordered lists', topicRu:'Маркированные и нумерованные списки',
+        tags:'<ul>, <ol>, <li>',
+        loreEn:'Make a shopping list and a route plan. One list uses markers; the other shows steps in order.',
+        loreRu:'Соберём список покупок и маршрут. В одном списке пункты отмечены маркерами, в другом — идут по порядку.',
+        cards:[
+          {tag:'<ul>', origEn:'Unordered list', origRu:'Unordered list — список без порядка', whyEn:'Wraps a list whose order is not important. Browsers normally show bullets.', whyRu:'Обрамляет список, в котором порядок пунктов не важен. Обычно браузер показывает точки-маркеры.', ex:'<ul><li>Яблоко</li><li>Груша</li></ul>'},
+          {tag:'<ol>', origEn:'Ordered list', origRu:'Ordered list — упорядоченный список', whyEn:'Wraps a list of steps in order. Browsers normally number the items.', whyRu:'Обрамляет список, где важна последовательность: например, шаги рецепта. Обычно пункты нумеруются.', ex:'<ol><li>Первый шаг</li><li>Второй шаг</li></ol>'},
+          {tag:'<li>', origEn:'List item', origRu:'List item — пункт списка', whyEn:'Each item is placed inside ul or ol and has an opening and closing tag.', whyRu:'Каждый отдельный пункт находится внутри ul или ol. У него есть открывающий и закрывающий теги.', ex:'<ul><li>Один пункт</li></ul>'}
+        ],
+        missions:[
+          {id:'ch2.list.ul',reward:230,titleEn:'Chapter 2, level 2: Shopping list',titleRu:'Глава 2, уровень 2: Список покупок',descEn:'Create an unordered list with two items: Apple and Pear.',descRu:'Создай маркированный список из двух пунктов: «Яблоко» и «Груша».',
+           solEn:['<ul>','<li>','Apple','</li>','<li>','Pear','</li>','</ul>'],solRu:['<ul>','<li>','Яблоко','</li>','<li>','Груша','</li>','</ul>'],dist:['<ol>','</ol>']},
+          {id:'ch2.list.ol',reward:240,titleEn:'Chapter 2, level 2: Route steps',titleRu:'Глава 2, уровень 2: Порядок маршрута',descEn:'Create a numbered list with the steps Start and Finish.',descRu:'Создай нумерованный список с шагами «Старт» и «Финиш».',
+           solEn:['<ol>','<li>','Start','</li>','<li>','Finish','</li>','</ol>'],solRu:['<ol>','<li>','Старт','</li>','<li>','Финиш','</li>','</ol>'],dist:['<ul>','</ul>']},
+          {id:'ch2.list.three',reward:250,titleEn:'Chapter 2, level 2: Three items',titleRu:'Глава 2, уровень 2: Три пункта',descEn:'Create an unordered list: Map, Water, Flashlight.',descRu:'Создай маркированный список: «Карта», «Вода», «Фонарик».',
+           solEn:['<ul>','<li>','Map','</li>','<li>','Water','</li>','<li>','Flashlight','</li>','</ul>'],solRu:['<ul>','<li>','Карта','</li>','<li>','Вода','</li>','<li>','Фонарик','</li>','</ul>'],dist:['<ol>','</ol>']}
+        ]
+      });
+      const listStyleTasks = [
+        ['disc','disc — закрашенный кружок','filled circle','list-style-type', 'disc'],
+        ['circle','circle — пустой кружок','hollow circle','list-style-type','circle'],
+        ['square','square — квадрат','square','list-style-type','square'],
+        ['none','none — без маркера','no marker','list-style-type','none'],
+        ['image','картинку marker.svg','the marker.svg image','list-style-image','url("marker.svg")']
+      ];
+      DISTRICTS.push({
+        id:12, level:3, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
+        nameEn:'Marker Studio', nameRu:'Студия маркеров', topicEn:'Change list markers and use an image', topicRu:'Меняем маркеры списка и добавляем картинку',
+        tags:'list-style-type, list-style-image, url()',
+        loreEn:'Personalize the market signs: choose a marker or use a small image.',
+        loreRu:'Украсим вывески рынка: выберем форму маркера или заменим его маленькой картинкой.',
+        cards:[
+          {tag:'list-style-type',origEn:'Marker shape',origRu:'Форма маркера',whyEn:'Set disc (filled circle), circle (hollow circle), square, or none. CSS is the modern way to style markers.',whyRu:'Задаёт форму: disc — закрашенный кружок, circle — пустой кружок, square — квадрат, none — без маркера. Для оформления списков используем CSS.',ex:'<ul style="list-style-type:square"><li>Квадрат</li></ul>'},
+          {tag:'list-style-image',origEn:'Image marker',origRu:'Маркер-картинка',whyEn:'Uses an image for the marker. Put its file path inside url(...). Keep the image small and provide a list-style-type fallback.',whyRu:'Подставляет картинку вместо маркера. Внутри url(...) укажи путь к файлу. Картинку лучше сделать небольшой; list-style-type пригодится как запасной вариант.',ex:'<span>🖼️ marker.svg → ✓ пункт</span>'},
+          {tag:'url("marker.svg")',origEn:'Image file path',origRu:'Путь к файлу',whyEn:'url means the address of a resource. The filename must match a real file. A relative path starts from the HTML page for a style tag, or from the CSS file for a separate stylesheet.',whyRu:'url указывает адрес ресурса. Имя должно совпадать с настоящим файлом. Для тега style относительный путь считается от HTML-страницы, а для отдельного CSS-файла — от него самого.',ex:'<span>📁 проект / marker.svg</span>'}
+        ],
+        missions:listStyleTasks.map(([key,ru,en,property,value],i)=>({
+          id:'ch2.marker.'+key,reward:260+i*10,titleEn:'Chapter 2, level 3: '+en,titleRu:'Глава 2, уровень 3: '+ru,
+          descEn:'Create an unordered list with one item “Map”. Set its marker to '+en+' using a CSS rule.',
+          descRu:'Создай маркированный список с одним пунктом «Карта». Выбери '+ru+' с помощью CSS-правила.',
+          solEn:['<style>','ul',' { ',property,': ',value,'; ','}','</style>','<ul>','<li>','Map','</li>','</ul>'],
+          solRu:['<style>','ul',' { ',property,': ',value,'; ','}','</style>','<ul>','<li>','Карта','</li>','</ul>'],
+          dist:[property==='list-style-image'?'list-style-type':'list-style-image',key==='square'?'circle':'square']
+        }))
+      });
+
 
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
       const BUG_TASKS = [
@@ -1344,6 +1393,7 @@
 
       /* ==================== 6. EMBEDDED SVG ASSETS & CAR RENDERER ==================== */
       const SVG_IMAGES = {
+        'marker.svg': 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#4cd137"/><path d="M3.5 7l2.2 2.2L10.5 4.5" stroke="white" stroke-width="1.5" fill="none"/></svg>'),
         'car.png': 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 95"><rect width="160" height="95" rx="10" fill="#1a0d2e"/><line x1="0" y1="78" x2="160" y2="78" stroke="#00f0ff" stroke-width="3"/><path d="M18,65 L36,44 L76,36 L116,44 L142,54 L145,68 L16,68 Z" fill="#ffd700" stroke="#050508" stroke-width="3.5"/><polygon points="46,46 74,40 100,46 100,53 42,53" fill="#00f0ff"/><circle cx="46" cy="68" r="12" fill="#18181b" stroke="#fff" stroke-width="3"/><circle cx="118" cy="68" r="12" fill="#18181b" stroke="#fff" stroke-width="3"/></svg>'),
         'cat.png': 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 95"><rect width="120" height="95" rx="10" fill="#120d24"/><polygon points="28,40 34,12 52,30" fill="#ff2a85"/><polygon points="92,40 86,12 68,30" fill="#ff2a85"/><circle cx="60" cy="54" r="28" fill="#ffd700"/><rect x="38" y="44" width="44" height="13" rx="4" fill="#050508"/><rect x="41" y="47" width="17" height="7" rx="2" fill="#00f0ff"/><rect x="62" y="47" width="17" height="7" rx="2" fill="#00f0ff"/></svg>'),
         'palm.png': 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 95"><rect width="120" height="95" rx="10" fill="#ff2a85"/><circle cx="60" cy="48" r="26" fill="#fff59d"/><path d="M56,82 Q60,55 66,34" stroke="#090710" stroke-width="7" fill="none"/><path d="M66,34 Q42,20 26,34 Q48,32 66,34 Z" fill="#090710"/><path d="M66,34 Q88,12 104,24 Q82,28 66,34 Z" fill="#090710"/></svg>'),
@@ -1513,8 +1563,10 @@
 
       function isDistUnlocked(idx) {
         if (idx === 6) return firstChapterWrittenComplete();
+        if (idx === 11) return firstChapterWrittenComplete() && isDistCompleted(6);
+        if (idx === 12) return firstChapterWrittenComplete() && isDistCompleted(11);
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
-        if (idx === 7) return isDistCompleted(6);
+        if (idx === 7) return isDistCompleted(12);
         return isDistCompleted(idx - 1);
       }
 
@@ -1833,7 +1885,7 @@
           { id: 'first_step', titleEn: 'First Step', titleRu: 'Первый шаг', descEn: 'Completed District 1 (Palm Beach)!', descRu: 'Пройден 1-й район (Пальмовый Пляж)!', reward: 250, svg: badgeSvg('#ff2a85', '#ffd166', '<text x="70" y="84" text-anchor="middle" font-size="48">🌴</text>'), check: () => isDistCompleted(0) },
           { id: 'html_master', titleEn: 'HTML Master (Stage 1)', titleRu: 'Мастер HTML (Этап 1)', descEn: 'Completed all 7 districts of HTML Island!', descRu: 'Пройдены все 7 районов Острова HTML!', reward: 500, svg: badgeSvg('#00f0ff', '#1d4ed8', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#ffd166">&lt;HTML&gt;</text>'), check: () => [0,1,2,3,4,5,6].every(i => isDistCompleted(i)) },
           { id: 'css_designer', titleEn: 'Neon-City Designer', titleRu: 'Дизайнер Неон-Сити', descEn: 'Completed District 8 (Palette District CSS)!', descRu: 'Пройден первый район CSS (Район Палитры)!', reward: 300, svg: badgeSvg('#9d4edd', '#ff2a85', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="24" fill="#00f0ff">{CSS}</text>'), check: () => isDistCompleted(7) },
-          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 11 districts!', descRu: 'Пройдены все 11 районов!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
+          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 13 districts!', descRu: 'Пройдены все 13 районов!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
           { id: 'millionaire', titleEn: 'Millionaire', titleRu: 'Миллионер', descEn: 'Accumulated $10,000 in game cash!', descRu: 'Накоплено $10,000 игрового кэша!', reward: 500, svg: badgeSvg('#4cd137', '#065f46', '<text x="70" y="85" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="48" fill="#ffd700">$</text>'), check: () => State.cash >= 10000 },
           { id: 'garage_king', titleEn: 'Garage King', titleRu: 'Король гаража', descEn: 'Bought all paints and neon underglows in HTML Customs!', descRu: 'Куплены все раскраски кузова и неон в HTML Customs!', reward: 500, svg: badgeSvg('#ffd166', '#ff2a85', '<text x="70" y="84" text-anchor="middle" font-size="48">🏎️</text>'), check: () => ['color:#ff2a85','color:#00f0ff','color:#4cd137','color:#9d4edd','color:#f59e0b','underglow:#00f0ff','underglow:#ff2a85','underglow:#4cd137','underglow:#ffd700'].every(t => State.garage.owned.includes(t)) },
           { id: 'five_stars', titleEn: 'Five Stars', titleRu: 'Пять звёзд', descEn: 'Reached the maximum ★★★★★ rating!', descRu: 'Получен максимальный рейтинг ★★★★★!', reward: 350, svg: badgeSvg('#1e1b4b', '#7c3aed', '<text x="70" y="84" text-anchor="middle" font-size="48">⭐</text>'), check: () => getStarsCount() >= 5 },
@@ -2019,6 +2071,8 @@
           { kind: 'dist', idx: 4, x: 420, y: 1180, r: 44 },
           { kind: 'dist', idx: 5, x: 960, y: 1180, r: 44 },
           { kind: 'dist', idx: 6, x: 1630, y: 420, r: 42 },
+          { kind: 'dist', idx: 11, x: 2130, y: 420, r: 42 },
+          { kind: 'dist', idx: 12, x: 2130, y: 1260, r: 42 },
           { kind: 'github', x: 1320, y: 420, r: 38 },
           { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },
@@ -2691,8 +2745,9 @@
         const d = DISTRICTS[distIdx];
         const isEn = State.lang === 'en';
 
-        document.getElementById('brief-pill').textContent = distIdx === 6 ? (isEn ? 'CHAPTER 2 • LEVEL 1' : 'ГЛАВА 2 • УРОВЕНЬ 1') : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
-        document.getElementById('brief-title').textContent = (distIdx === 6 ? (isEn ? 'LEVEL 1' : 'УРОВЕНЬ 1') : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
+        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : 0;
+        document.getElementById('brief-pill').textContent = chapter2Level ? (isEn ? 'CHAPTER 2 • LEVEL ' : 'ГЛАВА 2 • УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
+        document.getElementById('brief-title').textContent = (chapter2Level ? (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
         document.getElementById('brief-sub').textContent = (isEn ? d.islandEn : d.islandRu) + ' • ' + (isEn ? d.topicEn : d.topicRu);
         document.getElementById('brief-lore').textContent = isEn ? d.loreEn : d.loreRu;
         const cssIntroButton = document.getElementById('btn-css-intro');
@@ -3021,14 +3076,14 @@
 
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
-          } else if (State.distIdx < DISTRICTS.length - 1) {
-            const nextIdx = State.distIdx + 1;
+          } else if (State.distIdx !== 10) {
+            const nextIdx = State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 7 : State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);
             sub = d.level === 6
               ? tr('winIsland', { next: nxtName })
-              : tr('winNextDist', { name: distName, lvl: d.level + 1, next: nxtName });
+              : tr('winNextDist', { name: distName, lvl: nxt.level, next: nxtName });
             if (isDistUnlocked(nextIdx)) btns.push({
               label: tr('nextLvlBtn', { lvl: nxt.level, next: nxtName }),
               cls: 'btn-green',
@@ -4285,7 +4340,7 @@
         const isEn = State.lang === 'en';
         const chapterOne = DISTRICTS.slice(0, 6).flatMap(d => d.missions);
         const written = chapterOne.filter(m => State.manualCompletedMissions.includes(m.id)).length;
-        document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDER WORKSHOP' : '🌉 ГЛАВА 2 — МАСТЕРСКАЯ РАМОК';
+        document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDERS AND LISTS' : '🌉 ГЛАВА 2 — РАМКИ И СПИСКИ';
         document.getElementById('ch2-new-status').textContent = isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;
 
         DISTRICTS.forEach((d, idx) => {
@@ -4315,7 +4370,7 @@
               '<div class="dist-tags">' + d.tags.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
               artHtml +
               '<button type="button" class="arc-btn btn-sm ' + (cap ? 'btn-green' : unl ? (d.chapter === 'css' ? 'btn-cyan' : '') : 'btn-dark') + '" style="width:100%;" ' + (!unl ? 'disabled' : '') + '>' +
-                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
+                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : (idx === 11 || idx === 12 || idx === 7) ? (isEn ? '🔒 COMPLETE THE PREVIOUS LEVEL' : '🔒 ПРОЙДИ ПРЕДЫДУЩИЙ УРОВЕНЬ') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
               '</button>' +
             '</div>';
 
@@ -4614,7 +4669,8 @@
 
           bindClick('btn-mode-missions', () => {
             AudioEngine.click();
-            let idx = DISTRICTS.findIndex((_, i) => isDistUnlocked(i) && !isDistCompleted(i));
+            let idx = [0,1,2,3,4,5,6,11,12,7,8,9,10].find(i => isDistUnlocked(i) && !isDistCompleted(i));
+            if (idx === undefined) idx = -1;
             if (idx < 0) idx = 0;
             openBriefing(idx, false);
           });
@@ -4802,6 +4858,7 @@
               State.resetArmed = false;
               State.cash = 0;
               State.completedMissions = [];
+              State.manualCompletedMissions = [];
               State.legacyUnlockedThrough = 0;
               State.completedBugs = [];
               State.chaseBest = 0;
