@@ -182,7 +182,7 @@
           btnCity: '🏎️ Drive in City',
           btnGraffiti: 'Graffiti Wall',
           btnGarage: '🔧 HTML Customs Garage',
-          m1Pill: '16 DISTRICTS • 72 MISSIONS',
+          m1Pill: '16 DISTRICTS • 73 MISSIONS',
           m1Title: '🗺️ HTML & CSS Chapters',
           m1Desc: 'Build real code from tiles step by step: 7 HTML districts + 4 CSS districts (colors, box model, Flexbox & animations)!',
           m1Btn: '▶ Continue Missions',
@@ -333,7 +333,7 @@
           btnCity: '🏎️ Выехать в город',
           btnGraffiti: 'Стена граффити',
           btnGarage: '🔧 Гараж HTML Customs',
-          m1Pill: '16 РАЙОНОВ • 72 МИССИИ',
+          m1Pill: '16 РАЙОНОВ • 73 МИССИИ',
           m1Title: '🗺️ Главы HTML & CSS',
           m1Desc: 'Собирай код из плиток по нарастающей: 7 районов HTML + 4 района CSS (цвета, рамки, Flexbox и анимации)!',
           m1Btn: '▶ Продолжить миссии',
@@ -1393,17 +1393,17 @@
 
       DISTRICTS.push({
         id:14, level:4, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
-        nameEn:'Layout Garage', nameRu:'Гараж расположения',
+        nameEn:'Container Pier', nameRu:'Причал контейнеров',
         topicEn:'Block and inline elements, div and float', topicRu:'Блочные и строчные элементы, div и float',
         tags:'div, span, display, float, clear',
-        loreEn:'Park page elements in the right places! Learn about blocks, inline content and wrapping text around an image.',
-        loreRu:'Расставим элементы страницы по местам! Узнаем про блоки, строчные элементы и обтекание картинки текстом.',
+        loreEn:'Welcome aboard! Imagine div as a shipping container on the deck: place headings, paragraphs, tables or pictures inside, then watch other content wrap around a floated container.',
+        loreRu:'Добро пожаловать на причал! Представь div большим морским контейнером на палубе: внутрь можно погрузить заголовки, абзацы, таблицы и картинки. Затем посмотрим, как текст обтекает контейнер, сдвинутый к краю.',
         cards:[
           {tag:'Блочный элемент',origEn:'Block element',origRu:'Блочный элемент',whyEn:'A block normally starts on a new line and fills the available width when its width is auto. Examples include div, p and headings.',whyRu:'Блочный элемент обычно начинается с новой строки и при автоматической ширине занимает доступную ширину. Примеры: div, p и заголовки.',ex:'<div style="background:#27446a;padding:5px">Первый блок</div><div style="background:#4a285a;padding:5px">Второй блок</div>'},
           {tag:'Строчный элемент',origEn:'Inline element',origRu:'Строчный элемент',whyEn:'Inline content flows within a line with surrounding text. Examples include span, links and bold text. Elements may wrap to another line when needed.',whyRu:'Строчный элемент располагается в строке рядом с текстом. Примеры: span, ссылки и выделенный текст. При нехватке места строка может переноситься.',ex:'<span>Текст <span style="color:#ff2a85">рядом</span> в строке</span>'},
-          {tag:'<div> и <span>',origEn:'Containers',origRu:'Контейнеры',whyEn:'div groups block content; span groups a fragment within a line. Neither provides special meaning by itself; choose a meaningful element when one fits.',whyRu:'div объединяет содержимое в блок, а span — фрагмент внутри строки. Сами по себе они не добавляют смысл: если подходит смысловой тег, лучше выбрать его.',ex:'<div style="border:2px solid cyan;padding:5px">div: текст <span style="color:#ffd166">и span</span></div>'},
+          {tag:'<div> и <span>',origEn:'Shipping container and label',origRu:'Морской контейнер и наклейка',whyEn:'Think of div as a shipping container: it can hold headings, paragraphs, tables and pictures. span is like a small label around words in a line. Neither has special semantic meaning by itself.',whyRu:'Представь div как большой металлический контейнер: внутрь можно сложить заголовки h1, абзацы p, таблицы table и картинки img. А span — как маленькая наклейка вокруг слов в строке. Сами по себе div и span не добавляют смыслового значения.',ex:'<div style="border:3px solid cyan;background:#243f58;padding:8px">📦 DIV<br>📄 p · ▦ table · 🖼️ img</div>'},
           {tag:'display',origEn:'Display mode',origRu:'Режим отображения',whyEn:'CSS display controls how an element participates in layout. For example, block and inline can change its outer display type.',whyRu:'Свойство CSS display управляет участием элемента в расположении. Например, block и inline могут изменить внешний тип отображения.',ex:'<span>display: block / inline</span>'},
-          {tag:'float: left / right',origEn:'Text wrapping',origRu:'Обтекание',whyEn:'float moves an element toward the left or right edge of its container so surrounding inline content can wrap alongside it. none is the default.',whyRu:'float прижимает элемент к левому или правому краю контейнера, чтобы текст мог обтекать его сбоку. Значение none — обычное состояние.',ex:'<div style="overflow:auto"><span style="float:left;background:#ff2a85;padding:5px;margin-right:6px">🖼️</span>Текст обтекает картинку сбоку.</div>'},
+          {tag:'float: left / right',origEn:'A container at the deck edge',origRu:'Контейнер у борта',whyEn:'Like moving a container to one side of a deck, float: left or right moves an element toward that side of its containing block. Text and other inline content can wrap beside it if there is room; float: none is the default.',whyRu:'Представь, что контейнер передвинули к борту корабля: float: left прижимает элемент влево, float: right — вправо внутри его родительского блока. Если рядом достаточно места, текст, ссылка или картинка могут обтекать его сбоку. По умолчанию float: none.',ex:'<div style="overflow:auto;background:#22314b;padding:8px"><span style="float:left;background:#cc4a6f;padding:8px;margin-right:8px">📦 DIV</span>Текст и ссылка могут разместиться рядом с контейнером.</div>'},
           {tag:'clear: both',origEn:'Stop wrapping',origRu:'Отмена обтекания',whyEn:'clear: both places an element below preceding left and right floats. For modern general layouts, Flexbox or Grid is usually more suitable than float.',whyRu:'clear: both размещает элемент ниже предшествующих плавающих элементов с обеих сторон. Для общей компоновки страницы сейчас чаще подходят Flexbox или Grid.',ex:'<span>🖼️ текст → новая строка ниже</span>'}
         ],
         missions:[
@@ -1422,16 +1422,16 @@
 
       DISTRICTS.push({
         id:15, level:5, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
-        nameEn:'Container Paint Shop', nameRu:'Мастерская контейнеров',
+        nameEn:'Container Dockyard', nameRu:'Причал: покраска контейнеров',
         topicEn:'Size, border and background of a div', topicRu:'Размеры, рамка и цвет фона контейнера div',
         tags:'div, width, height, border, background-color',
-        loreEn:'Customize a container in the paint shop: set its size, draw a border and fill its background.',
-        loreRu:'В мастерской оформим контейнер: зададим его размеры, нарисуем рамку и зальём фон цветом.',
+        loreEn:'At the dockyard, give your metal container a width and height, paint its walls and outline its edges.',
+        loreRu:'На причале подготовим морской контейнер: зададим его ширину и высоту, покрасим стенки и выделим края рамкой.',
         cards:[
-          {tag:'<div>',origEn:'Block container',origRu:'Блочный контейнер',whyEn:'div groups content into a block. Give it a style to change its appearance.',whyRu:'div объединяет содержимое в блок. Оформление контейнера можно задать с помощью CSS.',ex:'<div style="background:#294267;padding:5px">Контейнер</div>'},
+          {tag:'<div>',origEn:'Shipping container',origRu:'Грузовой контейнер',whyEn:'div is like a metal shipping container: it groups headings, paragraphs, tables or images. CSS can resize and paint the box.',whyRu:'div похож на металлический морской контейнер: в нём можно объединить заголовки, абзацы, таблицы и картинки. С помощью CSS изменим размеры и покрасим его.',ex:'<div style="background:#294267;border:2px solid cyan;padding:8px">📦 DIV: p · h1 · table · img</div>'},
           {tag:'width · height',origEn:'Width and height',origRu:'Ширина и высота',whyEn:'width sets the width and height sets the height. CSS px denotes CSS pixels; percentages depend on the containing block.',whyRu:'width задаёт ширину, height — высоту. В CSS единица px означает CSS-пиксели; проценты зависят от содержащего блока.',ex:'<div style="width:120px;height:35px;background:#274b70">120 × 35</div>'},
-          {tag:'border',origEn:'Border',origRu:'Рамка',whyEn:'A border combines width, style and color: 2px is thickness, solid is a solid line and cyan is a color.',whyRu:'Рамка может объединять толщину, вид линии и цвет: 2px — толщина, solid — сплошная линия, cyan — цвет.',ex:'<div style="border:2px solid cyan;padding:5px">Рамка</div>'},
-          {tag:'background-color',origEn:'Background color',origRu:'Цвет фона',whyEn:'background-color fills the background of an element. It does not change the text color; color controls text.',whyRu:'background-color задаёт цвет фона элемента. Цвет букв задаётся отдельно свойством color.',ex:'<div style="background-color:#833a77;padding:5px">Цветной фон</div>'},
+          {tag:'border',origEn:'Container edges',origRu:'Края контейнера',whyEn:'A border outlines the container. 2px is thickness, solid is a solid line and cyan is a color.',whyRu:'border выделяет края контейнера. В записи рамки 2px — толщина, solid — сплошная линия, cyan — цвет.',ex:'<div style="border:2px solid cyan;padding:5px">Края контейнера</div>'},
+          {tag:'background-color',origEn:'Paint the container',origRu:'Покраска контейнера',whyEn:'background-color paints the background. Text color is controlled separately with color.',whyRu:'background-color как краска: задаёт цвет фона контейнера. Цвет букв задаётся отдельно свойством color.',ex:'<div style="background-color:#833a77;padding:5px">Покрашенный контейнер</div>'},
           {tag:'style="…"',origEn:'Multiple CSS declarations',origRu:'Несколько свойств',whyEn:'Put multiple declarations in one style attribute. A colon separates property and value, semicolons separate declarations.',whyRu:'Несколько свойств записывают в одном атрибуте style. Двоеточие отделяет свойство от значения, точки с запятой разделяют правила.',ex:'<span>width: …; height: …;</span>'}
         ],
         missions:[
@@ -1446,6 +1446,15 @@
           {id:'ch2.box.combine',reward:400,titleEn:'Chapter 2, level 5: Complete container',titleRu:'Глава 2, уровень 5: Готовый контейнер',descEn:'Create a div with “Garage”, width 140px, height 60px, a solid cyan 2px border and navy background.',descRu:'Создай div «Гараж» шириной 140px и высотой 60px, со сплошной рамкой cyan толщиной 2px и фоном navy.',
            solEn:['<div ','style="width: 140px; height: 60px; border: 2px solid cyan; background-color: navy;"','>','Garage','</div>'],solRu:['<div ','style="width: 140px; height: 60px; border: 2px solid cyan; background-color: navy;"','>','Гараж','</div>'],dist:['style="color: cyan;"','</span>']}
         ]
+      });
+      DISTRICTS[14].missions.push({
+        id:'ch2.layout.container-float', reward:350,
+        titleEn:'Chapter 2, level 4: Container at the side', titleRu:'Глава 2, уровень 4: Контейнер у борта',
+        descEn:'Place a div with “Cargo” at the left edge using float. Add a paragraph “Port” after it so text can wrap beside the container.',
+        descRu:'Размести div с текстом «Груз» у левого края с помощью float. После контейнера добавь абзац «Причал», чтобы текст мог обтекать его сбоку.',
+        solEn:['<div ','style="float: left;"','>','Cargo','</div>','<p>','Port','</p>'],
+        solRu:['<div ','style="float: left;"','>','Груз','</div>','<p>','Причал','</p>'],
+        dist:['style="float: right;"','</span>']
       });
 
 
@@ -2188,7 +2197,7 @@
           { kind: 'dist', idx: 11, x: 2130, y: 420, r: 42 },
           { kind: 'dist', idx: 12, x: 2130, y: 1260, r: 42 },
           { kind: 'dist', idx: 14, x: 2420, y: 840, r: 42 },
-          { kind: 'dist', idx: 15, x: 2130, y: 1050, r: 42 },
+          { kind: 'dist', idx: 15, x: 2420, y: 1030, r: 42 },
           { kind: 'github', x: 1320, y: 420, r: 38 },
           { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },
@@ -2215,7 +2224,7 @@
           { x: 1620, y: 160, w: 420, h: 170, neon: '#00f0ff', name: 'CSS PALETTE' },
           { x: 2220, y: 160, w: 400, h: 170, neon: '#ff2a85', name: 'BOX MODEL' },
           { x: 1620, y: 540, w: 420, h: 580, neon: '#9d4edd', name: 'FLEXBOX PORT' },
-          { x: 2220, y: 540, w: 400, h: 220, neon: '#ffd166', name: 'GRID ARENA' },
+          { x: 2220, y: 540, w: 400, h: 220, neon: '#ffd166', name: '⚓ CONTAINER PIER', port: true },
           { x: 1620, y: 1400, w: 1000, h: 220, neon: '#ffd700', name: 'ANIMATION ALLEY' }
         ];
 
@@ -2593,10 +2602,19 @@
               ctx.strokeStyle = b.neon;
               ctx.lineWidth = 3;
               ctx.strokeRect(b.x, b.y, b.w, b.h);
+              if (b.port) {
+                const crates = [[b.x + 25,b.y + 40,'#bc446d'],[b.x + 155,b.y + 40,'#3f7798'],[b.x + 285,b.y + 40,'#b97c36'],[b.x + 90,b.y + 105,'#5b8d6a'],[b.x + 220,b.y + 105,'#78599a']];
+                crates.forEach(([x,y,color]) => {
+                  ctx.fillStyle = color; ctx.fillRect(x,y,105,48);
+                  ctx.strokeStyle = '#e2ebf5'; ctx.lineWidth = 2; ctx.strokeRect(x,y,105,48);
+                  ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+                  for (let k = 12; k < 105; k += 13) { ctx.beginPath(); ctx.moveTo(x+k,y+3); ctx.lineTo(x+k,y+45); ctx.stroke(); }
+                });
+              }
               ctx.fillStyle = 'rgba(255,255,255,0.75)';
               ctx.font = '800 12px sans-serif';
               ctx.textAlign = 'center';
-              ctx.fillText(b.name, b.x + b.w / 2, b.y + b.h / 2 + 4);
+              ctx.fillText(b.name, b.x + b.w / 2, b.port ? b.y + 190 : b.y + b.h / 2 + 4);
             });
 
             /* Glowing Checkpoints */

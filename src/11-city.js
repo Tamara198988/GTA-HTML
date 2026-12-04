@@ -110,7 +110,7 @@
           { kind: 'dist', idx: 11, x: 2130, y: 420, r: 42 },
           { kind: 'dist', idx: 12, x: 2130, y: 1260, r: 42 },
           { kind: 'dist', idx: 14, x: 2420, y: 840, r: 42 },
-          { kind: 'dist', idx: 15, x: 2130, y: 1050, r: 42 },
+          { kind: 'dist', idx: 15, x: 2420, y: 1030, r: 42 },
           { kind: 'github', x: 1320, y: 420, r: 38 },
           { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },
@@ -137,7 +137,7 @@
           { x: 1620, y: 160, w: 420, h: 170, neon: '#00f0ff', name: 'CSS PALETTE' },
           { x: 2220, y: 160, w: 400, h: 170, neon: '#ff2a85', name: 'BOX MODEL' },
           { x: 1620, y: 540, w: 420, h: 580, neon: '#9d4edd', name: 'FLEXBOX PORT' },
-          { x: 2220, y: 540, w: 400, h: 220, neon: '#ffd166', name: 'GRID ARENA' },
+          { x: 2220, y: 540, w: 400, h: 220, neon: '#ffd166', name: '⚓ CONTAINER PIER', port: true },
           { x: 1620, y: 1400, w: 1000, h: 220, neon: '#ffd700', name: 'ANIMATION ALLEY' }
         ];
 
@@ -515,10 +515,19 @@
               ctx.strokeStyle = b.neon;
               ctx.lineWidth = 3;
               ctx.strokeRect(b.x, b.y, b.w, b.h);
+              if (b.port) {
+                const crates = [[b.x + 25,b.y + 40,'#bc446d'],[b.x + 155,b.y + 40,'#3f7798'],[b.x + 285,b.y + 40,'#b97c36'],[b.x + 90,b.y + 105,'#5b8d6a'],[b.x + 220,b.y + 105,'#78599a']];
+                crates.forEach(([x,y,color]) => {
+                  ctx.fillStyle = color; ctx.fillRect(x,y,105,48);
+                  ctx.strokeStyle = '#e2ebf5'; ctx.lineWidth = 2; ctx.strokeRect(x,y,105,48);
+                  ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+                  for (let k = 12; k < 105; k += 13) { ctx.beginPath(); ctx.moveTo(x+k,y+3); ctx.lineTo(x+k,y+45); ctx.stroke(); }
+                });
+              }
               ctx.fillStyle = 'rgba(255,255,255,0.75)';
               ctx.font = '800 12px sans-serif';
               ctx.textAlign = 'center';
-              ctx.fillText(b.name, b.x + b.w / 2, b.y + b.h / 2 + 4);
+              ctx.fillText(b.name, b.x + b.w / 2, b.port ? b.y + 190 : b.y + b.h / 2 + 4);
             });
 
             /* Glowing Checkpoints */
