@@ -4922,6 +4922,16 @@
           renderPhoneTabs();
           renderPhoneBody();
           updateAllUI();
+          // Telegram's SDK is optional: the ordinary website also works without it.
+          const telegramApp = window.Telegram && window.Telegram.WebApp;
+          if (telegramApp && telegramApp.initData) {
+            try {
+              telegramApp.ready();
+              telegramApp.expand();
+              if (typeof telegramApp.setHeaderColor === 'function') telegramApp.setHeaderColor('#060916');
+              if (typeof telegramApp.setBackgroundColor === 'function') telegramApp.setBackgroundColor('#060916');
+            } catch (e) {}
+          }
           PortalAdSDK.gameplayStart();
 
           const switchLang = (l) => {
