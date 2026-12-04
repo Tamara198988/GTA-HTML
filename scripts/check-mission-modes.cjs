@@ -16,10 +16,10 @@ assert.equal(ctx.DISTRICTS[1].level,2);
 assert.match(ctx.DISTRICTS[1].topicRu,/Таблицы/);
 assert.equal(ctx.DISTRICTS[1].missions[0].titleRu.startsWith('Миссия 2.1'),true);
 assert.match(ctx.DISTRICTS[3].topicRu,/Оформление/);
-assert.match(ctx.DISTRICTS[2].topicRu,/Перенос строки, жирный текст и курсив/);
+assert.match(ctx.DISTRICTS[2].topicRu,/размеры картинок/);
 assert.match(ctx.DISTRICTS[4].topicRu,/Выравнивание текста/);
 assert.match(ctx.DISTRICTS[5].topicRu,/Структура страницы/);
-assert.equal(ctx.DISTRICTS.reduce((sum,d)=>sum+d.missions.length,0),60);
+assert.equal(ctx.DISTRICTS.reduce((sum,d)=>sum+d.missions.length,0),72);
 assert.equal(ctx.normaliseWrittenCode("<img alt='Car' src='car.png' />"),ctx.normaliseWrittenCode('<img src="car.png" alt="Car">'));
 assert.equal(ctx.normaliseWrittenCode('<p style="color: red; text-align: center">x</p>'),ctx.normaliseWrittenCode('<p style="text-align:center;color:red;">x</p>'));
 Object.assign(ctx.State,{distIdx:0,misIdx:0,lang:'ru',misWriteMode:true,misEarned:0,completedMissions:[]});
@@ -28,7 +28,7 @@ ctx.State.misDraft='<p>draft</p>';
 ctx.State.misWriteMode=false; ctx.renderMissionEditor();
 ctx.State.misWriteMode=true; ctx.renderMissionEditor();
 assert.equal(node('mis-typed-code').value,'<p>draft</p>');
-assert.deepEqual([...ctx.DISTRICTS[2].missions.map(m=>m.id)],['3.break','3.bold','3.emphasis']);
+assert.deepEqual([...ctx.DISTRICTS[2].missions.map(m=>m.id)],['3.break','3.bold','3.emphasis','3.image.width','3.image.size']);
 for (const lang of ['ru','en']) for(let di=0;di<ctx.DISTRICTS.length;di++) {
  for(let mi=0;mi<ctx.DISTRICTS[di].missions.length;mi++) {
   const m=ctx.DISTRICTS[di].missions[mi], sol=lang==='ru'?m.solRu:m.solEn;

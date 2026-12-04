@@ -14,7 +14,7 @@
           'p{font-size:0.9rem;margin:0 0 6px;line-height:1.4;}' +
           'ul,ol{margin:0 0 6px;padding-left:20px;color:#ffd166;font-weight:700;}' +
           'a{color:#00f0ff;font-weight:700;}' +
-          'img{max-width:105px;max-height:72px;border-radius:8px;border:2px solid rgba(255,255,255,0.25);margin-top:4px;}' +
+          'img{max-width:' + (State.distIdx === 2 ? '100%' : '105px') + ';max-height:' + (State.distIdx === 2 ? 'none' : '72px') + ';border-radius:8px;border:2px solid rgba(255,255,255,0.25);margin-top:4px;}' +
           'header{background:#182a4a;padding:8px;}main{padding:8px;background:#10162a;}footer{padding:8px;background:#263455;}' +
           'table{border-collapse:' + (State.distIdx === 3 ? 'separate;border-spacing:4px' : 'collapse') + ';width:100%;background:#10162a;}' +
           'th{border:2px solid #ffd166;padding:6px 8px;background:#1e1b4b;color:#ffd166;}' +
@@ -50,7 +50,7 @@
         const d = DISTRICTS[distIdx];
         const isEn = State.lang === 'en';
 
-        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : 0;
+        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : distIdx === 14 ? 4 : distIdx === 15 ? 5 : 0;
         document.getElementById('brief-pill').textContent = chapter2Level ? (isEn ? 'CHAPTER 2 • LEVEL ' : 'ГЛАВА 2 • УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
         document.getElementById('brief-title').textContent = (chapter2Level ? (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
         document.getElementById('brief-sub').textContent = (isEn ? d.islandEn : d.islandRu) + ' • ' + (isEn ? d.topicEn : d.topicRu);
@@ -382,7 +382,7 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx !== 10) {
-            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 7 : State.distIdx + 1;
+            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 14 : State.distIdx === 14 ? 15 : State.distIdx === 15 ? 7 : State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);

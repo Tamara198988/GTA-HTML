@@ -182,7 +182,7 @@
           btnCity: '🏎️ Drive in City',
           btnGraffiti: 'Graffiti Wall',
           btnGarage: '🔧 HTML Customs Garage',
-          m1Pill: '14 DISTRICTS • 60 MISSIONS',
+          m1Pill: '16 DISTRICTS • 72 MISSIONS',
           m1Title: '🗺️ HTML & CSS Chapters',
           m1Desc: 'Build real code from tiles step by step: 7 HTML districts + 4 CSS districts (colors, box model, Flexbox & animations)!',
           m1Btn: '▶ Continue Missions',
@@ -196,10 +196,10 @@
           m3Desc: 'High-speed HTML & CSS quiz! Outrun the Bug Patrol, keep your streak alive, and boost combo up to x4!',
           m3Rec: 'Record:',
           m3Btn: '▶ Bug Chase',
-          mapHeading: '🗺️ 14 Districts Map — NEON CODE CITY (Progressive)',
+          mapHeading: '🗺️ 16 Districts Map — NEON CODE CITY (Progressive)',
           wheelPill: 'Radio Wheel: R',
           ch1Title: '🏝️ HTML ISLAND — CHAPTER 1: STRUCTURE, TAGS & CASCADE',
-          ch1Pill: '30 missions',
+          ch1Pill: '32 missions',
           ch2Title: '🌉 NEON-CITY CSS — CHAPTER 3: STYLES, FLEXBOX & ANIMATIONS (LEVELS 8–11)',
           ch2Pill: '12 missions • Unlocks after Chapter 2',
           resetBtn: '🗑️ Reset Progress',
@@ -251,7 +251,7 @@
           winSub: 'Awesome coding in «{name}»!',
           winIsland: 'HTML Island cleared! The bridge is open. Visit the optional Code Post on the bridge to learn about GitHub, or keep driving.',
           winNextDist: 'District «{name}» cleared! Unlocked Level {lvl}: «{next}»!',
-          winAll: 'Congratulations! All 14 districts are complete! You are an HTML & CSS Legend 👑!',
+          winAll: 'Congratulations! All 16 districts are complete! You are an HTML & CSS Legend 👑!',
           nextMisBtn: '▶ Next Mission ({n}/{total})',
           nextLvlBtn: '🚀 Level {lvl}: {next}',
           backCityBtn: '🏎️ Back to 2D City',
@@ -333,7 +333,7 @@
           btnCity: '🏎️ Выехать в город',
           btnGraffiti: 'Стена граффити',
           btnGarage: '🔧 Гараж HTML Customs',
-          m1Pill: '14 РАЙОНОВ • 60 МИССИЙ',
+          m1Pill: '16 РАЙОНОВ • 72 МИССИИ',
           m1Title: '🗺️ Главы HTML & CSS',
           m1Desc: 'Собирай код из плиток по нарастающей: 7 районов HTML + 4 района CSS (цвета, рамки, Flexbox и анимации)!',
           m1Btn: '▶ Продолжить миссии',
@@ -347,10 +347,10 @@
           m3Desc: 'Блиц-квиз на скорость по HTML и CSS! Отрывайся от Баг-Патруля, держи серию и разгоняй комбо до x4!',
           m3Rec: 'Рекорд:',
           m3Btn: '▶ Погоня от багов',
-          mapHeading: '🗺️ Карта 14 районов NEON CODE CITY',
+          mapHeading: '🗺️ Карта 16 районов NEON CODE CITY',
           wheelPill: 'Колесо Радио: R',
           ch1Title: '🏝️ ОСТРОВ HTML — ГЛАВА 1: ТЕГИ, СТРУКТУРА И КАСКАД',
-          ch1Pill: '30 миссий',
+          ch1Pill: '32 миссии',
           ch2Title: '🌉 НЕОН-СИТИ CSS — ГЛАВА 3: СТИЛИ, FLEXBOX И АНИМАЦИИ (УРОВНИ 8–11)',
           ch2Pill: '12 миссий • Открывается после главы 2',
           resetBtn: '🗑️ Сбросить прогресс',
@@ -402,7 +402,7 @@
           winSub: 'Отличная работа в районе «{name}»!',
           winIsland: 'Остров HTML пройден! Мост открыт. Загляни на необязательную код-почту на мосту, чтобы узнать о GitHub, или продолжай путь.',
           winNextDist: 'Район «{name}» пройден! Открыт Уровень {lvl}: «{next}»!',
-          winAll: 'Поздравляем! Все 14 районов пройдены! Ты — Легенда HTML & CSS 👑!',
+          winAll: 'Поздравляем! Все 16 районов пройдены! Ты — Легенда HTML & CSS 👑!',
           nextMisBtn: '▶ Следующая миссия ({n}/{total})',
           nextLvlBtn: '🚀 Уровень {lvl}: {next}',
           backCityBtn: '🏎️ Вернуться в 2D-город',
@@ -577,15 +577,18 @@
           id: 2, level: 3, chapter: 'html',
           islandEn: 'HTML Island', islandRu: 'Остров HTML',
           nameEn: 'Bayside Port', nameRu: 'Порт Бэйсайд',
-          topicEn: 'Line breaks, bold and italic text',
-          topicRu: 'Перенос строки, жирный текст и курсив',
-          tags: '<br>, <b>, <i>',
+          topicEn: 'Line breaks, emphasis and image size',
+          topicRu: 'Перенос строки, выделение текста и размеры картинок',
+          tags: '<br>, <b>, <i>, width, height',
           loreEn: 'Welcome to Bayside Port! Learn to move text to a new line and give important words a bold or italic style.',
           loreRu: 'Добро пожаловать в Порт Бэйсайд! Научись переносить текст на новую строку и выделять важные слова жирным шрифтом или курсивом.',
           cards: [
             { tag: '<br>', origEn: 'Line break', origRu: 'Break — перенос', whyEn: '<strong>br</strong> moves the next text to a new line. It is a single tag, so it needs no closing tag.', whyRu: '<strong>br</strong> переносит следующий текст на новую строку. Это одиночный тег: закрывать его не нужно.', ex: '<p>One<br>Two</p>' },
             { tag: '<b>', origEn: 'Bold', origRu: 'Bold — жирный', whyEn: 'Put the important word between the opening and closing <strong>b</strong> tags to make it bold.', whyRu: 'Помести важное слово между открывающим и закрывающим тегами <strong>b</strong>, чтобы сделать его жирным.', ex: '<p><b>Turbo</b></p>' },
-            { tag: '<i>', origEn: 'Italic', origRu: 'Italic — курсив', whyEn: 'Put text between the opening and closing <strong>i</strong> tags to make it italic.', whyRu: 'Помести текст между открывающим и закрывающим тегами <strong>i</strong>, чтобы написать его курсивом.', ex: '<p><i>Neon</i></p>' }
+            { tag: '<i>', origEn: 'Italic', origRu: 'Italic — курсив', whyEn: 'Put text between the opening and closing <strong>i</strong> tags to make it italic.', whyRu: 'Помести текст между открывающим и закрывающим тегами <strong>i</strong>, чтобы написать его курсивом.', ex: '<p><i>Neon</i></p>' },
+            { tag: 'width', origEn: 'Width', origRu: 'Ширина', whyEn: 'CSS width sets how wide an image is. For example, 80px means 80 CSS pixels. A percentage is relative to the containing block.', whyRu: 'CSS-свойство width задаёт ширину картинки. Например, 80px — это 80 CSS-пикселей. Процент задаёт ширину относительно содержащего блока.', ex: '<span>↔ width: 80px;</span>' },
+            { tag: 'height', origEn: 'Height', origRu: 'Высота', whyEn: 'CSS height sets image height. Use px for CSS pixels. Set height to auto to preserve proportions when the width changes; forcing both sizes can stretch an image.', whyRu: 'CSS-свойство height задаёт высоту картинки. В px измеряют CSS-пиксели. Если указать height: auto, пропорции сохранятся при изменении ширины; два заданных размера могут растянуть картинку.', ex: '<span>↕ height: 50px;</span>' },
+            { tag: 'style="…"', origEn: 'Size syntax', origRu: 'Как записать размеры', whyEn: 'Inside the image tag, put CSS in the style attribute. A colon separates property and value; a semicolon separates rules. HTML width and height attributes also exist and use numbers in pixels without px.', whyRu: 'Внутри тега картинки можно записать CSS в атрибуте style. Двоеточие отделяет свойство от значения, точка с запятой разделяет правила. Есть и HTML-атрибуты width и height: в них число пикселей пишут без px.', ex: '<span>width: 80px; height: auto;</span>' }
           ],
           missions: [
             {
@@ -614,6 +617,24 @@
               solEn: ['<p>', '<b>', 'Turbo', '</b>', ' and ', '<i>', 'neon', '</i>', '</p>'],
               solRu: ['<p>', '<b>', 'Турбо', '</b>', ' и ', '<i>', 'неон', '</i>', '</p>'],
               dist: ['<br>', '</h2>']
+            },
+            {
+              id: '3.image.width', reward: 170,
+              titleEn: 'Mission 3.4: Image width', titleRu: 'Миссия 3.4: Ширина картинки',
+              descEn: 'Add car.png with alternative text “Car”. Set its width to 80 CSS pixels and keep its height automatic.',
+              descRu: 'Добавь car.png с описанием «Машина». Задай ширину 80 CSS-пикселей и автоматическую высоту.',
+              solEn: ['<img ', 'src="car.png" ', 'alt="Car" ', 'style="width: 80px; height: auto;"', '>'],
+              solRu: ['<img ', 'src="car.png" ', 'alt="Машина" ', 'style="width: 80px; height: auto;"', '>'],
+              dist: ['style="height: 80px;"', '</img>']
+            },
+            {
+              id: '3.image.size', reward: 180,
+              titleEn: 'Mission 3.5: Image width and height', titleRu: 'Миссия 3.5: Ширина и высота',
+              descEn: 'Add car.png with alternative text “Car”. Set its width to 100 CSS pixels and height to 60 CSS pixels.',
+              descRu: 'Добавь car.png с описанием «Машина». Задай ширину 100 CSS-пикселей и высоту 60 CSS-пикселей.',
+              solEn: ['<img ', 'src="car.png" ', 'alt="Car" ', 'style="width: 100px; height: 60px;"', '>'],
+              solRu: ['<img ', 'src="car.png" ', 'alt="Машина" ', 'style="width: 100px; height: 60px;"', '>'],
+              dist: ['style="width: 60px; height: 100px;"', '</img>']
             }
           ]
         },
@@ -1370,6 +1391,63 @@
         ]
       });
 
+      DISTRICTS.push({
+        id:14, level:4, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
+        nameEn:'Layout Garage', nameRu:'Гараж расположения',
+        topicEn:'Block and inline elements, div and float', topicRu:'Блочные и строчные элементы, div и float',
+        tags:'div, span, display, float, clear',
+        loreEn:'Park page elements in the right places! Learn about blocks, inline content and wrapping text around an image.',
+        loreRu:'Расставим элементы страницы по местам! Узнаем про блоки, строчные элементы и обтекание картинки текстом.',
+        cards:[
+          {tag:'Блочный элемент',origEn:'Block element',origRu:'Блочный элемент',whyEn:'A block normally starts on a new line and fills the available width when its width is auto. Examples include div, p and headings.',whyRu:'Блочный элемент обычно начинается с новой строки и при автоматической ширине занимает доступную ширину. Примеры: div, p и заголовки.',ex:'<div style="background:#27446a;padding:5px">Первый блок</div><div style="background:#4a285a;padding:5px">Второй блок</div>'},
+          {tag:'Строчный элемент',origEn:'Inline element',origRu:'Строчный элемент',whyEn:'Inline content flows within a line with surrounding text. Examples include span, links and bold text. Elements may wrap to another line when needed.',whyRu:'Строчный элемент располагается в строке рядом с текстом. Примеры: span, ссылки и выделенный текст. При нехватке места строка может переноситься.',ex:'<span>Текст <span style="color:#ff2a85">рядом</span> в строке</span>'},
+          {tag:'<div> и <span>',origEn:'Containers',origRu:'Контейнеры',whyEn:'div groups block content; span groups a fragment within a line. Neither provides special meaning by itself; choose a meaningful element when one fits.',whyRu:'div объединяет содержимое в блок, а span — фрагмент внутри строки. Сами по себе они не добавляют смысл: если подходит смысловой тег, лучше выбрать его.',ex:'<div style="border:2px solid cyan;padding:5px">div: текст <span style="color:#ffd166">и span</span></div>'},
+          {tag:'display',origEn:'Display mode',origRu:'Режим отображения',whyEn:'CSS display controls how an element participates in layout. For example, block and inline can change its outer display type.',whyRu:'Свойство CSS display управляет участием элемента в расположении. Например, block и inline могут изменить внешний тип отображения.',ex:'<span>display: block / inline</span>'},
+          {tag:'float: left / right',origEn:'Text wrapping',origRu:'Обтекание',whyEn:'float moves an element toward the left or right edge of its container so surrounding inline content can wrap alongside it. none is the default.',whyRu:'float прижимает элемент к левому или правому краю контейнера, чтобы текст мог обтекать его сбоку. Значение none — обычное состояние.',ex:'<div style="overflow:auto"><span style="float:left;background:#ff2a85;padding:5px;margin-right:6px">🖼️</span>Текст обтекает картинку сбоку.</div>'},
+          {tag:'clear: both',origEn:'Stop wrapping',origRu:'Отмена обтекания',whyEn:'clear: both places an element below preceding left and right floats. For modern general layouts, Flexbox or Grid is usually more suitable than float.',whyRu:'clear: both размещает элемент ниже предшествующих плавающих элементов с обеих сторон. Для общей компоновки страницы сейчас чаще подходят Flexbox или Grid.',ex:'<span>🖼️ текст → новая строка ниже</span>'}
+        ],
+        missions:[
+          {id:'ch2.layout.div',reward:300,titleEn:'Chapter 2, level 4: A block',titleRu:'Глава 2, уровень 4: Создай блок',descEn:'Create a div containing the paragraph “Garage”.',descRu:'Создай блок div и помести в него абзац «Гараж».',
+           solEn:['<div>','<p>','Garage','</p>','</div>'],solRu:['<div>','<p>','Гараж','</p>','</div>'],dist:['<span>','</span>']},
+          {id:'ch2.layout.span',reward:310,titleEn:'Chapter 2, level 4: Inline text',titleRu:'Глава 2, уровень 4: Фрагмент строки',descEn:'Create a paragraph “Neon City” and wrap only “City” in a span.',descRu:'Создай абзац «Неон Город» и оберни только слово «Город» в span.',
+           solEn:['<p>','Neon ','<span>','City','</span>','</p>'],solRu:['<p>','Неон ','<span>','Город','</span>','</p>'],dist:['<div>','</div>']},
+          {id:'ch2.layout.left',reward:320,titleEn:'Chapter 2, level 4: Image on the left',titleRu:'Глава 2, уровень 4: Картинка слева',descEn:'Place car.png with alternative text “Car” on the left so the paragraph “Neon road” wraps alongside it.',descRu:'Размести картинку car.png с описанием «Машина» слева, чтобы абзац «Неоновая дорога» обтекал её сбоку.',
+           solEn:['<img ','src="car.png" ','alt="Car" ','style="float: left;"','>','<p>','Neon road','</p>'],solRu:['<img ','src="car.png" ','alt="Машина" ','style="float: left;"','>','<p>','Неоновая дорога','</p>'],dist:['style="float: right;"','</img>']},
+          {id:'ch2.layout.right',reward:330,titleEn:'Chapter 2, level 4: Image on the right',titleRu:'Глава 2, уровень 4: Картинка справа',descEn:'Place car.png with alternative text “Car” on the right and add the paragraph “City route”.',descRu:'Размести картинку car.png с описанием «Машина» справа и добавь абзац «Городской маршрут».',
+           solEn:['<img ','src="car.png" ','alt="Car" ','style="float: right;"','>','<p>','City route','</p>'],solRu:['<img ','src="car.png" ','alt="Машина" ','style="float: right;"','>','<p>','Городской маршрут','</p>'],dist:['style="float: left;"','</img>']},
+          {id:'ch2.layout.clear',reward:340,titleEn:'Chapter 2, level 4: Below the image',titleRu:'Глава 2, уровень 4: Ниже картинки',descEn:'Float car.png left with alternative text “Car”, then place paragraph “Finish” below the float using clear on both sides.',descRu:'Размести car.png слева с описанием «Машина», а затем помести абзац «Финиш» ниже картинки с помощью clear для обеих сторон.',
+           solEn:['<img ','src="car.png" ','alt="Car" ','style="float: left;"','>','<p ','style="clear: both;"','>','Finish','</p>'],solRu:['<img ','src="car.png" ','alt="Машина" ','style="float: left;"','>','<p ','style="clear: both;"','>','Финиш','</p>'],dist:['style="clear: none;"','style="float: right;"']}
+        ]
+      });
+
+      DISTRICTS.push({
+        id:15, level:5, chapter:'borders', islandEn:'Chapter 2', islandRu:'Глава 2',
+        nameEn:'Container Paint Shop', nameRu:'Мастерская контейнеров',
+        topicEn:'Size, border and background of a div', topicRu:'Размеры, рамка и цвет фона контейнера div',
+        tags:'div, width, height, border, background-color',
+        loreEn:'Customize a container in the paint shop: set its size, draw a border and fill its background.',
+        loreRu:'В мастерской оформим контейнер: зададим его размеры, нарисуем рамку и зальём фон цветом.',
+        cards:[
+          {tag:'<div>',origEn:'Block container',origRu:'Блочный контейнер',whyEn:'div groups content into a block. Give it a style to change its appearance.',whyRu:'div объединяет содержимое в блок. Оформление контейнера можно задать с помощью CSS.',ex:'<div style="background:#294267;padding:5px">Контейнер</div>'},
+          {tag:'width · height',origEn:'Width and height',origRu:'Ширина и высота',whyEn:'width sets the width and height sets the height. CSS px denotes CSS pixels; percentages depend on the containing block.',whyRu:'width задаёт ширину, height — высоту. В CSS единица px означает CSS-пиксели; проценты зависят от содержащего блока.',ex:'<div style="width:120px;height:35px;background:#274b70">120 × 35</div>'},
+          {tag:'border',origEn:'Border',origRu:'Рамка',whyEn:'A border combines width, style and color: 2px is thickness, solid is a solid line and cyan is a color.',whyRu:'Рамка может объединять толщину, вид линии и цвет: 2px — толщина, solid — сплошная линия, cyan — цвет.',ex:'<div style="border:2px solid cyan;padding:5px">Рамка</div>'},
+          {tag:'background-color',origEn:'Background color',origRu:'Цвет фона',whyEn:'background-color fills the background of an element. It does not change the text color; color controls text.',whyRu:'background-color задаёт цвет фона элемента. Цвет букв задаётся отдельно свойством color.',ex:'<div style="background-color:#833a77;padding:5px">Цветной фон</div>'},
+          {tag:'style="…"',origEn:'Multiple CSS declarations',origRu:'Несколько свойств',whyEn:'Put multiple declarations in one style attribute. A colon separates property and value, semicolons separate declarations.',whyRu:'Несколько свойств записывают в одном атрибуте style. Двоеточие отделяет свойство от значения, точки с запятой разделяют правила.',ex:'<span>width: …; height: …;</span>'}
+        ],
+        missions:[
+          {id:'ch2.box.width',reward:350,titleEn:'Chapter 2, level 5: Container width',titleRu:'Глава 2, уровень 5: Ширина контейнера',descEn:'Create a div with “Garage” and set its width to 140 CSS pixels.',descRu:'Создай div с текстом «Гараж» и задай ему ширину 140 CSS-пикселей.',
+           solEn:['<div ','style="width: 140px;"','>','Garage','</div>'],solRu:['<div ','style="width: 140px;"','>','Гараж','</div>'],dist:['style="height: 140px;"','</span>']},
+          {id:'ch2.box.size',reward:360,titleEn:'Chapter 2, level 5: Container dimensions',titleRu:'Глава 2, уровень 5: Ширина и высота',descEn:'Create a div with “Box”, width 140px and height 60px.',descRu:'Создай div с текстом «Коробка», шириной 140px и высотой 60px.',
+           solEn:['<div ','style="width: 140px; height: 60px;"','>','Box','</div>'],solRu:['<div ','style="width: 140px; height: 60px;"','>','Коробка','</div>'],dist:['style="width: 60px; height: 140px;"','</span>']},
+          {id:'ch2.box.border',reward:370,titleEn:'Chapter 2, level 5: Border',titleRu:'Глава 2, уровень 5: Рамка контейнера',descEn:'Create a div with “Neon” and a solid cyan border 2px thick.',descRu:'Создай div с текстом «Неон» и сплошной голубой рамкой cyan толщиной 2px.',
+           solEn:['<div ','style="border: 2px solid cyan;"','>','Neon','</div>'],solRu:['<div ','style="border: 2px solid cyan;"','>','Неон','</div>'],dist:['style="background-color: cyan;"','</span>']},
+          {id:'ch2.box.background',reward:380,titleEn:'Chapter 2, level 5: Background',titleRu:'Глава 2, уровень 5: Заливка контейнера',descEn:'Create a div with “City” and a navy background.',descRu:'Создай div с текстом «Город» и тёмно-синим фоном navy.',
+           solEn:['<div ','style="background-color: navy;"','>','City','</div>'],solRu:['<div ','style="background-color: navy;"','>','Город','</div>'],dist:['style="color: navy;"','</span>']},
+          {id:'ch2.box.combine',reward:400,titleEn:'Chapter 2, level 5: Complete container',titleRu:'Глава 2, уровень 5: Готовый контейнер',descEn:'Create a div with “Garage”, width 140px, height 60px, a solid cyan 2px border and navy background.',descRu:'Создай div «Гараж» шириной 140px и высотой 60px, со сплошной рамкой cyan толщиной 2px и фоном navy.',
+           solEn:['<div ','style="width: 140px; height: 60px; border: 2px solid cyan; background-color: navy;"','>','Garage','</div>'],solRu:['<div ','style="width: 140px; height: 60px; border: 2px solid cyan; background-color: navy;"','>','Гараж','</div>'],dist:['style="color: cyan;"','</span>']}
+        ]
+      });
+
 
       /* ==================== 5. BUG HACK (10 TASKS) & BUG CHASE ==================== */
       const BUG_TASKS = [
@@ -1598,8 +1676,10 @@
         if (idx === 13) return isDistCompleted(5) || State.legacyUnlockedThrough >= 6;
         if (idx === 11) return firstChapterWrittenComplete() && isDistCompleted(6);
         if (idx === 12) return firstChapterWrittenComplete() && isDistCompleted(11);
+        if (idx === 14) return firstChapterWrittenComplete() && isDistCompleted(12);
+        if (idx === 15) return firstChapterWrittenComplete() && isDistCompleted(14);
         if (idx === 0 || idx <= State.legacyUnlockedThrough) return true;
-        if (idx === 7) return isDistCompleted(12);
+        if (idx === 7) return isDistCompleted(15);
         return isDistCompleted(idx - 1);
       }
 
@@ -1918,7 +1998,7 @@
           { id: 'first_step', titleEn: 'First Step', titleRu: 'Первый шаг', descEn: 'Completed District 1 (Palm Beach)!', descRu: 'Пройден 1-й район (Пальмовый Пляж)!', reward: 250, svg: badgeSvg('#ff2a85', '#ffd166', '<text x="70" y="84" text-anchor="middle" font-size="48">🌴</text>'), check: () => isDistCompleted(0) },
           { id: 'html_master', titleEn: 'HTML Master (Stage 1)', titleRu: 'Мастер HTML (Этап 1)', descEn: 'Completed all 7 districts of HTML Island!', descRu: 'Пройдены все 7 районов Острова HTML!', reward: 500, svg: badgeSvg('#00f0ff', '#1d4ed8', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="22" fill="#ffd166">&lt;HTML&gt;</text>'), check: () => [0,1,2,3,4,5,6].every(i => isDistCompleted(i)) },
           { id: 'css_designer', titleEn: 'Neon-City Designer', titleRu: 'Дизайнер Неон-Сити', descEn: 'Completed District 8 (Palette District CSS)!', descRu: 'Пройден первый район CSS (Район Палитры)!', reward: 300, svg: badgeSvg('#9d4edd', '#ff2a85', '<text x="70" y="78" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="24" fill="#00f0ff">{CSS}</text>'), check: () => isDistCompleted(7) },
-          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 14 districts!', descRu: 'Пройдены все 14 районов!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
+          { id: 'all_levels', titleEn: 'HTML & CSS Legend', titleRu: 'Легенда HTML & CSS', descEn: 'Completed all 16 districts!', descRu: 'Пройдены все 16 районов!', reward: 1000, svg: badgeSvg('#ffd700', '#ff7b00', '<text x="70" y="84" text-anchor="middle" font-size="50">👑</text>'), check: () => getCapturedCount() >= DISTRICTS.length },
           { id: 'millionaire', titleEn: 'Millionaire', titleRu: 'Миллионер', descEn: 'Accumulated $10,000 in game cash!', descRu: 'Накоплено $10,000 игрового кэша!', reward: 500, svg: badgeSvg('#4cd137', '#065f46', '<text x="70" y="85" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="48" fill="#ffd700">$</text>'), check: () => State.cash >= 10000 },
           { id: 'garage_king', titleEn: 'Garage King', titleRu: 'Король гаража', descEn: 'Bought all paints and neon underglows in HTML Customs!', descRu: 'Куплены все раскраски кузова и неон в HTML Customs!', reward: 500, svg: badgeSvg('#ffd166', '#ff2a85', '<text x="70" y="84" text-anchor="middle" font-size="48">🏎️</text>'), check: () => ['color:#ff2a85','color:#00f0ff','color:#4cd137','color:#9d4edd','color:#f59e0b','underglow:#00f0ff','underglow:#ff2a85','underglow:#4cd137','underglow:#ffd700'].every(t => State.garage.owned.includes(t)) },
           { id: 'five_stars', titleEn: 'Five Stars', titleRu: 'Пять звёзд', descEn: 'Reached the maximum ★★★★★ rating!', descRu: 'Получен максимальный рейтинг ★★★★★!', reward: 350, svg: badgeSvg('#1e1b4b', '#7c3aed', '<text x="70" y="84" text-anchor="middle" font-size="48">⭐</text>'), check: () => getStarsCount() >= 5 },
@@ -2107,6 +2187,8 @@
           { kind: 'dist', idx: 6, x: 1630, y: 420, r: 42 },
           { kind: 'dist', idx: 11, x: 2130, y: 420, r: 42 },
           { kind: 'dist', idx: 12, x: 2130, y: 1260, r: 42 },
+          { kind: 'dist', idx: 14, x: 2420, y: 840, r: 42 },
+          { kind: 'dist', idx: 15, x: 2130, y: 1050, r: 42 },
           { kind: 'github', x: 1320, y: 420, r: 38 },
           { kind: 'github', x: 1320, y: 1260, r: 38 },
           { kind: 'dist', idx: 7, x: 1840, y: 420, r: 46 },
@@ -2743,7 +2825,7 @@
           'p{font-size:0.9rem;margin:0 0 6px;line-height:1.4;}' +
           'ul,ol{margin:0 0 6px;padding-left:20px;color:#ffd166;font-weight:700;}' +
           'a{color:#00f0ff;font-weight:700;}' +
-          'img{max-width:105px;max-height:72px;border-radius:8px;border:2px solid rgba(255,255,255,0.25);margin-top:4px;}' +
+          'img{max-width:' + (State.distIdx === 2 ? '100%' : '105px') + ';max-height:' + (State.distIdx === 2 ? 'none' : '72px') + ';border-radius:8px;border:2px solid rgba(255,255,255,0.25);margin-top:4px;}' +
           'header{background:#182a4a;padding:8px;}main{padding:8px;background:#10162a;}footer{padding:8px;background:#263455;}' +
           'table{border-collapse:' + (State.distIdx === 3 ? 'separate;border-spacing:4px' : 'collapse') + ';width:100%;background:#10162a;}' +
           'th{border:2px solid #ffd166;padding:6px 8px;background:#1e1b4b;color:#ffd166;}' +
@@ -2779,7 +2861,7 @@
         const d = DISTRICTS[distIdx];
         const isEn = State.lang === 'en';
 
-        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : 0;
+        const chapter2Level = distIdx === 6 ? 1 : distIdx === 11 ? 2 : distIdx === 12 ? 3 : distIdx === 14 ? 4 : distIdx === 15 ? 5 : 0;
         document.getElementById('brief-pill').textContent = chapter2Level ? (isEn ? 'CHAPTER 2 • LEVEL ' : 'ГЛАВА 2 • УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT BRIEFING • LEVEL ' : 'БРИФИНГ РАЙОНА • УРОВЕНЬ ') + d.level + ' / 11';
         document.getElementById('brief-title').textContent = (chapter2Level ? (isEn ? 'LEVEL ' : 'УРОВЕНЬ ') + chapter2Level : (isEn ? 'DISTRICT ' : 'РАЙОН ') + d.level) + ': «' + (isEn ? d.nameEn : d.nameRu).toUpperCase() + '»';
         document.getElementById('brief-sub').textContent = (isEn ? d.islandEn : d.islandRu) + ' • ' + (isEn ? d.topicEn : d.topicRu);
@@ -3111,7 +3193,7 @@
           if (State.misIdx < d.missions.length - 1) {
             btns.push({ label: tr('nextMisBtn', { n: State.misIdx + 2, total: d.missions.length }), cls: 'btn-green', fn: () => { State.misIdx++; loadMission(); } });
           } else if (State.distIdx !== 10) {
-            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 7 : State.distIdx + 1;
+            const nextIdx = State.distIdx === 5 ? 13 : State.distIdx === 13 ? 6 : State.distIdx === 6 ? 11 : State.distIdx === 11 ? 12 : State.distIdx === 12 ? 14 : State.distIdx === 14 ? 15 : State.distIdx === 15 ? 7 : State.distIdx + 1;
             const nxt = DISTRICTS[nextIdx];
             const nxtName = isEn ? nxt.nameEn : nxt.nameRu;
             const triggerMidgame = (d.level === 3 || d.level === 6);
@@ -4404,7 +4486,7 @@
               '<div class="dist-tags">' + d.tags.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
               artHtml +
               '<button type="button" class="arc-btn btn-sm ' + (cap ? 'btn-green' : unl ? (d.chapter === 'css' ? 'btn-cyan' : '') : 'btn-dark') + '" style="width:100%;" ' + (!unl ? 'disabled' : '') + '>' +
-                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : (idx === 11 || idx === 12 || idx === 7) ? (isEn ? '🔒 COMPLETE THE PREVIOUS LEVEL' : '🔒 ПРОЙДИ ПРЕДЫДУЩИЙ УРОВЕНЬ') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
+                (!unl ? (idx === 6 ? (isEn ? '🔒 WRITE ALL CHAPTER 1 MISSIONS' : '🔒 НАПИШИ ВСЕ ЗАДАНИЯ ГЛАВЫ 1') : (idx === 11 || idx === 12 || idx === 14 || idx === 15 || idx === 7) ? (isEn ? '🔒 COMPLETE THE PREVIOUS LEVEL' : '🔒 ПРОЙДИ ПРЕДЫДУЩИЙ УРОВЕНЬ') : tr('passPrev') + (d.level - 1)) : cap ? tr('replay') : tr('takeMissions')) +
               '</button>' +
             '</div>';
 
@@ -4703,7 +4785,7 @@
 
           bindClick('btn-mode-missions', () => {
             AudioEngine.click();
-            let idx = [0,1,2,3,4,5,13,6,11,12,7,8,9,10].find(i => isDistUnlocked(i) && !isDistCompleted(i));
+            let idx = [0,1,2,3,4,5,13,6,11,12,14,15,7,8,9,10].find(i => isDistUnlocked(i) && !isDistCompleted(i));
             if (idx === undefined) idx = -1;
             if (idx < 0) idx = 0;
             openBriefing(idx, false);
