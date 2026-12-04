@@ -1,6 +1,43 @@
       /* ==================== 2. PORTAL AD SDK BRIDGE (CrazyGames / GamePix / Poki + QA Fallback) ==================== */
       const PortalAdSDK = (() => {
         let adRunning = false;
+        // Public ad-unit IDs from the site owner's Yandex Advertising Network account.
+        // Leave blank until approved Rewarded units exist for each platform.
+        const yandexRewarded = { desktop: '', touch: '' };
+        let yandexLoading = null;
+
+        function loadYandex() {
+          if (window.Ya && window.Ya.Context && window.Ya.Context.AdvManager) return Promise.resolve(window.Ya.Context.AdvManager);
+          if (yandexLoading) return yandexLoading;
+          yandexLoading = new Promise((resolve, reject) => {
+            window.yaContextCb = window.yaContextCb || [];
+            const script = document.createElement('script');
+            let settled = false;
+            const finishLoad = (error) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              if (error) { script.remove(); reject(error); }
+              else resolve(window.Ya.Context.AdvManager);
+            };
+            const timer = setTimeout(() => finishLoad(new Error('Ad loader timed out')), 12000);
+            window.yaContextCb.push(() => {
+              if (window.Ya && window.Ya.Context && window.Ya.Context.AdvManager) finishLoad(null);
+              else finishLoad(new Error('Ad manager unavailable'));
+            });
+            script.async = true;
+            script.src = 'https://yandex.ru/ads/system/context.js';
+            script.onerror = () => finishLoad(new Error('Ad loader unavailable'));
+            document.head.appendChild(script);
+          }).catch(error => { yandexLoading = null; throw error; });
+          return yandexLoading;
+        }
+
+        function hasRewardedProvider() {
+          return !!((window.CrazyGames && window.CrazyGames.SDK && window.CrazyGames.SDK.ad) ||
+            (window.GamePix && typeof window.GamePix.rewardAd === 'function') ||
+            yandexRewarded.desktop || yandexRewarded.touch);
+        }
 
         function notifyGameplayStart() {
           try {
@@ -74,7 +111,12 @@
           notifyGameplayStop();
           AudioEngine.pauseForSystem();
 
+          let finished = false;
+          let renderTimeout = null;
           const finish = (success) => {
+            if (finished) return;
+            finished = true;
+            if (renderTimeout) clearTimeout(renderTimeout);
             adRunning = false;
             AudioEngine.resumeFromSystem();
             notifyGameplayStart();
@@ -90,26 +132,41 @@
               });
               return;
             }
-            if (window.GamePix && typeof window.GamePix.interstitialAd === 'function') {
-              const call = type === 'rewarded' && typeof window.GamePix.rewardAd === 'function'
-                ? window.GamePix.rewardAd()
-                : window.GamePix.interstitialAd();
+            if (window.GamePix && (type === 'rewarded' ? typeof window.GamePix.rewardAd === 'function' : typeof window.GamePix.interstitialAd === 'function')) {
+              const call = type === 'rewarded' ? window.GamePix.rewardAd() : window.GamePix.interstitialAd();
               if (call && typeof call.then === 'function') {
-                call.then(() => finish(true)).catch(() => finish(false));
+                call.then(result => finish(type !== 'rewarded' || result === true || !!(result && result.success === true))).catch(() => finish(false));
                 return;
               }
             }
           } catch (e) {}
 
-          runSimulatedAd(type, finish);
+          if (type === 'rewarded' && (yandexRewarded.desktop || yandexRewarded.touch)) {
+            loadYandex().then(manager => {
+              const platform = manager.getPlatform();
+              const blockId = yandexRewarded[platform];
+              if (!blockId) { finish(false); return; }
+              renderTimeout = setTimeout(() => finish(false), 20000);
+              manager.render({
+                blockId, type: 'rewarded', platform,
+                onRewarded: rewarded => finish(rewarded === true),
+                onError: error => { if (!error || error.type === 'error') finish(false); },
+                onRender: () => { clearTimeout(renderTimeout); renderTimeout = null; }
+              });
+            }).catch(() => finish(false));
+            return;
+          }
+          finish(false);
         }
 
         return {
           isAdActive: () => adRunning,
+          hasRewardedProvider,
           showRewarded: (cb) => requestAd('rewarded', cb),
           showMidgame: (cb) => requestAd('midgame', cb),
           gameplayStart: notifyGameplayStart,
           gameplayStop: notifyGameplayStop
         };
       })();
+
 

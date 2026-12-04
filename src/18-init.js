@@ -93,6 +93,11 @@
             AudioEngine.click();
             PortalAdSDK.showRewarded((ok) => {
               if (ok && !State.misSolved) applyNextTileHint(true);
+              else if (!ok) {
+                const fb = document.getElementById('mis-feedback');
+                fb.className = 'feedback-box fb-info';
+                fb.textContent = State.lang === 'en' ? 'An ad is not available right now. Please try again later.' : 'Реклама сейчас недоступна. Попробуй позже.';
+              }
             });
           });
 

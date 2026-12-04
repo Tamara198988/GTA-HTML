@@ -137,6 +137,10 @@
               const fb = document.getElementById('gar-feedback');
               fb.className = 'feedback-box fb-ok';
               fb.textContent = tr('adCashAwarded');
+            } else {
+              const fb = document.getElementById('gar-feedback');
+              fb.className = 'feedback-box fb-info';
+              fb.textContent = State.lang === 'en' ? 'An ad is not available right now. Please try again later.' : 'Реклама сейчас недоступна. Попробуй позже.';
             }
           });
         });
@@ -160,4 +164,5 @@
           refresh: renderShop
         };
       })();
+
 

@@ -249,6 +249,7 @@
         }
         setTxt('btn-mis-check', 'btnCheck');
         setTxt('btn-mis-ad-hint', 'btnAdHint');
+        if (!PortalAdSDK.hasRewardedProvider()) document.getElementById('btn-mis-ad-hint').textContent = isEn ? '🎬 Ad temporarily unavailable' : '🎬 Реклама пока недоступна';
         setTxt('btn-mis-hint', 'btnHint');
         setTxt('btn-mis-undo', 'btnUndo');
         setTxt('btn-mis-clear', 'btnClear');
@@ -264,6 +265,7 @@
         setTxt('gar-pill-title', 'garTitle');
         setTxt('gar-cash-lbl', 'garCash');
         setTxt('btn-gar-ad-cash', 'garAdCashBtn');
+        if (!PortalAdSDK.hasRewardedProvider()) document.getElementById('btn-gar-ad-cash').textContent = isEn ? '🎬 Ad temporarily unavailable' : '🎬 Реклама пока недоступна';
         setTxt('gar-stage-cap', 'garStageCap');
         setTxt('btn-gar-rev', 'garRev');
         setTxt('btn-gar-drive', 'garDrive');
