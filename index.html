@@ -14,7 +14,14 @@
   <title>NEON CODE CITY: HTML &amp; CSS ARCADE</title>
   <!-- Yandex Advertising Network: loader shared by the existing banner and future ad units. -->
   <script>window.yaContextCb = window.yaContextCb || [];</script>
-  <script src="https://yandex.ru/ads/system/context.js" async></script>
+  <script>
+    if (!new URLSearchParams(location.search).has('author') || new URLSearchParams(location.search).get('author') !== '1') {
+      const adLoader = document.createElement('script');
+      adLoader.async = true;
+      adLoader.src = 'https://yandex.ru/ads/system/context.js';
+      document.head.appendChild(adLoader);
+    }
+  </script>
   <link rel="stylesheet" href="./assets/styles.css?v=6">
 </head>
 <body>
@@ -186,6 +193,10 @@
       </details>
 
       <section class="arc-panel">
+        <div id="author-mode-notice" class="hidden" style="margin-bottom:14px;padding:12px;border:2px solid #ffd166;border-radius:10px;color:#fff;background:#20203a;line-height:1.5;">
+          🛠️ <strong>Режим автора:</strong> все уровни открыты. Результаты проверки сохраняются отдельно от обычной игры.
+          <a href="./" style="display:inline-block;margin-left:8px;color:#00f0ff;font-weight:800;">Вернуться в обычную игру</a>
+        </div>
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
           <h2 id="map-heading" style="font-size: 1.15rem; font-weight: 900; color: var(--yellow); text-transform: uppercase;">
             🗺️ 11 Districts Map — NEON CODE CITY (Progressive)
@@ -215,7 +226,7 @@
         <!-- Existing Yandex banner; it displays only when the site and block are approved and an ad is available. -->
         <div id="yandex_rtb_R-A-20538270-1"></div>
         <script>
-          window.yaContextCb.push(function () {
+          if (new URLSearchParams(location.search).get('author') !== '1') window.yaContextCb.push(function () {
             Ya.Context.AdvManager.render({
               blockId: 'R-A-20538270-1',
               renderTo: 'yandex_rtb_R-A-20538270-1'
@@ -363,6 +374,10 @@
 
     <!-- ==================== MISSION BUILDER ==================== -->
     <section id="view-missions" class="hidden">
+      <div id="author-mission-picker" class="arc-panel hidden" style="padding:10px 14px;margin-bottom:12px;">
+        <label for="author-mission-select" id="author-mission-label" style="font-weight:800;color:#ffd166;">🛠️ Выбрать задание для проверки:</label>
+        <select id="author-mission-select" style="max-width:100%;margin:6px 0;padding:8px;background:#111b32;color:#fff;border:1px solid #00f0ff;border-radius:6px;"></select>
+      </div>
       <div class="mode-top-bar mission-progress">
         <span class="arc-pill" id="mis-badge">LEVEL 1 • MISSION 1/3</span>
         <div class="prog-track"><div class="prog-fill" id="mis-prog"></div></div>
@@ -740,9 +755,11 @@
 
   <script>
     // Count online page opens; analytics failure must never block the game.
-    fetch('https://neon-city-counter.tagadza89.workers.dev/visit', {
-      method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true
-    }).catch(() => {});
+    if (new URLSearchParams(location.search).get('author') !== '1') {
+      fetch('https://neon-city-counter.tagadza89.workers.dev/visit', {
+        method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true
+      }).catch(() => {});
+    }
   </script>
   <script src="./assets/app.js?v=6"></script>
   <script>

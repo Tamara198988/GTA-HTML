@@ -105,7 +105,7 @@
         const chapterOne = [...DISTRICTS.slice(0, 6), DISTRICTS[13]].flatMap(d => d.missions);
         const written = chapterOne.filter(m => State.manualCompletedMissions.includes(m.id)).length;
         document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDERS AND LISTS' : '🌉 ГЛАВА 2 — РАМКИ И СПИСКИ';
-        document.getElementById('ch2-new-status').textContent = isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;
+        document.getElementById('ch2-new-status').textContent = AUTHOR_MODE ? (isEn ? 'Author mode: all levels unlocked' : 'Режим автора: все уровни открыты') : isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;
 
         DISTRICTS.forEach((d, idx) => {
           const unl = isDistUnlocked(idx);
@@ -298,7 +298,7 @@
 
 
       function initTour() {
-        const storageKey = 'neon_code_city_intro_v1';
+        const storageKey = AUTHOR_MODE ? 'neon_code_city_author_intro_v1' : 'neon_code_city_intro_v1';
         const overlay = document.getElementById('tour-overlay');
         const spotlight = document.getElementById('tour-spotlight');
         const shade = document.getElementById('tour-shade');
@@ -385,7 +385,7 @@
           if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
           else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
         }, true);
-        if (!SafeStore.get(storageKey)) openTour();
+        if (!AUTHOR_MODE && !SafeStore.get(storageKey)) openTour();
       }
 
 

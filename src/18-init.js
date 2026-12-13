@@ -6,6 +6,17 @@
           renderPhoneTabs();
           renderPhoneBody();
           updateAllUI();
+          if (AUTHOR_MODE) {
+            document.getElementById('author-mode-notice').classList.remove('hidden');
+            document.getElementById('author-mission-select').addEventListener('change', event => {
+              const index = Number(event.target.value);
+              const missions = DISTRICTS[State.distIdx].missions;
+              if (Number.isInteger(index) && index >= 0 && index < missions.length) {
+                State.misIdx = index;
+                loadMission();
+              }
+            });
+          }
           // Telegram's SDK is optional: the ordinary website also works without it.
           const telegramApp = window.Telegram && window.Telegram.WebApp;
           if (telegramApp && telegramApp.initData) {

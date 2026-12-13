@@ -154,6 +154,7 @@
         }
 
         function requestAd(type, onRewardOrDone) {
+          if (typeof AUTHOR_MODE !== 'undefined' && AUTHOR_MODE) { if (onRewardOrDone) onRewardOrDone(false); return; }
           if (adRunning) return;
           adRunning = true;
           notifyGameplayStop();
@@ -1698,7 +1699,8 @@
 
 
       /* ==================== 7. GAME STATE & STORAGE ==================== */
-      const SAVE_KEY = 'neon_code_city_portal_v1';
+      const AUTHOR_MODE = typeof window !== 'undefined' && !!window.location && /(?:^|[?&])author=1(?:&|$)/.test(window.location.search || '');
+      const SAVE_KEY = AUTHOR_MODE ? 'neon_code_city_author_v1' : 'neon_code_city_portal_v1';
 
       function defaultGarage() {
         return {
@@ -1712,7 +1714,7 @@
       }
 
       const State = {
-        lang: 'en',
+        lang: AUTHOR_MODE ? 'ru' : 'en',
         cash: 0,
         completedMissions: [],
         legacyUnlockedThrough: 0,
@@ -1825,6 +1827,7 @@
       }
 
       function isDistUnlocked(idx) {
+        if (AUTHOR_MODE) return !!DISTRICTS[idx];
         if (idx === 6) return firstChapterWrittenComplete();
         if (idx === 13) return isDistCompleted(5) || State.legacyUnlockedThrough >= 6;
         if (idx === 11) return firstChapterWrittenComplete() && isDistCompleted(6);
@@ -1840,6 +1843,7 @@
       }
 
       function firstChapterWrittenComplete() {
+        if (AUTHOR_MODE) return true;
         return [...DISTRICTS.slice(0, 6), DISTRICTS[13]].every(d => d.missions.every(m => State.manualCompletedMissions.includes(m.id)));
       }
 
@@ -3064,7 +3068,7 @@
       function startDistrictMissions(distIdx) {
         State.distIdx = distIdx;
         const d = DISTRICTS[distIdx];
-        const nextM = d.missions.findIndex(m => !State.completedMissions.includes(m.id));
+        const nextM = typeof AUTHOR_MODE !== 'undefined' && AUTHOR_MODE ? 0 : d.missions.findIndex(m => !State.completedMissions.includes(m.id));
         State.misIdx = nextM >= 0 ? nextM : 0;
         State.misEarned = 0;
         showView('missions');
@@ -3137,6 +3141,20 @@
         const m = d.missions[State.misIdx];
         const isEn = State.lang === 'en';
         const sol = isEn ? m.solEn : m.solRu;
+        if (typeof AUTHOR_MODE !== 'undefined' && AUTHOR_MODE) {
+          const picker = document.getElementById('author-mission-picker');
+          const select = document.getElementById('author-mission-select');
+          picker.classList.remove('hidden');
+          document.getElementById('author-mission-label').textContent = isEn ? '🛠️ Choose a mission to review:' : '🛠️ Выбрать задание для проверки:';
+          select.innerHTML = '';
+          d.missions.forEach((mission, index) => {
+            const option = document.createElement('option');
+            option.value = String(index);
+            option.textContent = (index + 1) + '. ' + (isEn ? mission.titleEn : mission.titleRu);
+            select.appendChild(option);
+          });
+          select.value = String(State.misIdx);
+        }
 
         State.misPlaced = [];
         State.misSolved = false;
@@ -4630,7 +4648,7 @@
         const chapterOne = [...DISTRICTS.slice(0, 6), DISTRICTS[13]].flatMap(d => d.missions);
         const written = chapterOne.filter(m => State.manualCompletedMissions.includes(m.id)).length;
         document.getElementById('ch2-new-title').textContent = isEn ? '🌉 CHAPTER 2 — BORDERS AND LISTS' : '🌉 ГЛАВА 2 — РАМКИ И СПИСКИ';
-        document.getElementById('ch2-new-status').textContent = isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;
+        document.getElementById('ch2-new-status').textContent = AUTHOR_MODE ? (isEn ? 'Author mode: all levels unlocked' : 'Режим автора: все уровни открыты') : isEn ? 'Chapter 1 written: ' + written + '/' + chapterOne.length : 'Написано вручную в главе 1: ' + written + '/' + chapterOne.length;
 
         DISTRICTS.forEach((d, idx) => {
           const unl = isDistUnlocked(idx);
@@ -4823,7 +4841,7 @@
 
 
       function initTour() {
-        const storageKey = 'neon_code_city_intro_v1';
+        const storageKey = AUTHOR_MODE ? 'neon_code_city_author_intro_v1' : 'neon_code_city_intro_v1';
         const overlay = document.getElementById('tour-overlay');
         const spotlight = document.getElementById('tour-spotlight');
         const shade = document.getElementById('tour-shade');
@@ -4910,7 +4928,7 @@
           if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
           else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
         }, true);
-        if (!SafeStore.get(storageKey)) openTour();
+        if (!AUTHOR_MODE && !SafeStore.get(storageKey)) openTour();
       }
 
 
@@ -4922,6 +4940,17 @@
           renderPhoneTabs();
           renderPhoneBody();
           updateAllUI();
+          if (AUTHOR_MODE) {
+            document.getElementById('author-mode-notice').classList.remove('hidden');
+            document.getElementById('author-mission-select').addEventListener('change', event => {
+              const index = Number(event.target.value);
+              const missions = DISTRICTS[State.distIdx].missions;
+              if (Number.isInteger(index) && index >= 0 && index < missions.length) {
+                State.misIdx = index;
+                loadMission();
+              }
+            });
+          }
           // Telegram's SDK is optional: the ordinary website also works without it.
           const telegramApp = window.Telegram && window.Telegram.WebApp;
           if (telegramApp && telegramApp.initData) {

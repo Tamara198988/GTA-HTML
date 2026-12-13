@@ -1,0 +1,31 @@
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('assert');
+const districts = fs.readFileSync('src/04-districts.js', 'utf8');
+const state = fs.readFileSync('src/07-state.js', 'utf8');
+const saved = {};
+const store = {get: key => saved[key] || null, set: (key, value) => { saved[key] = value; }};
+function game(search) {
+  const ctx = {window:{location:{search}}, SafeStore:store, console};
+  vm.createContext(ctx);
+  vm.runInContext(districts + '\n' + state + '\nthis.test={state:State,save:saveState,load:loadState,unlocked:isDistUnlocked,districts:DISTRICTS,key:SAVE_KEY,mode:AUTHOR_MODE};', ctx);
+  return ctx.test;
+}
+const regular = game('');
+regular.state.cash = 123;
+regular.state.completedMissions = ['1.1'];
+regular.save();
+assert.equal(regular.unlocked(18), false);
+const author = game('?author=1');
+assert.equal(author.mode, true);
+assert.notEqual(author.key, regular.key);
+assert.equal(author.districts.every((_, i) => author.unlocked(i)), true);
+author.state.cash = 999;
+author.state.completedMissions = ['other'];
+author.save();
+const reopened = game('');
+reopened.load();
+assert.equal(reopened.state.cash, 123);
+assert.equal(reopened.state.completedMissions[0], '1.1');
+assert.equal(reopened.unlocked(18), false);
+console.log('Author mode unlocks all districts and uses a separate save.');

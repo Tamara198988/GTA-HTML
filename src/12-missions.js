@@ -85,7 +85,7 @@
       function startDistrictMissions(distIdx) {
         State.distIdx = distIdx;
         const d = DISTRICTS[distIdx];
-        const nextM = d.missions.findIndex(m => !State.completedMissions.includes(m.id));
+        const nextM = typeof AUTHOR_MODE !== 'undefined' && AUTHOR_MODE ? 0 : d.missions.findIndex(m => !State.completedMissions.includes(m.id));
         State.misIdx = nextM >= 0 ? nextM : 0;
         State.misEarned = 0;
         showView('missions');
@@ -158,6 +158,20 @@
         const m = d.missions[State.misIdx];
         const isEn = State.lang === 'en';
         const sol = isEn ? m.solEn : m.solRu;
+        if (typeof AUTHOR_MODE !== 'undefined' && AUTHOR_MODE) {
+          const picker = document.getElementById('author-mission-picker');
+          const select = document.getElementById('author-mission-select');
+          picker.classList.remove('hidden');
+          document.getElementById('author-mission-label').textContent = isEn ? '🛠️ Choose a mission to review:' : '🛠️ Выбрать задание для проверки:';
+          select.innerHTML = '';
+          d.missions.forEach((mission, index) => {
+            const option = document.createElement('option');
+            option.value = String(index);
+            option.textContent = (index + 1) + '. ' + (isEn ? mission.titleEn : mission.titleRu);
+            select.appendChild(option);
+          });
+          select.value = String(State.misIdx);
+        }
 
         State.misPlaced = [];
         State.misSolved = false;

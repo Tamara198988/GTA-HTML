@@ -109,6 +109,7 @@
         }
 
         function requestAd(type, onRewardOrDone) {
+          if (typeof AUTHOR_MODE !== 'undefined' && AUTHOR_MODE) { if (onRewardOrDone) onRewardOrDone(false); return; }
           if (adRunning) return;
           adRunning = true;
           notifyGameplayStop();

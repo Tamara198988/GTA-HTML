@@ -1,5 +1,6 @@
       /* ==================== 7. GAME STATE & STORAGE ==================== */
-      const SAVE_KEY = 'neon_code_city_portal_v1';
+      const AUTHOR_MODE = typeof window !== 'undefined' && !!window.location && /(?:^|[?&])author=1(?:&|$)/.test(window.location.search || '');
+      const SAVE_KEY = AUTHOR_MODE ? 'neon_code_city_author_v1' : 'neon_code_city_portal_v1';
 
       function defaultGarage() {
         return {
@@ -13,7 +14,7 @@
       }
 
       const State = {
-        lang: 'en',
+        lang: AUTHOR_MODE ? 'ru' : 'en',
         cash: 0,
         completedMissions: [],
         legacyUnlockedThrough: 0,
@@ -126,6 +127,7 @@
       }
 
       function isDistUnlocked(idx) {
+        if (AUTHOR_MODE) return !!DISTRICTS[idx];
         if (idx === 6) return firstChapterWrittenComplete();
         if (idx === 13) return isDistCompleted(5) || State.legacyUnlockedThrough >= 6;
         if (idx === 11) return firstChapterWrittenComplete() && isDistCompleted(6);
@@ -141,6 +143,7 @@
       }
 
       function firstChapterWrittenComplete() {
+        if (AUTHOR_MODE) return true;
         return [...DISTRICTS.slice(0, 6), DISTRICTS[13]].every(d => d.missions.every(m => State.manualCompletedMissions.includes(m.id)));
       }
 
