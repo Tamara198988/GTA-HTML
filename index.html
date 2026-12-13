@@ -22,7 +22,7 @@
       document.head.appendChild(adLoader);
     }
   </script>
-  <link rel="stylesheet" href="./assets/styles.css?v=7">
+  <link rel="stylesheet" href="./assets/styles.css?v=8">
 </head>
 <body>
   <!-- Night Neon Skyline Backdrop -->
@@ -360,6 +360,7 @@
         <div class="mentor-lore" id="brief-lore"></div>
         <button type="button" class="arc-btn btn-cyan hidden" id="btn-css-intro"></button>
         <div class="caption" id="brief-decoder-cap">🔍 CODE DECODER — WHERE THESE ENGLISH KEYWORDS COME FROM:</div>
+        <div id="page-structure-diagram" class="page-structure-diagram hidden"></div>
         <div class="decoder-grid" id="brief-cards"></div>
 
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;">
@@ -765,7 +766,7 @@
       }).catch(() => {});
     }
   </script>
-  <script src="./assets/app.js?v=26"></script>
+  <script src="./assets/app.js?v=27"></script>
   <script>
     if ("serviceWorker" in navigator && window.isSecureContext) {
       window.addEventListener("load", () => {

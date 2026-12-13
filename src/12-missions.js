@@ -61,6 +61,14 @@
         cssIntroButton.textContent = isEn ? '🎨 What is CSS?' : '🎨 Что такое CSS?';
         document.getElementById('brief-decoder-cap').textContent = tr('briefDecoderCap');
 
+        const diagram = document.getElementById('page-structure-diagram');
+        diagram.classList.toggle('hidden', distIdx !== 5);
+        if (distIdx === 5) {
+          diagram.innerHTML = isEn
+            ? '<h3>🧭 A page from the outside and inside</h3><div class="page-diagram-layout"><div class="page-meta"><strong>&lt;head&gt; ⚙️</strong><p>Page information: normally hidden from the page itself.</p><span>&lt;title&gt; Neon City &lt;/title&gt;</span></div><div class="page-browser"><div class="page-tab">📑 Neon City <small>← title in the browser tab</small></div><div class="page-body"><div class="page-body-label">&lt;body&gt; · visible page</div><div class="page-header-block"><strong>&lt;header&gt; · page header</strong><br>🏠 Logo &nbsp; Menu</div><div class="page-main-block"><strong>&lt;main&gt; · main content</strong><br>Welcome to Neon City!</div><div class="page-footer-block"><strong>&lt;footer&gt; · footer</strong><br>Contacts · About us</div></div></div></div><p class="page-diagram-note">Tags have matching closing tags, for example &lt;header&gt; … &lt;/header&gt;.</p>'
+            : '<h3>🧭 Как устроена страница</h3><div class="page-diagram-layout"><div class="page-meta"><strong>&lt;head&gt; ⚙️</strong><p>Сведения о странице: обычно не видны на самой странице.</p><span>&lt;title&gt; Неон-Сити &lt;/title&gt;</span></div><div class="page-browser"><div class="page-tab">📑 Неон-Сити <small>← title во вкладке браузера</small></div><div class="page-body"><div class="page-body-label">&lt;body&gt; · видимая страница</div><div class="page-header-block"><strong>&lt;header&gt; · шапка</strong><br>🏠 Логотип &nbsp; Меню</div><div class="page-main-block"><strong>&lt;main&gt; · главное содержимое</strong><br>Добро пожаловать в Неон-Сити!</div><div class="page-footer-block"><strong>&lt;footer&gt; · подвал</strong><br>Контакты · О нас</div></div></div></div><p class="page-diagram-note">У каждого из этих тегов есть пара: например, &lt;header&gt; … &lt;/header&gt;.</p>';
+        }
+
         const grid = document.getElementById('brief-cards');
         grid.innerHTML = '';
         d.cards.forEach(c => {
