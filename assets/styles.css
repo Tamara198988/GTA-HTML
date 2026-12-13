@@ -1615,3 +1615,6 @@ body.lesson-active:not(.lesson-hud-open) .arcade-hud { display:none; }
   #mis-feedback { grid-area:feedback; }
 }
 
+
+/* Shadow City tag blocks */
+.tag-board{display:grid;grid-template-columns:repeat(var(--tag-columns),minmax(0,1fr));gap:5px;padding:9px;border:2px solid var(--cyan);border-radius:12px;background:#080d1c}.tag-cell{min-height:52px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;border:1px solid #24314b;border-radius:6px;color:#fff;font:700 clamp(10px,2.5vw,15px) var(--font-mono);text-align:center;padding:3px}.tag-falling{background:#ab237b;border:2px solid #ffbfeb}.tag-placed{background:#123b40;border:2px solid var(--cyan)}.tag-controls{display:flex;justify-content:center;gap:8px;margin-top:10px}.tag-controls button{min-width:58px;min-height:48px;touch-action:manipulation}.tag-code{min-height:80px;padding:14px;background:#080d1c;border:1px solid #465570;border-radius:8px;color:var(--green);overflow-wrap:anywhere;font:700 15px/1.6 var(--font-mono)}

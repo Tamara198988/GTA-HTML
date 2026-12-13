@@ -22,7 +22,7 @@
       document.head.appendChild(adLoader);
     }
   </script>
-  <link rel="stylesheet" href="./assets/styles.css?v=6">
+  <link rel="stylesheet" href="./assets/styles.css?v=7">
 </head>
 <body>
   <!-- Night Neon Skyline Backdrop -->
@@ -262,27 +262,27 @@
       </div>
       <div class="bank-layout">
         <div class="arc-panel bank-panel">
-          <div class="bank-heading" id="bank-plan-title">Bank map</div>
-          <p class="bank-route" id="bank-intro">Change the HTML to make a safe route to the vault. The map reacts as you type.</p>
-          <div class="bank-plan" aria-label="Bank map">
-            <div class="bank-room blocked" id="bank-room-lobby"><span aria-hidden="true">🚪</span><b id="bank-label-lobby">Lobby</b><small id="bank-state-lobby"></small></div>
-            <div class="bank-room blocked" id="bank-room-hall"><span aria-hidden="true">📹</span><b id="bank-label-hall">Security</b><small id="bank-state-hall"></small></div>
-            <div class="bank-room blocked" id="bank-room-vault"><span aria-hidden="true">🏦</span><b id="bank-label-vault">Vault</b><small id="bank-state-vault"></small></div>
-          </div>
-          <p class="bank-status" id="bank-alarm" role="status"></p>
-        </div>
-        <div class="arc-panel bank-panel">
           <div class="bank-kicker" id="bank-step"></div>
           <h2 class="bank-heading" id="bank-task-title"></h2>
           <p class="bank-task" id="bank-task"></p>
-          <label for="bank-code" class="bank-kicker">HTML</label>
-          <textarea id="bank-code" class="bank-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
-          <div class="bank-actions">
-            <button type="button" class="arc-btn btn-green" id="btn-bank-check">▶ Test route</button>
-            <button type="button" class="arc-btn btn-dark" id="btn-bank-hint">💡 Hint</button>
-            <button type="button" class="arc-btn btn-dark hidden" id="btn-bank-retry">↻ Play again</button>
+          <p class="bank-route" id="bank-intro"></p>
+          <div id="bank-board" class="tag-board" role="group" aria-label="Игровое поле"></div>
+          <p id="bank-current" class="bank-status" aria-live="polite"></p>
+          <div class="tag-controls">
+            <button type="button" class="arc-btn btn-dark" id="bank-left" aria-label="Влево">◀</button>
+            <button type="button" class="arc-btn btn-cyan" id="bank-drop">▼ Опустить</button>
+            <button type="button" class="arc-btn btn-dark" id="bank-right" aria-label="Вправо">▶</button>
           </div>
           <p class="bank-feedback" id="bank-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="arc-panel bank-panel">
+          <h2 class="bank-heading" id="bank-code-title"></h2>
+          <p class="bank-route" id="bank-code-help"></p>
+          <div id="bank-code-preview" class="tag-code" aria-live="polite"></div>
+          <div class="bank-actions">
+            <button type="button" class="arc-btn btn-dark" id="btn-bank-hint">💡 Подсказка</button>
+            <button type="button" class="arc-btn btn-dark" id="btn-bank-retry">↻ Заново</button>
+          </div>
         </div>
       </div>
     </section>
@@ -765,7 +765,7 @@
       }).catch(() => {});
     }
   </script>
-  <script src="./assets/app.js?v=24"></script>
+  <script src="./assets/app.js?v=25"></script>
   <script>
     if ("serviceWorker" in navigator && window.isSecureContext) {
       window.addEventListener("load", () => {

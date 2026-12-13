@@ -189,7 +189,7 @@
         document.getElementById('btn-menu-details-close').setAttribute('aria-label', isEn ? 'Close' : 'Закрыть');
         document.getElementById('bank-card-badge').textContent = isEn ? 'ADVANCED • HTML' : 'СЛОЖНО • HTML';
         document.getElementById('bank-card-title').textContent = isEn ? '🌆 Shadow City: Bank' : '🌆 Теневой город: банк';
-        document.getElementById('bank-card-desc').textContent = isEn ? 'Edit the bank’s HTML and find a route to the vault.' : 'Меняй HTML-код банка и прокладывай путь к хранилищу.';
+        document.getElementById('bank-card-desc').textContent = isEn ? 'Arrange falling tag blocks to open the vault.' : 'Расставляй падающие теги по порядку и открой хранилище.';
         document.getElementById('btn-bank-open').textContent = isEn ? '▶ Visit Shadow City' : '▶ Поехать в Теневой город';
         setTxt('btn-hud-city', 'hudCity');
         setTxt('btn-hud-home', 'hudHome');
