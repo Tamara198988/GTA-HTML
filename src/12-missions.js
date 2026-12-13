@@ -192,6 +192,13 @@
         document.getElementById('mis-dist-label').textContent = '📍 ' + (isEn ? d.nameEn : d.nameRu).toUpperCase();
         document.getElementById('mis-title').textContent = isEn ? m.titleEn : m.titleRu;
         document.getElementById('mis-desc').textContent = missionGoal(isEn ? m.descEn : m.descRu, isEn, m);
+        const altHelp = document.getElementById('mis-alt-help');
+        altHelp.hidden = !/\balt\s*=/.test(sol.join(''));
+        altHelp.open = false;
+        document.getElementById('mis-alt-help-title').textContent = isEn ? '❔ What is alt?' : '❔ Что такое alt?';
+        document.getElementById('mis-alt-help-text').textContent = isEn
+          ? 'alt is a short text alternative for an image. A screen reader can read it aloud, and it may appear when the image cannot load. Write the word alt, an equals sign and a description in quotes. Example: alt="Red ball".'
+          : 'alt — короткое текстовое описание картинки. Его может озвучить программа чтения с экрана или показать браузер, если картинка не загрузилась. Напиши alt, знак равенства и описание в кавычках. Например: alt="Красный мяч".';
 
         renderMissionPreview(document.getElementById('frame-target'), sol.join(''), m, true);
         const fb = document.getElementById('mis-feedback');

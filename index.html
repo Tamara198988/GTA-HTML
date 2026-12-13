@@ -395,6 +395,10 @@
           </div>
           <h3 id="mis-title" style="font-weight: 900; font-size: 1.15rem; color: var(--yellow); margin-bottom: 6px;">Mission</h3>
           <p id="mis-desc" style="font-size: 0.9rem; color: var(--muted); line-height: 1.45;"></p>
+          <details id="mis-alt-help" hidden style="margin:8px 0;color:var(--muted);font-size:.86rem;line-height:1.45;">
+            <summary id="mis-alt-help-title" style="color:var(--cyan);cursor:pointer;font-weight:800;"></summary>
+            <p id="mis-alt-help-text" style="margin:6px 0;"></p>
+          </details>
           <button type="button" class="arc-btn btn-xs btn-dark" id="btn-mis-mode" aria-pressed="false">⌨️ Write code</button>
         </div>
 
@@ -761,7 +765,7 @@
       }).catch(() => {});
     }
   </script>
-  <script src="./assets/app.js?v=22"></script>
+  <script src="./assets/app.js?v=23"></script>
   <script>
     if ("serviceWorker" in navigator && window.isSecureContext) {
       window.addEventListener("load", () => {
